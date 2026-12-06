@@ -15,10 +15,11 @@
 <style>
 :root {
   --item-size: 48px;
+  --item-label-height: 11px;
   --gap-item: 2px;
   --gap-block: 5px;
   --variant-bulk-column-width: 22px;
-  --variant-label-column-width: 66px;
+  --variant-label-column-width: 72px;
 }
 
 * { box-sizing: border-box; }
@@ -160,7 +161,7 @@ body.is-saving .controls {
   display: none;
 }
 
-/* ギャラリー & バリアントレイアウト */
+/* ギャラリー & typeレイアウト */
 #gallery {
   width: 100%;
   display: flex;
@@ -174,13 +175,13 @@ body.is-saving .controls {
 .unchecked-flat-items {
   display: grid;
   grid-template-columns: repeat(var(--unchecked-flat-column-count), var(--item-size));
-  grid-auto-rows: var(--item-size);
+  grid-auto-rows: calc(var(--item-size) + var(--item-label-height));
   gap: var(--gap-item);
   justify-content: center;
   align-content: center;
 }
 
-.variant-view-row {
+.type-view-row {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
@@ -192,20 +193,20 @@ body.is-saving .controls {
   box-shadow: 0 3px 5px rgba(0, 0, 0, 0.08);
 }
 
-.variant-view-header {
+.type-view-header {
   flex: 0 0 var(--variant-label-column-width);
   width: var(--variant-label-column-width);
-  height: var(--item-size);
+  height: calc(var(--item-size) + var(--item-label-height));
   display: flex;
   align-items: center;
   justify-content: center;
   pointer-events: none;
 }
 
-.variant-view-label {
+.type-view-label {
   width: 100%;
   max-width: 100%;
-  padding: 3px 3px 4px;
+  padding: 3px 4px 4px;
   color: #ffffff;
   background: rgba(0, 0, 0, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.92);
@@ -214,7 +215,7 @@ body.is-saving .controls {
   white-space: nowrap;
   text-overflow: clip;
   font-family: "Anton", "Impact", "Arial Black", sans-serif;
-  font-size: clamp(10px, calc(var(--item-size) * 0.2), 14px);
+  font-size: clamp(10px, calc(var(--item-size) * 0.22), 15px);
   line-height: 1;
   letter-spacing: 0.4px;
   text-align: center;
@@ -223,81 +224,62 @@ body.is-saving .controls {
   -webkit-text-stroke: 0.7px #000000;
 }
 
-.variant-view-bulk-cell {
+.type-view-bulk-cell {
   width: var(--variant-bulk-column-width);
-  height: var(--item-size);
+  height: calc(var(--item-size) + var(--item-label-height));
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.variant-view-bulk-checkbox {
+.type-view-bulk-checkbox {
   width: clamp(13px, calc(var(--item-size) * 0.28), 19px);
   height: clamp(13px, calc(var(--item-size) * 0.28), 19px);
   margin: 0;
   cursor: pointer;
 }
 
-.variant-view-items {
+.type-view-items {
   display: grid;
-  grid-template-columns: repeat(var(--variant-view-column-count), var(--item-size)) var(--variant-bulk-column-width);
-  grid-template-rows: var(--item-size);
+  grid-template-columns: repeat(var(--type-view-column-count), var(--item-size)) var(--variant-bulk-column-width);
+  grid-auto-rows: calc(var(--item-size) + var(--item-label-height));
   gap: var(--gap-item);
 }
 
-.variant-view-items.no-bulk-checkbox {
-  grid-template-columns: repeat(var(--variant-view-column-count), var(--item-size));
+.type-view-items.no-bulk-checkbox {
+  grid-template-columns: repeat(var(--type-view-column-count), var(--item-size));
 }
 
-.variant-view-placeholder {
+.type-view-placeholder {
   width: var(--item-size);
-  height: var(--item-size);
+  height: calc(var(--item-size) + var(--item-label-height));
   visibility: hidden;
   pointer-events: none;
 }
 
-/* スマホ用特殊配置非表示定義 */
-.mobile-variant-layout, .mobile-primary-variants, .mobile-secondary-variants,
-.mobile-compact-variant-group, .mobile-variant-special {
+/* スマホ用レイアウト初期非表示 */
+.mobile-type-layout {
   display: none;
 }
 
-.mobile-compact-variant-control {
-  min-width: 0;
-  align-items: center;
-  justify-content: center;
-}
-
-.mobile-variant-special, .mobile-compact-variant-group {
-  background: rgba(255, 255, 255, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 4px;
-}
-
-.mobile-variant-special-items {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--gap-item);
-}
-
-.mobile-compact-variant-items {
-  display: grid;
-  grid-template-columns: repeat(var(--mobile-secondary-column-count, 7), var(--item-size));
-  gap: var(--gap-item);
-}
-
-.mobile-primary-variant-items {
-  grid-template-columns: repeat(var(--mobile-primary-column-count, 10), var(--item-size));
-}
-
-/* アイテム・チェック領域 */
+/* アイテム・チェック領域（画像＋下部の極小variant名） */
 .item {
+  position: relative;
+  width: var(--item-size);
+  height: calc(var(--item-size) + var(--item-label-height));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.item-thumb {
   position: relative;
   width: var(--item-size);
   height: var(--item-size);
   flex-shrink: 0;
-  cursor: pointer;
 }
 
 .collection-image {
@@ -307,6 +289,33 @@ body.is-saving .controls {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.item-variant-caption {
+  width: 100%;
+  height: var(--item-label-height);
+  padding: 0 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.68);
+  color: #ffffff;
+  border-radius: 0 0 3px 3px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: clamp(6px, calc(var(--item-size) * 0.145), 9.5px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.item-variant-caption.is-empty {
+  background: transparent;
 }
 
 .check-canvas {
@@ -330,7 +339,7 @@ body.is-saving .controls {
   top: 50%;
   right: 0;
   display: grid;
-  grid-template-columns: 1fr auto 1fr; /* 左右を同幅にして真ん中のボタンを完璧に固定 */
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   justify-items: center;
   gap: 12px;
@@ -340,15 +349,15 @@ body.is-saving .controls {
 
 #btn-toggle-master,
 #exclude-mode-group {
-  grid-column: 1; /* 左列に固定 */
+  grid-column: 1;
 }
 
 #btn-toggle-unchecked {
-  grid-column: 2; /* ど真ん中の列に固定 */
+  grid-column: 2;
 }
 
 #btn-save {
-  grid-column: 3; /* 右列に固定 */
+  grid-column: 3;
 }
 
 button {
@@ -434,7 +443,6 @@ button {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-/* アイコン色・スタイルの制御 */
 .segment-btn #icon-check-svg {
   stroke: #007bff;
 }
@@ -523,11 +531,11 @@ button {
     right: 20px;
     transform: none;
   }
-  .variant-view-row.pc-top-label-variant {
+  .type-view-row.pc-top-label-type {
     position: relative;
     padding-top: 20px;
   }
-  .variant-view-row.pc-top-label-variant .variant-view-header {
+  .type-view-row.pc-top-label-type .type-view-header {
     position: absolute;
     top: 2px;
     left: 3px;
@@ -536,7 +544,7 @@ button {
     flex-basis: auto;
     justify-content: flex-start;
   }
-  .variant-view-row.pc-top-label-variant .variant-view-label {
+  .type-view-row.pc-top-label-type .type-view-label {
     width: auto;
     max-width: none;
     overflow: visible;
@@ -548,8 +556,9 @@ button {
 /* スマホ版スタイル */
 @media (max-width: 768px) {
   :root {
+    --item-label-height: 9px;
     --gap-item: 1px;
-    --gap-block: 1px;
+    --gap-block: 2px;
     --mobile-controls-reserve: 35px;
   }
 
@@ -562,7 +571,7 @@ button {
 
   body.is-saving #capture { padding: 1px 2px; }
 
-  body.is-variant-view #collection-content {
+  body.is-type-view #collection-content {
     width: auto;
     min-width: 0;
     justify-content: flex-start;
@@ -583,51 +592,52 @@ button {
     padding: 0 6px;
   }
 
-  body.is-variant-view #gallery {
+  body.is-type-view #gallery {
     width: auto;
     align-items: center;
     justify-content: center;
-    gap: 1px;
+    gap: 2px;
   }
 
-  body.is-variant-view .variant-view-row { display: none; }
+  body.is-type-view .type-view-row { display: none; }
 
-  .mobile-variant-layout {
+  .mobile-type-layout {
     width: max-content;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1px;
+    gap: 2px;
   }
 
-  .mobile-variant-special {
-    position: relative;
-    width: var(--item-size);
+  .mobile-compact-type-group {
+    width: max-content;
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 0;
+    padding: 1px;
+    background: rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 4px;
   }
 
-  .mobile-variant-special-header {
+  .mobile-compact-type-header {
     width: 100%;
-    height: 13px;
+    height: 14px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
     padding: 0 1px;
   }
 
-  .mobile-variant-special-label {
-    width: max-content;
-    padding: 1px 4px;
+  .mobile-compact-type-label {
+    padding: 1px 5px;
     color: #ffffff;
     background: rgba(0, 0, 0, 0.78);
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 3px;
     font-family: "Anton", "Impact", "Arial Black", sans-serif;
-    font-size: 9px;
+    font-size: 9.5px;
     line-height: 1;
     letter-spacing: 0.3px;
     text-transform: uppercase;
@@ -636,49 +646,7 @@ button {
     pointer-events: none;
   }
 
-  .mobile-primary-variants, .mobile-secondary-variants {
-    width: max-content;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-  }
-
-  .mobile-compact-variant-group {
-    width: max-content;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 0;
-  }
-
-  .mobile-compact-variant-header {
-    width: 100%;
-    height: 13px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 0 1px;
-  }
-
-  .mobile-compact-variant-label {
-    padding: 1px 4px;
-    color: #ffffff;
-    background: rgba(0, 0, 0, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    border-radius: 3px;
-    font-family: "Anton", "Impact", "Arial Black", sans-serif;
-    font-size: 9px;
-    line-height: 1;
-    letter-spacing: 0.3px;
-    text-transform: uppercase;
-    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.9);
-    -webkit-text-stroke: 0.35px #000000;
-    pointer-events: none;
-  }
-
-  .mobile-compact-variant-body {
+  .mobile-compact-type-body {
     width: max-content;
     display: flex;
     align-items: stretch;
@@ -686,11 +654,17 @@ button {
     gap: 2px;
   }
 
-  .mobile-compact-variant-control {
-    flex: 0 0 32px;
-    width: 32px;
-    min-width: 32px;
-    min-height: var(--item-size);
+  .mobile-compact-type-items {
+    display: grid;
+    grid-template-columns: repeat(var(--mobile-type-column-count, 8), var(--item-size));
+    gap: var(--gap-item);
+  }
+
+  .mobile-compact-type-control {
+    flex: 0 0 30px;
+    width: 30px;
+    min-width: 30px;
+    min-height: calc(var(--item-size) + var(--item-label-height));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -701,9 +675,9 @@ button {
     border-radius: 0 3px 3px 0;
   }
 
-  .mobile-compact-variant-control .variant-view-bulk-checkbox {
-    width: 20px;
-    height: 20px;
+  .mobile-compact-type-control .type-view-bulk-checkbox {
+    width: 18px;
+    height: 18px;
     margin: 0;
     accent-color: #ff5a5a;
     background: rgba(255, 255, 255, 0.92);
@@ -711,7 +685,11 @@ button {
     cursor: pointer;
   }
 
-  .variant-view-bulk-checkbox { margin: 0; }
+  .type-view-bulk-checkbox { margin: 0; }
+
+  .item-variant-caption {
+    font-size: clamp(5.5px, calc(var(--item-size) * 0.16), 8px);
+  }
 
   .controls {
     position: fixed;
@@ -769,31 +747,30 @@ button {
     height: 60% !important;
   }
 
-.item.checked::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: 2.5px solid #ff2a2a;
-  border-radius: 4px;
-  box-sizing: border-box;
-  pointer-events: none;
-  z-index: 1;
+  .item.checked .item-thumb::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 2.5px solid #ff2a2a;
+    border-radius: 4px;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .item.checked.master .item-thumb::after {
+    border-color: #ffaa00;
+  }
+
+  .item.checked.blue .item-thumb::after {
+    border-color: #007bff;
+  }
 }
 
-.item.checked.master::after {
-  border-color: #ffaa00;
-}
-
-.item.checked.blue::after {
-  border-color: #007bff;
-}
-}
-
-body.is-saving .mobile-compact-variant-label,
-body.is-saving .mobile-variant-special-label {
+body.is-saving .mobile-compact-type-label {
   padding-top: 0px !important;
   padding-bottom: 3px !important;
   line-height: 0.9 !important;
@@ -863,14 +840,6 @@ const VARIANT_DISPLAY_ORDER = [
   "normal", "infinite", "fortune", "cursed", "liquid-gold", "gold", "gummy", "galaxy", "holofoil", "cube", "gem", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat", "quack"
 ];
 
-const MOBILE_PRIMARY_VARIANTS = [
-  "normal", "infinite", "fortune", "cursed", "liquid-gold", "gold", "gummy", "galaxy", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"
-];
-
-const MOBILE_SECONDARY_VARIANTS = [
-  "holofoil", "cube", "gem", "quack"
-];
-
 const ALL_VARIANTS = [
   "normal", "infinite", "fortune", "cursed", "liquid-gold", "gold", "gummy", "galaxy", "holofoil", "cube", "gem", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat", "quack"
 ];
@@ -929,7 +898,11 @@ let layoutFrameId = null;
 function isMobileView() { return window.matchMedia("(max-width: 768px)").matches; }
 
 function getVariants(typeData) {
-  return Array.isArray(typeData.variants) ? [...new Set(typeData.variants)] : [];
+  const raw = Array.isArray(typeData.variants) ? [...new Set(typeData.variants)] : [];
+  return [
+    ...VARIANT_DISPLAY_ORDER.filter(v => raw.includes(v)),
+    ...raw.filter(v => !VARIANT_DISPLAY_ORDER.includes(v))
+  ];
 }
 
 function getStorageKey(type, variant) {
@@ -1006,17 +979,22 @@ function updateItemVisual(item, state) {
   }
 }
 
-function createCollectionItem(type, variant = null) {
+function createCollectionItem(type, variant = null, groupKey = type) {
   const key = getStorageKey(type, variant);
   const state = getItemState(type, variant);
   
   const item = document.createElement("div");
+  const thumb = document.createElement("div");
   const image = document.createElement("img");
+  const caption = document.createElement("div");
   
   item.className = "item";
   item.dataset.storageKey = key;
   item.dataset.type = type;
+  item.dataset.group = groupKey;
   if (variant !== null) item.dataset.variant = variant;
+
+  thumb.className = "item-thumb";
   
   const pageFolder = PAGES[currentPageIndex].label;
 
@@ -1025,9 +1003,17 @@ function createCollectionItem(type, variant = null) {
     ? `images/${pageFolder}/${type}/${type}.webp`
     : `images/${pageFolder}/${type}/${type}_${variant}.webp`;
   image.alt = variant === null ? type : `${type} ${variant}`;
+
+  caption.className = "item-variant-caption";
+  if (variant !== null) {
+    caption.textContent = variant;
+  } else {
+    caption.textContent = type;
+  }
   
   const canvas = createCheckCanvas(state);
-  item.append(image, canvas);
+  thumb.append(image, canvas);
+  item.append(thumb, caption);
 
   updateItemVisual(item, state);
 
@@ -1060,51 +1046,68 @@ function createCollectionItem(type, variant = null) {
       renderView();
     } else {
       updateCounter();
-      updateVariantBulkCheckboxes();
+      updateTypeBulkCheckboxes();
     }
   });
   
   return item;
 }
 
-function getVariantViewTypeOrder() {
-  const types = [];
+/* 現在のページにある全 type グループを取得 */
+function getAllTypeGroups() {
+  const groups = [];
   const seenTypes = new Set();
-  PAGES[currentPageIndex].collection.forEach(({ types: rowTypes }) => {
-    rowTypes.forEach(typeData => {
+
+  PAGES[currentPageIndex].collection.forEach(({ types }) => {
+    types.forEach(typeData => {
       if (!seenTypes.has(typeData.type)) {
         seenTypes.add(typeData.type);
-        types.push(typeData.type);
+        groups.push({
+          groupKey: typeData.type,
+          label: typeData.type,
+          items: getVariants(typeData).map(variant => ({ type: typeData.type, variant })),
+          showBulkCheckbox: true
+        });
       }
     });
   });
-  return types;
+
+  const standalones = PAGES[currentPageIndex].standalone;
+  if (standalones.length > 0) {
+    groups.push({
+      groupKey: "special",
+      label: "special",
+      items: standalones.map(({ type }) => ({ type, variant: null })),
+      showBulkCheckbox: false
+    });
+  }
+
+  return groups;
 }
 
-function getAllVariantGroups() {
-  const groupMap = new Map();
-  PAGES[currentPageIndex].collection.forEach(({ types }) => {
-    types.forEach(typeData => {
-      getVariants(typeData).forEach(variant => {
-        if (!groupMap.has(variant)) groupMap.set(variant, new Map());
-        groupMap.get(variant).set(typeData.type, { type: typeData.type, variant });
+/* 全 type で共通表示する variant 列順を取得 */
+function getMasterVariantOrder(typeGroups) {
+  const variantSet = new Set();
+  typeGroups.forEach(group => {
+    if (group.groupKey !== "special") {
+      group.items.forEach(item => {
+        if (item.variant !== null) variantSet.add(item.variant);
       });
-    });
+    }
   });
-  const discovered = [...groupMap.keys()];
-  const orderedVariants = [
-    ...VARIANT_DISPLAY_ORDER.filter(v => groupMap.has(v)),
+  const discovered = [...variantSet];
+  return [
+    ...VARIANT_DISPLAY_ORDER.filter(v => variantSet.has(v)),
     ...discovered.filter(v => !VARIANT_DISPLAY_ORDER.includes(v))
   ];
-  return orderedVariants.map(variant => ({ variant, itemsByType: groupMap.get(variant) }));
 }
 
-function getRenderedVariantItems(variant) {
-  return [...gallery.querySelectorAll(".item[data-variant]")].filter(item => item.dataset.variant === variant);
+function getRenderedTypeItems(groupKey) {
+  return [...gallery.querySelectorAll(".item[data-group]")].filter(item => item.dataset.group === groupKey);
 }
 
-function applyBulkState(variant, nextChecked) {
-  const items = getRenderedVariantItems(variant);
+function applyBulkStateByType(groupKey, nextChecked) {
+  const items = getRenderedTypeItems(groupKey);
   items.forEach(item => {
     const key = item.dataset.storageKey;
     const currentVal = localStorage.getItem(key);
@@ -1128,75 +1131,75 @@ function applyBulkState(variant, nextChecked) {
     renderView();
   } else {
     updateCounter();
-    updateVariantBulkCheckboxes();
+    updateTypeBulkCheckboxes();
   }
 }
 
-function updateVariantBulkCheckboxes() {
-  gallery.querySelectorAll(".variant-view-bulk-checkbox").forEach(checkbox => {
-    const variant = checkbox.dataset.variant;
-    if (!variant) return;
-    const items = getRenderedVariantItems(variant);
+function updateTypeBulkCheckboxes() {
+  gallery.querySelectorAll(".type-view-bulk-checkbox").forEach(checkbox => {
+    const groupKey = checkbox.dataset.group;
+    if (!groupKey) return;
+    const items = getRenderedTypeItems(groupKey);
     const fullyCheckedCount = items.filter(item => item.classList.contains("checked") && !item.classList.contains("blue")).length;
     checkbox.checked = items.length > 0 && fullyCheckedCount === items.length;
     checkbox.indeterminate = false;
-    checkbox.title = checkbox.checked ? `${variant}をすべて解除` : `${variant}をすべてチェック`;
+    checkbox.title = checkbox.checked ? `${groupKey}をすべて解除` : `${groupKey}をすべてチェック`;
   });
 }
 
-function createVariantViewRow(labelText, typeOrder, itemsByType, showBulkCheckbox = true) {
+function createTypeViewRow(group, masterVariantOrder) {
   const row = document.createElement("div");
   const header = document.createElement("div");
   const label = document.createElement("div");
   const itemArea = document.createElement("div");
   
-  row.className = "variant-view-row pc-top-label-variant";
-  header.className = "variant-view-header";
-  label.className = "variant-view-label";
-  label.textContent = labelText;
+  row.className = "type-view-row pc-top-label-type";
+  header.className = "type-view-header";
+  label.className = "type-view-label";
+  label.textContent = group.label;
   header.appendChild(label);
   
-  itemArea.className = "variant-view-items";
-  if (!showBulkCheckbox) itemArea.classList.add("no-bulk-checkbox");
+  itemArea.className = "type-view-items";
+  if (!group.showBulkCheckbox) itemArea.classList.add("no-bulk-checkbox");
 
-  const visibleItems = [];
-  typeOrder.forEach(type => {
-    const item = itemsByType.get(type);
-    if (item && !(showUncheckedOnly && isItemChecked(item.type, item.variant))) {
-      visibleItems.push(item);
-    }
-  });
-
-  if (showUncheckedOnly) {
+  if (group.groupKey === "special") {
+    const visibleItems = group.items.filter(item => !(showUncheckedOnly && isItemChecked(item.type, null)));
+    if (showUncheckedOnly && visibleItems.length === 0) return null;
+    itemArea.style.setProperty("--type-view-column-count", Math.max(1, visibleItems.length));
+    visibleItems.forEach(item => itemArea.appendChild(createCollectionItem(item.type, null, group.groupKey)));
+  } else if (showUncheckedOnly) {
+    const visibleItems = group.items.filter(item => !isItemChecked(item.type, item.variant));
     if (visibleItems.length === 0) return null;
-    itemArea.style.setProperty("--variant-view-column-count", Math.max(1, visibleItems.length));
-    visibleItems.forEach(item => itemArea.appendChild(createCollectionItem(item.type, item.variant)));
+    itemArea.style.setProperty("--type-view-column-count", Math.max(1, visibleItems.length));
+    visibleItems.forEach(item => itemArea.appendChild(createCollectionItem(item.type, item.variant, group.groupKey)));
   } else {
-    itemArea.style.setProperty("--variant-view-column-count", Math.max(1, typeOrder.length));
-    typeOrder.forEach(type => {
-      const item = itemsByType.get(type);
+    const itemsByVariant = new Map(group.items.map(item => [item.variant, item]));
+    const columnCount = Math.max(1, masterVariantOrder.length);
+    itemArea.style.setProperty("--type-view-column-count", columnCount);
+    masterVariantOrder.forEach(variant => {
+      const item = itemsByVariant.get(variant);
       if (item) {
-        itemArea.appendChild(createCollectionItem(item.type, item.variant));
+        itemArea.appendChild(createCollectionItem(item.type, item.variant, group.groupKey));
       } else {
         const ph = document.createElement("div");
-        ph.className = "variant-view-placeholder";
+        ph.className = "type-view-placeholder";
         itemArea.appendChild(ph);
       }
     });
   }
 
-  if (showBulkCheckbox) {
+  if (group.showBulkCheckbox) {
     const bulkCell = document.createElement("div");
     const bulkCheckbox = document.createElement("input");
-    bulkCell.className = "variant-view-bulk-cell";
+    bulkCell.className = "type-view-bulk-cell";
     bulkCheckbox.type = "checkbox";
-    bulkCheckbox.className = "variant-view-bulk-checkbox";
-    bulkCheckbox.dataset.variant = labelText;
-    bulkCheckbox.setAttribute("aria-label", `${labelText}をすべてチェック`);
+    bulkCheckbox.className = "type-view-bulk-checkbox";
+    bulkCheckbox.dataset.group = group.groupKey;
+    bulkCheckbox.setAttribute("aria-label", `${group.label}をすべてチェック`);
     
     bulkCheckbox.addEventListener("change", event => {
       event.stopPropagation();
-      applyBulkState(labelText, bulkCheckbox.checked);
+      applyBulkStateByType(group.groupKey, bulkCheckbox.checked);
     });
     
     bulkCell.appendChild(bulkCheckbox);
@@ -1207,135 +1210,88 @@ function createVariantViewRow(labelText, typeOrder, itemsByType, showBulkCheckbo
   return row;
 }
 
-function createMobileVariantBulkCheckbox(variant) {
+function createMobileTypeBulkCheckbox(groupKey, label) {
   const checkbox = document.createElement("input");
   checkbox.type = "checkbox";
-  checkbox.className = "variant-view-bulk-checkbox";
-  checkbox.dataset.variant = variant;
-  checkbox.setAttribute("aria-label", `${variant}をすべてチェック`);
+  checkbox.className = "type-view-bulk-checkbox";
+  checkbox.dataset.group = groupKey;
+  checkbox.setAttribute("aria-label", `${label}をすべてチェック`);
   checkbox.addEventListener("change", event => {
     event.stopPropagation();
-    applyBulkState(variant, checkbox.checked);
+    applyBulkStateByType(groupKey, checkbox.checked);
   });
   return checkbox;
 }
 
-function renderMobileVariantView() {
-  const typeOrder = getVariantViewTypeOrder();
-  const variantsByType = new Map();
-  PAGES[currentPageIndex].collection.forEach(({ types }) => {
-    types.forEach(typeData => variantsByType.set(typeData.type, new Set(getVariants(typeData))));
-  });
-  
-  const columnLimit = Math.max(1, Math.ceil(typeOrder.length / Math.ceil(typeOrder.length / 13)));
+function renderMobileTypeView() {
+  const typeGroups = getAllTypeGroups();
+  const maxItemsInGroup = Math.max(1, ...typeGroups.map(g => g.items.length));
+  // スマホは1行最大8列で折り返し（16個なら8×2）
+  const columnLimit = maxItemsInGroup <= 8 ? maxItemsInGroup : Math.ceil(maxItemsInGroup / Math.ceil(maxItemsInGroup / 8));
 
   const layout = document.createElement("div");
-  
-  function createCompactVariantGroup(variant, matchingTypes, columnLimit, primary = false) {
-    const visibleTypes = matchingTypes.filter(type => !(showUncheckedOnly && isItemChecked(type, variant)));
-    if (showUncheckedOnly && visibleTypes.length === 0) return null;
+  layout.className = "mobile-type-layout";
 
-    const group = document.createElement("div");
+  typeGroups.forEach(group => {
+    const visibleItems = group.items.filter(item => !(showUncheckedOnly && isItemChecked(item.type, item.variant)));
+    if (showUncheckedOnly && visibleItems.length === 0) return;
+
+    const card = document.createElement("div");
     const header = document.createElement("div");
     const label = document.createElement("div");
-    const control = document.createElement("div");
     const body = document.createElement("div");
-    const items = document.createElement("div");
-    
-    group.className = "mobile-compact-variant-group";
-    header.className = "mobile-compact-variant-header";
-    label.className = "mobile-compact-variant-label";
-    label.textContent = variant;
-    control.className = "mobile-compact-variant-control";
-    body.className = "mobile-compact-variant-body";
-    items.className = "mobile-compact-variant-items";
+    const itemsGrid = document.createElement("div");
 
-    const colVar = primary ? "--mobile-primary-column-count" : "--mobile-secondary-column-count";
-    if (primary) items.classList.add("mobile-primary-variant-items");
-    items.style.setProperty(colVar, showUncheckedOnly ? Math.max(1, visibleTypes.length) : columnLimit);
-    
-    const bulkCheckbox = createMobileVariantBulkCheckbox(variant);
-    control.appendChild(bulkCheckbox);
-    control.addEventListener("click", event => {
-      if (event.target === bulkCheckbox) return;
-      bulkCheckbox.checked = !bulkCheckbox.checked;
-      bulkCheckbox.dispatchEvent(new Event("change", { bubbles: true }));
-    });
-    
+    card.className = "mobile-compact-type-group";
+    header.className = "mobile-compact-type-header";
+    label.className = "mobile-compact-type-label";
+    label.textContent = group.label;
+    body.className = "mobile-compact-type-body";
+    itemsGrid.className = "mobile-compact-type-items";
+
+    const cols = showUncheckedOnly ? Math.min(columnLimit, Math.max(1, visibleItems.length)) : columnLimit;
+    itemsGrid.style.setProperty("--mobile-type-column-count", cols);
+
     header.appendChild(label);
-    visibleTypes.forEach(type => items.appendChild(createCollectionItem(type, variant)));
+    visibleItems.forEach(item => itemsGrid.appendChild(createCollectionItem(item.type, item.variant, group.groupKey)));
+    body.appendChild(itemsGrid);
 
-    body.append(items, control);
-    group.append(header, body);
-    return group;
-  }
-  
-  const primaryArea = document.createElement("div");
-  primaryArea.className = "mobile-primary-variants";
-  MOBILE_PRIMARY_VARIANTS.forEach(variant => {
-    const matching = typeOrder.filter(type => variantsByType.get(type)?.has(variant));
-    if (matching.length) {
-      const g = createCompactVariantGroup(variant, matching, columnLimit, true);
-      if (g) primaryArea.appendChild(g);
+    if (group.showBulkCheckbox) {
+      const control = document.createElement("div");
+      control.className = "mobile-compact-type-control";
+      const bulkCheckbox = createMobileTypeBulkCheckbox(group.groupKey, group.label);
+      control.appendChild(bulkCheckbox);
+      control.addEventListener("click", event => {
+        if (event.target === bulkCheckbox) return;
+        bulkCheckbox.checked = !bulkCheckbox.checked;
+        bulkCheckbox.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      body.appendChild(control);
     }
+
+    card.append(header, body);
+    layout.appendChild(card);
   });
-  if (primaryArea.children.length) layout.appendChild(primaryArea);
-  
-  const secondaryArea = document.createElement("div");
-  secondaryArea.className = "mobile-secondary-variants";
-  MOBILE_SECONDARY_VARIANTS.forEach(variant => {
-    const matching = typeOrder.filter(type => variantsByType.get(type)?.has(variant));
-    if (matching.length) {
-      const g = createCompactVariantGroup(variant, matching, columnLimit, false);
-      if (g) secondaryArea.appendChild(g);
-    }
-  });
-  if (secondaryArea.children.length) layout.appendChild(secondaryArea);
 
-  const standalones = PAGES[currentPageIndex].standalone;
-  if (standalones.length) {
-    const specialItems = document.createElement("div");
-    specialItems.className = "mobile-variant-special-items";
-
-    let specialCount = 0;
-    standalones.forEach(({ type }) => {
-      if (!(showUncheckedOnly && isItemChecked(type, null))) {
-        specialItems.appendChild(createCollectionItem(type, null));
-        specialCount++;
-      }
-    });
-
-    if (!showUncheckedOnly || specialCount > 0) {
-      const special = document.createElement("div");
-      const specialHeader = document.createElement("div");
-      const specialLabel = document.createElement("div");
-
-      special.className = "mobile-variant-special mobile-compact-variant-group";
-      specialHeader.className = "mobile-variant-special-header";
-      specialLabel.className = "mobile-variant-special-label";
-      specialLabel.textContent = "special";
-
-      specialHeader.appendChild(specialLabel);
-      special.append(specialHeader, specialItems);
-      layout.appendChild(special);
-    }
-  }
-  
   gallery.appendChild(layout);
 }
 
-function renderUncheckedFlatVariantView() {
+function renderUncheckedFlatTypeView() {
   const items = [];
   PAGES[currentPageIndex].collection.forEach(({ types }) => {
     types.forEach(typeData => {
       getVariants(typeData).forEach(variant => {
-        if (!isItemChecked(typeData.type, variant)) items.push({ type: typeData.type, variant });
+        if (!isItemChecked(typeData.type, variant)) {
+          items.push({ type: typeData.type, variant, groupKey: typeData.type });
+        }
       });
     });
   });
 
   PAGES[currentPageIndex].standalone.forEach(({ type }) => {
-    if (!isItemChecked(type, null)) items.push({ type, variant: null });
+    if (!isItemChecked(type, null)) {
+      items.push({ type, variant: null, groupKey: "special" });
+    }
   });
 
   if (items.length === 0) return;
@@ -1343,7 +1299,7 @@ function renderUncheckedFlatVariantView() {
   const container = document.createElement("div");
   container.className = "unchecked-flat-items";
   container.style.setProperty("--unchecked-flat-column-count", Math.max(1, items.length));
-  items.forEach(item => container.appendChild(createCollectionItem(item.type, item.variant)));
+  items.forEach(item => container.appendChild(createCollectionItem(item.type, item.variant, item.groupKey)));
   gallery.appendChild(container);
 
   requestAnimationFrame(() => {
@@ -1351,6 +1307,7 @@ function renderUncheckedFlatVariantView() {
     const headerRect = document.getElementById("header-area")?.getBoundingClientRect();
     const controlsRect = document.querySelector(".controls")?.getBoundingClientRect();
 
+    const labelHeight = parseFloat(getComputedStyle(root).getPropertyValue("--item-label-height")) || 10;
     const fixedHeight = (headerRect?.height || 0) + (controlsRect?.height || 0) + 30;
     const availableWidth = Math.max(1, captureRect.width - 16);
     const availableHeight = Math.max(1, captureRect.height - fixedHeight);
@@ -1359,7 +1316,9 @@ function renderUncheckedFlatVariantView() {
 
     for (let columns = 1; columns <= items.length; columns++) {
       const rows = Math.ceil(items.length / columns);
-      const size = Math.min((availableWidth - (columns - 1) * 2) / columns, (availableHeight - (rows - 1) * 2) / rows);
+      const sizeByWidth = (availableWidth - (columns - 1) * 2) / columns;
+      const sizeByHeight = (availableHeight - (rows - 1) * 2) / rows - labelHeight;
+      const size = Math.min(sizeByWidth, sizeByHeight);
 
       const variantCountByType = new Map();
       items.forEach(item => variantCountByType.set(item.type, (variantCountByType.get(item.type) || 0) + 1));
@@ -1381,29 +1340,23 @@ function renderUncheckedFlatVariantView() {
   });
 }
 
-function renderVariantView() {
+function renderTypeView() {
   if (showUncheckedOnly) {
-    renderUncheckedFlatVariantView();
+    renderUncheckedFlatTypeView();
     return;
   }
   if (isMobileView()) {
-    renderMobileVariantView();
+    renderMobileTypeView();
     return;
   }
 
-  const typeOrder = getVariantViewTypeOrder();
-  getAllVariantGroups().forEach(({ variant, itemsByType }) => {
-    const row = createVariantViewRow(variant, typeOrder, itemsByType);
+  const typeGroups = getAllTypeGroups();
+  const masterVariantOrder = getMasterVariantOrder(typeGroups);
+
+  typeGroups.forEach(group => {
+    const row = createTypeViewRow(group, masterVariantOrder);
     if (row) gallery.appendChild(row);
   });
-
-  const standalones = PAGES[currentPageIndex].standalone;
-  if (standalones.length > 0) {
-    const standaloneTypeOrder = standalones.map(({ type }) => type);
-    const standaloneMap = new Map(standalones.map(({ type }) => [type, { type, variant: null }]));
-    const row = createVariantViewRow("special", standaloneTypeOrder, standaloneMap, false);
-    if (row) gallery.appendChild(row);
-  }
 }
 
 function renderPagination() {
@@ -1463,7 +1416,7 @@ function updateSegmentUI() {
 
 function renderView() {
   gallery.replaceChildren();
-  document.body.classList.add("is-variant-view");
+  document.body.classList.add("is-type-view");
   
   document.body.className = document.body.className.replace(/\bpage-theme-\d+\b/g, "").trim();
   document.body.classList.add(`page-theme-${currentPageIndex % 4}`);
@@ -1483,9 +1436,9 @@ function renderView() {
     excludeModeGroup.style.display = "none";
   }
 
-  renderVariantView();
+  renderTypeView();
   updateCounter();
-  updateVariantBulkCheckboxes();
+  updateTypeBulkCheckboxes();
   scheduleAutoLayout();
 }
 
@@ -1506,7 +1459,7 @@ function contentFits() {
 }
 
 function findLargestItemSize() {
-  const minSize = isMobileView() ? 12 : 50;
+  const minSize = isMobileView() ? 12 : 42;
   let low = minSize, high = AUTO_FIT.maxItemSize;
   for (let i = 0; i < 14; i++) {
     const middle = (low + high) / 2;
