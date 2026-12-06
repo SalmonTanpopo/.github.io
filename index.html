@@ -42,7 +42,6 @@ body {
 }
 
 /* キャプチャ領域 */
-/* キャプチャ領域 */
 #capture {
   flex: 1;
   min-height: 0;
@@ -55,8 +54,18 @@ body {
   justify-content: flex-start;
 }
 
-/* C7MS (0番目のページ)：海賊風グラデーション */
+/* C8S1 (0番目のページ)：仮グラデーション（シアン〜白〜バイオレット） */
 body.page-0 #capture {
+  background-image: linear-gradient(
+    148deg,
+    rgba(0, 200, 190, 1),
+    rgba(245, 252, 255, 1) 18% 81%,
+    rgba(130, 60, 230, 1)
+  );
+}
+
+/* C7MS (1番目のページ)：海賊風グラデーション */
+body.page-1 #capture {
   background-image: linear-gradient(
     148deg,
     rgba(16, 44, 87, 1),
@@ -65,8 +74,8 @@ body.page-0 #capture {
   );
 }
 
-/* C7S4 (1番目のページ)：従来の水色と赤 */
-body.page-1 #capture {
+/* C7S4 (2番目のページ)：従来の水色と赤 */
+body.page-2 #capture {
   background-image: linear-gradient(
     148deg,
     rgba(140, 230, 255, 1),
@@ -75,8 +84,8 @@ body.page-1 #capture {
   );
 }
 
-/* C7S3 (2番目のページ)：従来のオレンジと青 */
-body.page-2 #capture {
+/* C7S3 (3番目のページ)：従来のオレンジと青 */
+body.page-3 #capture {
   background-image: linear-gradient(
     148deg,
     rgba(255, 93, 4, 1),
@@ -771,9 +780,6 @@ button {
   z-index: 1;
 }
 
-/* .item.checked.master::after {
-  border-color: #ffd700;
-} */
 .item.checked.master::after {
   border-color: #ffaa00;
 }
@@ -851,11 +857,11 @@ body.is-saving .mobile-variant-special-label {
 
 <script>
 const VARIANT_DISPLAY_ORDER = [
-  "normal", "fortune", "cursed", "liquid-gold","gold", "gummy", "galaxy", "holofoil", "cube", "gem", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat", "quack"
+  "normal", "infinite", "fortune", "cursed", "liquid-gold", "gold", "gummy", "galaxy", "holofoil", "cube", "gem", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat", "quack"
 ];
 
 const MOBILE_PRIMARY_VARIANTS = [
-  "normal", "fortune", "cursed", "liquid-gold","gold", "gummy", "galaxy", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"
+  "normal", "infinite", "fortune", "cursed", "liquid-gold", "gold", "gummy", "galaxy", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"
 ];
 
 const MOBILE_SECONDARY_VARIANTS = [
@@ -863,6 +869,19 @@ const MOBILE_SECONDARY_VARIANTS = [
 ];
 
 const PAGES = [
+  {
+    label: "C8S1",
+    collection: [
+      {
+        rarity: "normal",
+        types: [
+          { type: "a", variants: ["normal", "infinite"] },
+          { type: "b", variants: ["normal", "infinite"] }
+        ]
+      }
+    ],
+    standalone: []
+  },
   {
     label: "C7MS",
     collection: [
@@ -883,7 +902,6 @@ const PAGES = [
           { type: "12", variants: ["normal", "fortune", "cursed","liquid-gold"] },
           { type: "13", variants: ["normal", "fortune", "cursed","liquid-gold"] },
           { type: "14", variants: ["normal", "fortune", "cursed","liquid-gold"] },
-
         ]
       }
     ],
@@ -1038,42 +1056,6 @@ function isItemChecked(type, variant) {
   return state === "true" || state === "master";
 }
 
-// function drawCheckMark(canvas, state = "true") {
-//   const ctx = canvas.getContext("2d");
-//   if (!ctx) return;
-//   canvas.width = canvas.height = 200;
-//   ctx.clearRect(0, 0, 200, 200);
-//   ctx.save();
-//   ctx.scale(2, 2);
-
-//   ctx.shadowColor = "rgba(0, 0, 0, 0.75)";
-//   ctx.shadowBlur = 5;
-//   ctx.shadowOffsetX = ctx.shadowOffsetY = 2;
-
-//   ctx.beginPath();
-//   ctx.moveTo(25, 50);
-//   ctx.lineTo(45, 70);
-//   ctx.lineTo(80, 25);
-//   ctx.lineCap = ctx.lineJoin = "round";
-
-//   ctx.strokeStyle = "rgba(0, 0, 0, 0.65)";
-//   ctx.lineWidth = 30;
-//   ctx.stroke();
-
-//   ctx.strokeStyle = "#ffffff";
-//   ctx.lineWidth = 20;
-//   ctx.stroke();
-
-//   ctx.shadowColor = "transparent";
-//   let strokeColor = "#ff2a2a";
-//   if (state === "master") strokeColor = "#ffd700";
-//   else if (state === "blue") strokeColor = "#007bff";
-//   ctx.strokeStyle = strokeColor;
-//   ctx.lineWidth = 12;
-//   ctx.stroke();
-
-//   ctx.restore();
-// }
 function drawCheckMark(canvas, state = "true") {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
@@ -1129,63 +1111,6 @@ function updateItemVisual(item, state) {
     if (canvas) drawCheckMark(canvas, state);
   }
 }
-
-// function createCollectionItem(type, variant = null) {
-//   const key = getStorageKey(type, variant);
-//   const state = getItemState(type, variant);
-  
-//   const item = document.createElement("div");
-//   const image = document.createElement("img");
-  
-//   item.className = "item";
-//   item.dataset.storageKey = key;
-//   item.dataset.type = type;
-//   if (variant !== null) item.dataset.variant = variant;
-  
-//   image.className = "collection-image";
-//   image.src = variant === null ? `images/special/${type}.webp` : `images/${variant}/${type}_${variant}.webp`;
-//   image.alt = variant === null ? type : `${type} ${variant}`;
-  
-//   const canvas = createCheckCanvas(state);
-//   item.append(image, canvas);
-
-//   updateItemVisual(item, state);
-
-//   item.addEventListener("click", () => {
-//     const currentState = getItemState(type, variant);
-//     let nextState;
-
-//     if (showUncheckedOnly) {
-//       if (isExcludeMode) {
-//         nextState = (currentState === "true" || currentState === "master") ? "false" : "true";
-//       } else {
-//         nextState = (currentState === "blue") ? "false" : "blue";
-//       }
-//     } else {
-//       if (isMasterMode) {
-//         nextState = (currentState === "master") ? "true" : "master";
-//       } else {
-//         if (currentState === "blue") {
-//           nextState = "true";
-//         } else {
-//           nextState = (currentState === "true" || currentState === "master") ? "false" : "true";
-//         }
-//       }
-//     }
-
-//     localStorage.setItem(key, nextState);
-//     updateItemVisual(item, nextState);
-
-//     if (showUncheckedOnly && isExcludeMode && nextState !== "false") {
-//       renderView();
-//     } else {
-//       updateCounter();
-//       updateVariantBulkCheckboxes();
-//     }
-//   });
-  
-//   return item;
-// }
 
 function createCollectionItem(type, variant = null) {
   const key = getStorageKey(type, variant);
@@ -1408,7 +1333,7 @@ function renderMobileVariantView() {
     types.forEach(typeData => variantsByType.set(typeData.type, new Set(getVariants(typeData))));
   });
   
-  // C7MSページの場合は1行5個固定、それ以外のページは従来の自動計算
+  // C7MSページの場合は1行7個固定、それ以外のページは従来の自動計算
   const isC7MS = PAGES[currentPageIndex].label === "C7MS";
   const columnLimit = isC7MS ? 7 : Math.ceil(typeOrder.length / Math.ceil(typeOrder.length / 13));
 
