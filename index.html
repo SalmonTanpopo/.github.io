@@ -250,13 +250,6 @@ body.is-saving .controls {
   grid-template-columns: repeat(var(--type-view-column-count), var(--item-size));
 }
 
-.type-view-placeholder {
-  width: var(--item-size);
-  height: calc(var(--item-size) + var(--item-label-height));
-  visibility: hidden;
-  pointer-events: none;
-}
-
 /* スマホ用レイアウト初期非表示 */
 .mobile-type-layout {
   display: none;
@@ -853,7 +846,7 @@ const PAGES = [
         types: [
           { type: "water", variants: ["normal","gold","quack","gummy","galaxy","gem","holofoil"] },
           { type: "ghost", variants: ["normal","gold","gummy","galaxy","holofoil"] },
-          { type: "peely", variants: ["normal","gold","gummy","galaxy","holofoil"] }
+          { type: "peely", variants: ["normal","gold","gummy","galaxy","holofoil"] },
         ]
       }
     ],
@@ -1085,23 +1078,6 @@ function getAllTypeGroups() {
   return groups;
 }
 
-/* 全 type で共通表示する variant 列順を取得 */
-function getMasterVariantOrder(typeGroups) {
-  const variantSet = new Set();
-  typeGroups.forEach(group => {
-    if (group.groupKey !== "special") {
-      group.items.forEach(item => {
-        if (item.variant !== null) variantSet.add(item.variant);
-      });
-    }
-  });
-  const discovered = [...variantSet];
-  return [
-    ...VARIANT_DISPLAY_ORDER.filter(v => variantSet.has(v)),
-    ...discovered.filter(v => !VARIANT_DISPLAY_ORDER.includes(v))
-  ];
-}
-
 function getRenderedTypeItems(groupKey) {
   return [...gallery.querySelectorAll(".item[data-group]")].filter(item => item.dataset.group === groupKey);
 }
@@ -1147,7 +1123,7 @@ function updateTypeBulkCheckboxes() {
   });
 }
 
-function createTypeViewRow(group, masterVariantOrder) {
+function createTypeViewRow(group) {
   const row = document.createElement("div");
   const header = document.createElement("div");
   const label = document.createElement("div");
@@ -1162,31 +1138,11 @@ function createTypeViewRow(group, masterVariantOrder) {
   itemArea.className = "type-view-items";
   if (!group.showBulkCheckbox) itemArea.classList.add("no-bulk-checkbox");
 
-  if (group.groupKey === "special") {
-    const visibleItems = group.items.filter(item => !(showUncheckedOnly && isItemChecked(item.type, null)));
-    if (showUncheckedOnly && visibleItems.length === 0) return null;
-    itemArea.style.setProperty("--type-view-column-count", Math.max(1, visibleItems.length));
-    visibleItems.forEach(item => itemArea.appendChild(createCollectionItem(item.type, null, group.groupKey)));
-  } else if (showUncheckedOnly) {
-    const visibleItems = group.items.filter(item => !isItemChecked(item.type, item.variant));
-    if (visibleItems.length === 0) return null;
-    itemArea.style.setProperty("--type-view-column-count", Math.max(1, visibleItems.length));
-    visibleItems.forEach(item => itemArea.appendChild(createCollectionItem(item.type, item.variant, group.groupKey)));
-  } else {
-    const itemsByVariant = new Map(group.items.map(item => [item.variant, item]));
-    const columnCount = Math.max(1, masterVariantOrder.length);
-    itemArea.style.setProperty("--type-view-column-count", columnCount);
-    masterVariantOrder.forEach(variant => {
-      const item = itemsByVariant.get(variant);
-      if (item) {
-        itemArea.appendChild(createCollectionItem(item.type, item.variant, group.groupKey));
-      } else {
-        const ph = document.createElement("div");
-        ph.className = "type-view-placeholder";
-        itemArea.appendChild(ph);
-      }
-    });
-  }
+  const visibleItems = group.items.filter(item => !(showUncheckedOnly && isItemChecked(item.type, item.variant)));
+  if (showUncheckedOnly && visibleItems.length === 0) return null;
+
+  itemArea.style.setProperty("--type-view-column-count", Math.max(1, visibleItems.length));
+  visibleItems.forEach(item => itemArea.appendChild(createCollectionItem(item.type, item.variant, group.groupKey)));
 
   if (group.showBulkCheckbox) {
     const bulkCell = document.createElement("div");
@@ -1249,7 +1205,7 @@ function renderMobileTypeView() {
     body.className = "mobile-compact-type-body";
     itemsGrid.className = "mobile-compact-type-items";
 
-    const cols = showUncheckedOnly ? Math.min(columnLimit, Math.max(1, visibleItems.length)) : columnLimit;
+    const cols = Math.min(columnLimit, Math.max(1, visibleItems.length));
     itemsGrid.style.setProperty("--mobile-type-column-count", cols);
 
     header.appendChild(label);
@@ -1350,11 +1306,8 @@ function renderTypeView() {
     return;
   }
 
-  const typeGroups = getAllTypeGroups();
-  const masterVariantOrder = getMasterVariantOrder(typeGroups);
-
-  typeGroups.forEach(group => {
-    const row = createTypeViewRow(group, masterVariantOrder);
+  getAllTypeGroups().forEach(group => {
+    const row = createTypeViewRow(group);
     if (row) gallery.appendChild(row);
   });
 }
