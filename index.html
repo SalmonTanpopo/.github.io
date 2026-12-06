@@ -41,7 +41,7 @@ body {
   font-family: "Noto Sans JP", sans-serif;
 }
 
-/* キャプチャ領域 */
+/* キャプチャ領域（デフォルト背景グラデーション） */
 #capture {
   flex: 1;
   min-height: 0;
@@ -52,10 +52,6 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-}
-
-/* C8S1 (0番目のページ)：仮グラデーション（シアン〜白〜バイオレット） */
-body.page-0 #capture {
   background-image: linear-gradient(
     148deg,
     rgba(0, 200, 190, 1),
@@ -64,8 +60,17 @@ body.page-0 #capture {
   );
 }
 
-/* C7MS (1番目のページ)：海賊風グラデーション */
-body.page-1 #capture {
+/* ページ別グラデーションバリエーション（週が増えても循環して適用） */
+body.page-theme-0 #capture {
+  background-image: linear-gradient(
+    148deg,
+    rgba(0, 200, 190, 1),
+    rgba(245, 252, 255, 1) 18% 81%,
+    rgba(130, 60, 230, 1)
+  );
+}
+
+body.page-theme-1 #capture {
   background-image: linear-gradient(
     148deg,
     rgba(16, 44, 87, 1),
@@ -74,8 +79,7 @@ body.page-1 #capture {
   );
 }
 
-/* C7S4 (2番目のページ)：従来の水色と赤 */
-body.page-2 #capture {
+body.page-theme-2 #capture {
   background-image: linear-gradient(
     148deg,
     rgba(140, 230, 255, 1),
@@ -84,8 +88,7 @@ body.page-2 #capture {
   );
 }
 
-/* C7S3 (3番目のページ)：従来のオレンジと青 */
-body.page-3 #capture {
+body.page-theme-3 #capture {
   background-image: linear-gradient(
     148deg,
     rgba(255, 93, 4, 1),
@@ -868,148 +871,39 @@ const MOBILE_SECONDARY_VARIANTS = [
   "holofoil", "cube", "gem", "quack"
 ];
 
+const ALL_VARIANTS = [
+  "normal", "infinite", "fortune", "cursed", "liquid-gold", "gold", "gummy", "galaxy", "holofoil", "cube", "gem", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat", "quack"
+];
+
 const PAGES = [
   {
-    label: "C8S1",
+    label: "week1",
     collection: [
       {
         rarity: "normal",
         types: [
-          { type: "a", variants: ["normal", "infinite"] },
-          { type: "b", variants: ["normal", "infinite"] }
+          { type: "water", variants: [...ALL_VARIANTS] },
+          { type: "ghost", variants: [...ALL_VARIANTS] },
+          { type: "peely", variants: [...ALL_VARIANTS] }
         ]
       }
     ],
     standalone: []
-  },
-  {
-    label: "C7MS",
-    collection: [
-      {
-        rarity: "normal",
-        types: [
-          { type: "1", variants: ["normal", "fortune", "cursed","liquid-gold"] },
-          { type: "2", variants: ["normal", "fortune", "cursed","liquid-gold"] },
-          { type: "3", variants: ["normal", "fortune", "cursed","liquid-gold"] },
-          { type: "4", variants: ["normal", "fortune", "cursed","liquid-gold"] },
-          { type: "5", variants: ["normal", "fortune", "cursed","liquid-gold"] },
-          { type: "6", variants: ["normal", "fortune", "cursed","liquid-gold"] },
-          { type: "7", variants: ["normal", "fortune", "cursed","liquid-gold"] },
-          { type: "8", variants: ["normal", "fortune", "cursed","liquid-gold"] },
-          { type: "9", variants: ["normal", "fortune", "cursed","liquid-gold"] },
-          { type: "10", variants: ["normal", "fortune", "cursed","liquid-gold"] },
-          { type: "11", variants: ["normal", "fortune", "cursed","liquid-gold"] },
-          { type: "12", variants: ["normal", "fortune", "cursed","liquid-gold"] },
-          { type: "13", variants: ["normal", "fortune", "cursed","liquid-gold"] },
-          { type: "14", variants: ["normal", "fortune", "cursed","liquid-gold"] },
-        ]
-      }
-    ],
-    standalone: [{ type: "15" }, { type: "16" }, { type: "17" }]
-  },
-  {
-    label: "C7S4",
-    collection: [
-      {
-        rarity: "rare",
-        types: [
-          { type: "bush", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat","quack"] },
-          { type: "adventure", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat","quack"] },
-          { type: "jonesy", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat","quack"] },
-          { type: "8-bit", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-          { type: "stormscout", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-          { type: "onigiri", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-          { type: "birthday", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-        ]
-      },
-      {
-        rarity: "epic",
-        types: [
-          { type: "sonic", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-          { type: "shadow", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-          { type: "tails", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-          { type: "overshield", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-          { type: "pond", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-          { type: "morgana", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-          { type: "dumpsterdive", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-          { type: "honey", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-        ]
-      },
-      {
-        rarity: "legendary",
-        types: [
-          { type: "jackrabbit", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-          { type: "killswitch", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-          { type: "xray", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-          { type: "crash", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-          { type: "blinky", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-          { type: "vampire", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-          { type: "thedeer", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-          { type: "willow", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-        ]
-      },
-      {
-        rarity: "mythic",
-        types: [
-          { type: "klombo", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat","quack"] },
-          { type: "crown", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat"] },
-          { type: "spookydash", variants: ["normal", "gold", "cheat-master","loot-hacker","bounty-hunter","trick-or-treat","quack"] }
-        ]
-      }
-    ],
-    standalone: [{ type: "rockman" }]
-  },
-  {
-    label: "C7S3",
-    collection: [
-      {
-        rarity: "rare",
-        types: [
-          { type: "water", variants: ["normal", "gold", "gummy", "galaxy", "holofoil", "quack", "gem"] },
-          { type: "fire", variants: ["normal", "gold", "gummy", "galaxy", "holofoil", "cube", "quack"] },
-          { type: "earth", variants: ["normal", "gold", "gummy", "galaxy", "cube", "quack", "gem"] },
-          { type: "air", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
-          { type: "fish", variants: ["normal", "gold", "gummy", "galaxy", "cube"] }
-        ]
-      },
-      {
-        rarity: "epic",
-        types: [
-          { type: "ghost", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
-          { type: "king", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
-          { type: "striker", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
-          { type: "duck", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
-          { type: "demon", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
-          { type: "aura", variants: ["normal", "gold", "gummy", "galaxy", "gem"] }
-        ]
-      },
-      {
-        rarity: "legendary",
-        types: [
-          { type: "dream", variants: ["normal", "gold", "gummy", "galaxy", "cube"] },
-          { type: "punk", variants: ["normal", "gold", "gummy", "galaxy", "cube"] },
-          { type: "boss", variants: ["normal", "gold", "gummy", "galaxy", "cube"] },
-          { type: "seven", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
-          { type: "peely", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
-          { type: "llama", variants: ["normal", "gold", "gummy", "galaxy", "gem"] }
-        ]
-      },
-      {
-        rarity: "mythic",
-        types: [
-          { type: "zero", variants: ["normal", "gold", "gummy", "galaxy", "holofoil", "cube", "quack", "gem"] },
-          { type: "grim", variants: ["normal", "gold", "gummy", "galaxy", "holofoil", "cube", "gem"] },
-          { type: "batman", variants: ["normal", "gold", "gummy", "galaxy", "holofoil", "cube"] }
-        ]
-      }
-    ],
-    standalone: [
-      { type: "peanut" }, { type: "vini" }, { type: "pollo" }, { type: "john" }, { type: "ironmouse" }
-    ]
   }
 ];
 
-let currentPageIndex = 0;
+const LAST_PAGE_STORAGE_KEY = "selected_week_page_label";
+
+function loadInitialPageIndex() {
+  const savedLabel = localStorage.getItem(LAST_PAGE_STORAGE_KEY);
+  if (savedLabel) {
+    const foundIndex = PAGES.findIndex(page => page.label === savedLabel);
+    if (foundIndex !== -1) return foundIndex;
+  }
+  return 0;
+}
+
+let currentPageIndex = loadInitialPageIndex();
 let showUncheckedOnly = false;
 let isMasterMode = false;
 let isExcludeMode = false;
@@ -1128,8 +1022,8 @@ function createCollectionItem(type, variant = null) {
 
   image.className = "collection-image";
   image.src = variant === null
-    ? `images/${pageFolder}/special/${type}.webp`
-    : `images/${pageFolder}/${variant}/${type}_${variant}.webp`;
+    ? `images/${pageFolder}/${type}/${type}.webp`
+    : `images/${pageFolder}/${type}/${type}_${variant}.webp`;
   image.alt = variant === null ? type : `${type} ${variant}`;
   
   const canvas = createCheckCanvas(state);
@@ -1333,9 +1227,7 @@ function renderMobileVariantView() {
     types.forEach(typeData => variantsByType.set(typeData.type, new Set(getVariants(typeData))));
   });
   
-  // C7MSページの場合は1行7個固定、それ以外のページは従来の自動計算
-  const isC7MS = PAGES[currentPageIndex].label === "C7MS";
-  const columnLimit = isC7MS ? 7 : Math.ceil(typeOrder.length / Math.ceil(typeOrder.length / 13));
+  const columnLimit = Math.max(1, Math.ceil(typeOrder.length / Math.ceil(typeOrder.length / 13)));
 
   const layout = document.createElement("div");
   
@@ -1527,15 +1419,7 @@ function renderPagination() {
     btn.addEventListener("click", () => {
       if (currentPageIndex !== index) {
         currentPageIndex = index;
-        if (currentPageIndex !== 0 && showUncheckedOnly) {
-          showUncheckedOnly = false;
-          uncheckedButton.classList.remove("active");
-          
-          if (isExcludeMode) {
-            isExcludeMode = false;
-            updateSegmentUI();
-          }
-        }
+        localStorage.setItem(LAST_PAGE_STORAGE_KEY, page.label);
         renderPagination();
         renderView();
       }
@@ -1581,11 +1465,13 @@ function renderView() {
   gallery.replaceChildren();
   document.body.classList.add("is-variant-view");
   
-  document.body.className = document.body.className.replace(/\bpage-\d+\b/g, "").trim();
-  document.body.classList.add(`page-${currentPageIndex}`);
+  document.body.className = document.body.className.replace(/\bpage-theme-\d+\b/g, "").trim();
+  document.body.classList.add(`page-theme-${currentPageIndex % 4}`);
+
+  localStorage.setItem(LAST_PAGE_STORAGE_KEY, PAGES[currentPageIndex].label);
 
   if (uncheckedButton) {
-    uncheckedButton.style.visibility = (currentPageIndex === 0) ? "visible" : "hidden";
+    uncheckedButton.style.visibility = "visible";
   }
 
   if (showUncheckedOnly) {
@@ -1781,7 +1667,7 @@ async function savePNG() {
       saveOverlayImg.src = currentObjectURL;
       saveOverlay.classList.add("active");
     } else {
-      downloadPNGBlob(pngBlob, `collection_page${currentPageIndex + 1}.png`);
+      downloadPNGBlob(pngBlob, `collection_${PAGES[currentPageIndex].label}.png`);
     }
   } catch (error) {
     console.error(error);
