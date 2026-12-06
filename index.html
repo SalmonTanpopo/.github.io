@@ -181,6 +181,15 @@ body.is-saving .controls {
   align-content: center;
 }
 
+/* 複数typeを横並びにする行ラッパー（最大3個まで） */
+.type-view-line {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--gap-block);
+}
+
 .type-view-row {
   flex: 0 0 auto;
   display: flex;
@@ -592,7 +601,7 @@ button {
     gap: 2px;
   }
 
-  body.is-type-view .type-view-row { display: none; }
+  body.is-type-view .type-view-line { display: none; }
 
   .mobile-type-layout {
     width: max-content;
@@ -600,6 +609,14 @@ button {
     flex-direction: column;
     align-items: center;
     gap: 2px;
+  }
+
+  .mobile-type-line {
+    width: max-content;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 3px;
   }
 
   .mobile-compact-type-group {
@@ -654,9 +671,9 @@ button {
   }
 
   .mobile-compact-type-control {
-    flex: 0 0 30px;
-    width: 30px;
-    min-width: 30px;
+    flex: 0 0 24px;
+    width: 24px;
+    min-width: 24px;
     min-height: calc(var(--item-size) + var(--item-label-height));
     display: flex;
     align-items: center;
@@ -669,8 +686,8 @@ button {
   }
 
   .mobile-compact-type-control .type-view-bulk-checkbox {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     margin: 0;
     accent-color: #ff5a5a;
     background: rgba(255, 255, 255, 0.92);
@@ -859,7 +876,7 @@ const PAGES = [
         ]
       }
     ],
-    standalone: [{type:"nox(time)"}]
+    standalone: [{ type: "nox(time)" }]
   }
 ];
 
@@ -1087,6 +1104,36 @@ function getAllTypeGroups() {
   return groups;
 }
 
+/* variantが少ないtype（3個以下）を最大3つまで同じ行にまとめる */
+function groupTypeRowsIntoLines(typeGroups) {
+  const lines = [];
+  let currentCompactLine = [];
+
+  typeGroups.forEach(group => {
+    const isCompact = group.groupKey !== "special" && group.items.length <= 3;
+
+    if (isCompact) {
+      currentCompactLine.push(group);
+      if (currentCompactLine.length === 3) {
+        lines.push(currentCompactLine);
+        currentCompactLine = [];
+      }
+    } else {
+      if (currentCompactLine.length > 0) {
+        lines.push(currentCompactLine);
+        currentCompactLine = [];
+      }
+      lines.push([group]);
+    }
+  });
+
+  if (currentCompactLine.length > 0) {
+    lines.push(currentCompactLine);
+  }
+
+  return lines;
+}
+
 function getRenderedTypeItems(groupKey) {
   return [...gallery.querySelectorAll(".item[data-group]")].filter(item => item.dataset.group === groupKey);
 }
@@ -1190,6 +1237,7 @@ function createMobileTypeBulkCheckbox(groupKey, label) {
 
 function renderMobileTypeView() {
   const typeGroups = getAllTypeGroups();
+  const lines = groupTypeRowsIntoLines(typeGroups);
   const maxItemsInGroup = Math.max(1, ...typeGroups.map(g => g.items.length));
   // スマホは1行最大8列で折り返し（16個なら8×2）
   const columnLimit = maxItemsInGroup <= 8 ? maxItemsInGroup : Math.ceil(maxItemsInGroup / Math.ceil(maxItemsInGroup / 8));
@@ -1197,45 +1245,54 @@ function renderMobileTypeView() {
   const layout = document.createElement("div");
   layout.className = "mobile-type-layout";
 
-  typeGroups.forEach(group => {
-    const visibleItems = group.items.filter(item => !(showUncheckedOnly && isItemChecked(item.type, item.variant)));
-    if (showUncheckedOnly && visibleItems.length === 0) return;
+  lines.forEach(lineGroups => {
+    const lineDiv = document.createElement("div");
+    lineDiv.className = "mobile-type-line";
 
-    const card = document.createElement("div");
-    const header = document.createElement("div");
-    const label = document.createElement("div");
-    const body = document.createElement("div");
-    const itemsGrid = document.createElement("div");
+    lineGroups.forEach(group => {
+      const visibleItems = group.items.filter(item => !(showUncheckedOnly && isItemChecked(item.type, item.variant)));
+      if (showUncheckedOnly && visibleItems.length === 0) return;
 
-    card.className = "mobile-compact-type-group";
-    header.className = "mobile-compact-type-header";
-    label.className = "mobile-compact-type-label";
-    label.textContent = group.label;
-    body.className = "mobile-compact-type-body";
-    itemsGrid.className = "mobile-compact-type-items";
+      const card = document.createElement("div");
+      const header = document.createElement("div");
+      const label = document.createElement("div");
+      const body = document.createElement("div");
+      const itemsGrid = document.createElement("div");
 
-    const cols = Math.min(columnLimit, Math.max(1, visibleItems.length));
-    itemsGrid.style.setProperty("--mobile-type-column-count", cols);
+      card.className = "mobile-compact-type-group";
+      header.className = "mobile-compact-type-header";
+      label.className = "mobile-compact-type-label";
+      label.textContent = group.label;
+      body.className = "mobile-compact-type-body";
+      itemsGrid.className = "mobile-compact-type-items";
 
-    header.appendChild(label);
-    visibleItems.forEach(item => itemsGrid.appendChild(createCollectionItem(item.type, item.variant, group.groupKey)));
-    body.appendChild(itemsGrid);
+      const cols = Math.min(columnLimit, Math.max(1, visibleItems.length));
+      itemsGrid.style.setProperty("--mobile-type-column-count", cols);
 
-    if (group.showBulkCheckbox) {
-      const control = document.createElement("div");
-      control.className = "mobile-compact-type-control";
-      const bulkCheckbox = createMobileTypeBulkCheckbox(group.groupKey, group.label);
-      control.appendChild(bulkCheckbox);
-      control.addEventListener("click", event => {
-        if (event.target === bulkCheckbox) return;
-        bulkCheckbox.checked = !bulkCheckbox.checked;
-        bulkCheckbox.dispatchEvent(new Event("change", { bubbles: true }));
-      });
-      body.appendChild(control);
+      header.appendChild(label);
+      visibleItems.forEach(item => itemsGrid.appendChild(createCollectionItem(item.type, item.variant, group.groupKey)));
+      body.appendChild(itemsGrid);
+
+      if (group.showBulkCheckbox) {
+        const control = document.createElement("div");
+        control.className = "mobile-compact-type-control";
+        const bulkCheckbox = createMobileTypeBulkCheckbox(group.groupKey, group.label);
+        control.appendChild(bulkCheckbox);
+        control.addEventListener("click", event => {
+          if (event.target === bulkCheckbox) return;
+          bulkCheckbox.checked = !bulkCheckbox.checked;
+          bulkCheckbox.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        body.appendChild(control);
+      }
+
+      card.append(header, body);
+      lineDiv.appendChild(card);
+    });
+
+    if (lineDiv.children.length > 0) {
+      layout.appendChild(lineDiv);
     }
-
-    card.append(header, body);
-    layout.appendChild(card);
   });
 
   gallery.appendChild(layout);
@@ -1315,9 +1372,19 @@ function renderTypeView() {
     return;
   }
 
-  getAllTypeGroups().forEach(group => {
-    const row = createTypeViewRow(group);
-    if (row) gallery.appendChild(row);
+  const lines = groupTypeRowsIntoLines(getAllTypeGroups());
+  lines.forEach(lineGroups => {
+    const lineDiv = document.createElement("div");
+    lineDiv.className = "type-view-line";
+
+    lineGroups.forEach(group => {
+      const row = createTypeViewRow(group);
+      if (row) lineDiv.appendChild(row);
+    });
+
+    if (lineDiv.children.length > 0) {
+      gallery.appendChild(lineDiv);
+    }
   });
 }
 
