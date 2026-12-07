@@ -5,11 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>コレクション</title>
 
-<!-- Google Fonts (Noto Sans JP / Anton) の読み込み -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
-
 <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
 
 <style>
@@ -19,7 +17,6 @@
   --gap-item: 2px;
   --gap-block: 5px;
   --variant-bulk-column-width: 22px;
-  --variant-label-column-width: 72px;
 }
 
 * { box-sizing: border-box; }
@@ -42,7 +39,6 @@ body {
   font-family: "Noto Sans JP", sans-serif;
 }
 
-/* キャプチャ領域（part1のグラデーションで固定） */
 #capture {
   flex: 1;
   min-height: 0;
@@ -53,12 +49,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  background-image: linear-gradient(
-    148deg,
-    rgba(0, 200, 190, 1),
-    rgba(245, 252, 255, 1) 18% 81%,
-    rgba(130, 60, 230, 1)
-  );
+  background-image: linear-gradient(148deg, rgba(0, 200, 190, 1), rgba(245, 252, 255, 1) 18% 81%, rgba(130, 60, 230, 1));
 }
 
 #collection-content {
@@ -69,7 +60,6 @@ body {
   justify-content: flex-start;
 }
 
-/* ヘッダー & カウンター & ページネーション統合領域 */
 #header-area {
   width: 100%;
   margin-bottom: 5px;
@@ -88,9 +78,7 @@ body {
   -webkit-text-stroke: 1.5px #000000;
 }
 
-/* TOTAL左右のページネーションボタン容器 */
-#pagination-left,
-#pagination-right {
+#pagination-left, #pagination-right {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -114,7 +102,6 @@ body {
 
 .page-btn.active {
   background: #ff5d04;
-  border-color: #ffffff;
   box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
 }
 
@@ -124,7 +111,6 @@ body.is-saving .controls {
   display: none;
 }
 
-/* ギャラリー & typeレイアウト */
 #gallery {
   width: 100%;
   display: flex;
@@ -144,7 +130,6 @@ body.is-saving .controls {
   align-content: center;
 }
 
-/* 複数typeを横並びにする行ラッパー */
 .type-view-line {
   flex: 0 0 auto;
   display: flex;
@@ -165,32 +150,17 @@ body.is-saving .controls {
   box-shadow: 0 3px 5px rgba(0, 0, 0, 0.08);
 }
 
-.type-view-header {
-  flex: 0 0 var(--variant-label-column-width);
-  width: var(--variant-label-column-width);
-  height: calc(var(--item-size) + var(--item-label-height));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-}
-
 .type-view-label {
-  width: 100%;
-  max-width: 100%;
   padding: 3px 4px 4px;
   color: #ffffff;
   background: rgba(0, 0, 0, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.92);
   border-radius: 4px;
-  overflow: hidden;
   white-space: nowrap;
-  text-overflow: clip;
   font-family: "Anton", "Impact", "Arial Black", sans-serif;
   font-size: clamp(10px, calc(var(--item-size) * 0.22), 15px);
   line-height: 1;
   letter-spacing: 0.4px;
-  text-align: center;
   text-transform: uppercase;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 1), 0 0 3px rgba(0, 0, 0, 0.9);
   -webkit-text-stroke: 0.7px #000000;
@@ -220,16 +190,8 @@ body.is-saving .controls {
   gap: var(--gap-item);
 }
 
-.type-view-items.no-bulk-checkbox {
-  grid-template-columns: repeat(var(--type-view-column-count), var(--item-size));
-}
+.mobile-type-layout { display: none; }
 
-/* スマホ用レイアウト初期非表示 */
-.mobile-type-layout {
-  display: none;
-}
-
-/* アイテム・チェック領域（画像＋下部の極小variant名） */
 .item {
   position: relative;
   width: var(--item-size);
@@ -237,7 +199,6 @@ body.is-saving .controls {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
   flex-shrink: 0;
   cursor: pointer;
 }
@@ -268,7 +229,6 @@ body.is-saving .controls {
   background: rgba(0, 0, 0, 0.68);
   color: #ffffff;
   border-radius: 0 0 3px 3px;
-  font-family: "Noto Sans JP", sans-serif;
   font-size: clamp(6px, calc(var(--item-size) * 0.145), 9.5px);
   font-weight: 700;
   line-height: 1;
@@ -294,7 +254,6 @@ body.is-saving .controls {
 
 .item.checked .check-canvas { display: block; }
 
-/* ボタンコントロール群：Gridで中央固定レイアウトを構築 */
 .controls {
   z-index: 10;
   position: absolute;
@@ -305,22 +264,12 @@ body.is-saving .controls {
   align-items: center;
   justify-items: center;
   gap: 12px;
-  margin: 0;
   transform: translateY(-50%);
 }
 
-#btn-toggle-master,
-#exclude-mode-group {
-  grid-column: 1;
-}
-
-#btn-toggle-unchecked {
-  grid-column: 2;
-}
-
-#btn-save {
-  grid-column: 3;
-}
+#btn-toggle-master, #exclude-mode-group { grid-column: 1; }
+#btn-toggle-unchecked { grid-column: 2; }
+#btn-save { grid-column: 3; }
 
 button {
   min-width: 70px;
@@ -334,23 +283,14 @@ button {
   background: #ffddff;
   font-size: 18px;
   font-weight: bold;
-  line-height: normal;
   white-space: nowrap;
   cursor: pointer;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   font-family: "Noto Sans JP", sans-serif;
 }
 
-#btn-toggle-master {
-  width: 60px;
-  padding: 0;
-}
-
-#btn-toggle-master #icon-crown-svg {
-  fill: #ffd700;
-  stroke: #b8860b;
-  transition: all 0.2s ease;
-}
+#btn-toggle-master { width: 60px; padding: 0; }
+#btn-toggle-master #icon-crown-svg { fill: #ffd700; stroke: #b8860b; transition: all 0.2s ease; }
 
 #btn-toggle-unchecked.active {
   background: #ff5d04;
@@ -364,17 +304,11 @@ button {
   border-color: #ffffff;
   box-shadow: 0 0 8px rgba(255, 140, 0, 0.8);
 }
+#btn-toggle-master.active #icon-crown-svg { fill: #fff700; stroke: #ffffff; }
 
-#btn-toggle-master.active #icon-crown-svg {
-  fill: #fff700;
-  stroke: #ffffff;
-}
-
-/* セグメントコントロール（青チェック / ゴミ箱 マークの切替スイッチ） */
 .segment-control {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   width: 60px;
   height: 46px;
   background: #e6e6e6;
@@ -389,43 +323,24 @@ button {
 
 .segment-btn {
   flex: 1;
-  width: 50%;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 5px;
-  background: transparent;
   transition: all 0.2s ease;
   pointer-events: none;
 }
 
-.segment-btn.active {
-  background: #ff5d04;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-}
+.segment-btn.active { background: #ff5d04; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); }
+.segment-btn #icon-check-svg { stroke: #007bff; }
+.segment-btn #icon-trash-svg { stroke: #555555; }
+.segment-btn.active svg { stroke: #ffffff !important; }
 
-.segment-btn #icon-check-svg {
-  stroke: #007bff;
-}
-.segment-btn.active #icon-check-svg {
-  stroke: #ffffff;
-}
-
-.segment-btn #icon-trash-svg {
-  stroke: #555555;
-}
-.segment-btn.active #icon-trash-svg {
-  stroke: #ffffff;
-}
-
-/* 保存用オーバーレイ */
 #save-overlay {
   display: none;
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
+  inset: 0;
   height: 100dvh;
   background: rgba(0, 0, 0, 0.9);
   z-index: 9999;
@@ -433,7 +348,6 @@ button {
   align-items: center;
   justify-content: center;
   padding: 20px 15px;
-  box-sizing: border-box;
   touch-action: none;
 }
 
@@ -443,10 +357,8 @@ button {
   color: #ffffff;
   font-size: 14px;
   font-weight: bold;
-  text-align: center;
   margin-bottom: 15px;
   line-height: 1.4;
-  flex-shrink: 0;
 }
 
 #save-overlay-img {
@@ -455,11 +367,6 @@ button {
   object-fit: contain;
   border-radius: 8px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-  flex-shrink: 1;
-  min-height: 0;
-  pointer-events: auto;
-  user-select: auto;
-  -webkit-user-select: auto;
   -webkit-touch-callout: default;
 }
 
@@ -467,100 +374,36 @@ button {
   margin-top: 20px;
   padding: 12px 40px;
   font-size: 16px;
-  font-weight: bold;
   color: #333333;
   background: #ffffff;
   border: none;
   border-radius: 25px;
-  cursor: pointer;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-  flex-shrink: 0;
 }
 
-/* PC版スタイル */
+/* PC版 */
 @media (min-width: 769px) {
-  #collection-content {
-    width: max-content;
-    max-width: 100%;
-  }
-  #capture {
-    position: relative;
-    padding-right: 6px;
-  }
+  #collection-content { width: max-content; max-width: 100%; }
+  #capture { position: relative; }
   #header-area { position: static; }
-  .controls {
-    top: 18px;
-    right: 20px;
-    transform: none;
-  }
-  .type-view-row.pc-top-label-type {
-    position: relative;
-    padding-top: 20px;
-  }
-  .type-view-row.pc-top-label-type .type-view-header {
-    position: absolute;
-    top: 2px;
-    left: 3px;
-    width: auto;
-    height: auto;
-    flex-basis: auto;
-    justify-content: flex-start;
-  }
-  .type-view-row.pc-top-label-type .type-view-label {
-    width: auto;
-    max-width: none;
-    overflow: visible;
-    text-overflow: unset;
-    text-align: left;
-  }
+  .controls { top: 18px; right: 20px; transform: none; }
+  .type-view-row { position: relative; padding-top: 20px; }
+  .type-view-header { position: absolute; top: 2px; left: 3px; pointer-events: none; }
 }
 
-/* スマホ版スタイル */
+/* スマホ版 */
 @media (max-width: 768px) {
   :root {
     --item-label-height: 9px;
     --gap-item: 1px;
     --gap-block: 2px;
-    --mobile-controls-reserve: 35px;
   }
 
-  #capture {
-    padding: 1px 2px calc(var(--mobile-controls-reserve) + env(safe-area-inset-bottom));
-    overflow: hidden;
-    align-items: center;
-    justify-content: flex-start;
-  }
-
+  #capture { padding: 1px 2px calc(35px + env(safe-area-inset-bottom)); }
   body.is-saving #capture { padding: 1px 2px; }
-
-  #collection-content {
-    width: auto;
-    min-width: 0;
-    justify-content: flex-start;
-  }
-
-  #header-area {
-    margin-bottom: 2px;
-    gap: 6px;
-  }
-  #counter {
-    font-size: 16px;
-    -webkit-text-stroke: 1px #000000;
-  }
-  .page-btn {
-    min-width: 50px;
-    height: 24px;
-    font-size: 11px;
-    padding: 0 6px;
-  }
-
-  #gallery {
-    width: auto;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-  }
-
+  #collection-content, #gallery { width: auto; }
+  #header-area { margin-bottom: 2px; gap: 6px; }
+  #counter { font-size: 16px; -webkit-text-stroke: 1px #000000; }
+  .page-btn { min-width: 50px; height: 24px; font-size: 11px; padding: 0 6px; }
   .type-view-line { display: none; }
 
   .mobile-type-layout {
@@ -583,8 +426,6 @@ button {
     width: max-content;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 0;
     padding: 1px;
     background: rgba(255, 255, 255, 0.25);
     border: 1px solid rgba(255, 255, 255, 0.7);
@@ -592,11 +433,9 @@ button {
   }
 
   .mobile-compact-type-header {
-    width: 100%;
     height: 14px;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
     padding: 0 1px;
   }
 
@@ -620,7 +459,6 @@ button {
     width: max-content;
     display: flex;
     align-items: stretch;
-    justify-content: flex-start;
     gap: 2px;
   }
 
@@ -633,13 +471,11 @@ button {
   .mobile-compact-type-control {
     flex: 0 0 24px;
     width: 24px;
-    min-width: 24px;
     min-height: calc(var(--item-size) + var(--item-label-height));
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    touch-action: manipulation;
     background: rgba(255, 255, 255, 0.22);
     border-left: 1px solid rgba(255, 255, 255, 0.65);
     border-radius: 0 3px 3px 0;
@@ -648,18 +484,10 @@ button {
   .mobile-compact-type-control .type-view-bulk-checkbox {
     width: 16px;
     height: 16px;
-    margin: 0;
     accent-color: #ff5a5a;
-    background: rgba(255, 255, 255, 0.92);
-    border-radius: 3px;
-    cursor: pointer;
   }
 
-  .type-view-bulk-checkbox { margin: 0; }
-
-  .item-variant-caption {
-    font-size: clamp(5.5px, calc(var(--item-size) * 0.16), 8px);
-  }
+  .item-variant-caption { font-size: clamp(5.5px, calc(var(--item-size) * 0.16), 8px); }
 
   .controls {
     position: fixed;
@@ -667,9 +495,7 @@ button {
     right: auto;
     bottom: max(1px, env(safe-area-inset-bottom));
     left: 50%;
-    grid-template-columns: 1fr auto 1fr;
     gap: 3px;
-    margin: 0;
     padding: 2px;
     background: rgba(255, 255, 255, 0.9);
     border: 1px solid rgba(0, 0, 0, 0.16);
@@ -687,28 +513,10 @@ button {
     box-shadow: none;
   }
 
-  #btn-toggle-master {
-    width: 50px;
-    padding: 0;
-  }
-
-  #btn-toggle-master #icon-crown-svg {
-    width: 18px;
-    height: 18px;
-  }
-
-  .segment-control {
-    width: 50px;
-    height: 28px;
-    border-radius: 5px;
-    padding: 1px;
-    gap: 1px;
-  }
-
-  .segment-btn svg {
-    width: 15px;
-    height: 15px;
-  }
+  #btn-toggle-master { width: 50px; }
+  #btn-toggle-master #icon-crown-svg { width: 18px; height: 18px; }
+  .segment-control { width: 50px; height: 28px; border-radius: 5px; padding: 1px; gap: 1px; }
+  .segment-btn svg { width: 15px; height: 15px; }
 
   .check-canvas {
     left: 20% !important;
@@ -720,37 +528,26 @@ button {
   .item.checked .item-thumb::after {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     border: 2.5px solid #ff2a2a;
     border-radius: 4px;
-    box-sizing: border-box;
     pointer-events: none;
     z-index: 1;
   }
-
-  .item.checked.master .item-thumb::after {
-    border-color: #ff9900;
-  }
-
-  .item.checked.blue .item-thumb::after {
-    border-color: #007bff;
-  }
+  .item.checked.master .item-thumb::after { border-color: #ff9900; }
+  .item.checked.blue .item-thumb::after { border-color: #007bff; }
 }
 
 body.is-saving .mobile-compact-type-label {
-  padding-top: 0px !important;
+  padding-top: 0 !important;
   padding-bottom: 3px !important;
   line-height: 0.9 !important;
 }
 
-/* 画像保存時にvariant名の下側が切れるのを防止 */
 body.is-saving .item-variant-caption {
   overflow: visible !important;
   line-height: 0.85 !important;
-  padding-top: 0px !important;
+  padding-top: 0 !important;
   padding-bottom: 2px !important;
   align-items: flex-start !important;
 }
@@ -761,17 +558,9 @@ body.is-saving .item-variant-caption {
 
 <div id="capture">
   <div id="collection-content">
-
     <div id="header-area">
       <div id="pagination-left"></div>
-      
-      <div id="counter">
-        TOTAL:
-        <span id="current-count">0</span>
-        /
-        <span id="total-count">0</span>
-      </div>
-
+      <div id="counter">TOTAL: <span id="current-count">0</span> / <span id="total-count">0</span></div>
       <div id="pagination-right"></div>
 
       <div class="controls">
@@ -801,7 +590,6 @@ body.is-saving .item-variant-caption {
     </div>
 
     <div id="gallery"></div>
-
   </div>
 </div>
 
@@ -819,49 +607,36 @@ const VARIANT_DISPLAY_ORDER = [
 const PAGES = [
   {
     label: "part1",
-    collection: [
-      {
-        rarity: "normal",
-        types: [
-          { type: "water", variants: ["normal","gold","quack","gummy","galaxy","gem","holofoil"] },
-          { type: "ghost", variants: ["normal","gold","gummy","galaxy","holofoil"] },
-          { type: "peely", variants: ["normal","gold","gummy","galaxy","holofoil"] },
-          { type: "nox", variants: ["normal","time"] },
-          { type: "specks", variants: ["normal","infinite"] },
-          { type: "stitchup", variants: ["normal","infinite"] },
-          { type: "fixem", variants: ["normal","infinite"] },
-          { type: "burdee", variants: ["normal","infinite"] },
-          { type: "maddival", variants: ["normal","infinite"] },
-          { type: "durrry", variants: ["normal","infinite"] },
-          { type: "cammo", variants: ["normal","infinite"] },
-          { type: "dirk", variants: ["normal","infinite"] }
-        ]
-      }
-    ],
-    standalone: []
+    types: [
+      { type: "water", variants: ["normal","gold","quack","gummy","galaxy","gem","holofoil"] },
+      { type: "ghost", variants: ["normal","gold","gummy","galaxy","holofoil"] },
+      { type: "peely", variants: ["normal","gold","gummy","galaxy","holofoil"] },
+      { type: "nox", variants: ["normal","time"] },
+      { type: "specks", variants: ["normal","infinite"] },
+      { type: "stitchup", variants: ["normal","infinite"] },
+      { type: "fixem", variants: ["normal","infinite"] },
+      { type: "burdee", variants: ["normal","infinite"] },
+      { type: "maddival", variants: ["normal","infinite"] },
+      { type: "durrry", variants: ["normal","infinite"] },
+      { type: "cammo", variants: ["normal","infinite"] },
+      { type: "dirk", variants: ["normal","infinite"] }
+    ]
   },
   {
     label: "part2",
-    releaseAt: "2026-12-07T23:00:00+09:00",
-    collection: [
-      {
-        rarity: "normal",
-        types: [
-          { type: "air", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
-          { type: "aura", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
-          { type: "seven", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
-          { type: "zero-point", variants: ["normal", "gold", "quack", "gummy", "galaxy", "gem", "holofoil", "cube"] }
-        ]
-      }
-    ],
-    standalone: []
+    releaseAt: "2026-12-13T23:00:00+09:00",
+    types: [
+      { type: "air", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
+      { type: "aura", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
+      { type: "seven", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
+      { type: "zero-point", variants: ["normal", "gold", "quack", "gummy", "galaxy", "gem", "holofoil", "cube"] }
+    ]
   }
 ];
 
-const MAX_VARIANTS_PER_LINE = 7; // 8種以上なら改行（1行最大7列）
-const LAST_PAGE_STORAGE_KEY = "selected_part_page_label";
-const LATEST_PART_STORAGE_KEY = "latest_known_part_page_label";
-const AUTO_FIT = { minItemSize: 6, maxItemSize: 240, safetyMargin: 2 };
+const MAX_VARIANTS_PER_LINE = 7;
+const LAST_PAGE_KEY = "selected_part_page_label";
+const LATEST_PART_KEY = "latest_known_part_page_label";
 
 const root = document.documentElement;
 const capture = document.getElementById("capture");
@@ -869,7 +644,6 @@ const collectionContent = document.getElementById("collection-content");
 const gallery = document.getElementById("gallery");
 const paginationLeft = document.getElementById("pagination-left");
 const paginationRight = document.getElementById("pagination-right");
-
 const masterButton = document.getElementById("btn-toggle-master");
 const excludeModeGroup = document.getElementById("exclude-mode-group");
 const modeCheckBtn = document.getElementById("btn-mode-check");
@@ -877,66 +651,45 @@ const modeRemoveBtn = document.getElementById("btn-mode-remove");
 const uncheckedButton = document.getElementById("btn-toggle-unchecked");
 const saveButton = document.getElementById("btn-save");
 
-/* 公開日時(releaseAt)を過ぎているpartのみ取得 */
+function getBalancedColumnCount(count) {
+  if (count <= MAX_VARIANTS_PER_LINE) return Math.max(1, count);
+  const rows = Math.ceil(count / MAX_VARIANTS_PER_LINE);
+  return Math.ceil(count / rows);
+}
+
 function getActivePages() {
   const now = Date.now();
-  const released = PAGES.filter(page => {
-    if (!page.releaseAt) return true;
-    const releaseTime = Date.parse(page.releaseAt);
-    return Number.isNaN(releaseTime) || now >= releaseTime;
-  });
+  const released = PAGES.filter(p => !p.releaseAt || Number.isNaN(Date.parse(p.releaseAt)) || now >= Date.parse(p.releaseAt));
   return released.length > 0 ? released : [PAGES[0]];
 }
 
-function loadInitialPageIndex() {
-  const activePages = getActivePages();
-  const latestPage = activePages[activePages.length - 1];
-  const latestLabel = latestPage ? latestPage.label : "";
-  const savedLatestLabel = localStorage.getItem(LATEST_PART_STORAGE_KEY);
-
-  if (savedLatestLabel !== latestLabel) {
-    localStorage.setItem(LATEST_PART_STORAGE_KEY, latestLabel);
-    localStorage.setItem(LAST_PAGE_STORAGE_KEY, latestLabel);
-    return activePages.length - 1;
+let currentPageIndex = (() => {
+  const active = getActivePages();
+  const latestLabel = active[active.length - 1].label;
+  if (localStorage.getItem(LATEST_PART_KEY) !== latestLabel) {
+    localStorage.setItem(LATEST_PART_KEY, latestLabel);
+    localStorage.setItem(LAST_PAGE_KEY, latestLabel);
+    return active.length - 1;
   }
+  const savedIdx = active.findIndex(p => p.label === localStorage.getItem(LAST_PAGE_KEY));
+  return savedIdx !== -1 ? savedIdx : active.length - 1;
+})();
 
-  const savedLabel = localStorage.getItem(LAST_PAGE_STORAGE_KEY);
-  if (savedLabel) {
-    const foundIndex = activePages.findIndex(page => page.label === savedLabel);
-    if (foundIndex !== -1) return foundIndex;
-  }
-
-  return activePages.length - 1;
-}
-
-let currentPageIndex = loadInitialPageIndex();
 let showUncheckedOnly = false;
 let isMasterMode = false;
 let isExcludeMode = false;
 let layoutFrameId = null;
 
-function isMobileView() {
-  return window.matchMedia("(max-width: 768px)").matches;
-}
+const isMobileView = () => window.matchMedia("(max-width: 768px)").matches;
 
 function getVariants(typeData) {
-  const raw = Array.isArray(typeData.variants) ? [...new Set(typeData.variants)] : [];
-  return [
-    ...VARIANT_DISPLAY_ORDER.filter(v => raw.includes(v)),
-    ...raw.filter(v => !VARIANT_DISPLAY_ORDER.includes(v))
-  ];
-}
-
-function getStorageKey(type, variant) {
-  return variant !== null ? `${type}_${variant}` : type;
+  const raw = [...new Set(typeData.variants || [])];
+  return [...VARIANT_DISPLAY_ORDER.filter(v => raw.includes(v)), ...raw.filter(v => !VARIANT_DISPLAY_ORDER.includes(v))];
 }
 
 function getItemState(type, variant) {
-  const val = localStorage.getItem(getStorageKey(type, variant));
-  if (val === "true" || val === "checked") return "true";
-  if (val === "master") return "master";
-  if (val === "blue") return "blue";
-  return "false";
+  const val = localStorage.getItem(`${type}_${variant}`);
+  return (val === "true" || val === "master" || val === "blue") ? val : "false";
 }
 
 function isItemChecked(type, variant) {
@@ -971,21 +724,10 @@ function drawCheckMark(canvas, state = "true") {
   ctx.stroke();
 
   ctx.shadowColor = "transparent";
-  let strokeColor = "#ff2a2a";
-  if (state === "master") strokeColor = "#ff9900";
-  else if (state === "blue") strokeColor = "#007bff";
-  ctx.strokeStyle = strokeColor;
+  ctx.strokeStyle = state === "master" ? "#ff9900" : (state === "blue" ? "#007bff" : "#ff2a2a");
   ctx.lineWidth = 12;
   ctx.stroke();
-
   ctx.restore();
-}
-
-function createCheckCanvas(state = "true") {
-  const canvas = document.createElement("canvas");
-  canvas.className = "check-canvas";
-  drawCheckMark(canvas, state);
-  return canvas;
 }
 
 function updateItemVisual(item, state) {
@@ -1000,160 +742,95 @@ function updateItemVisual(item, state) {
   }
 }
 
-function createCollectionItem(type, variant = null, groupKey = type, pageLabel = null) {
-  const key = getStorageKey(type, variant);
+function createCollectionItem(type, variant, pageLabel = null) {
+  const key = `${type}_${variant}`;
   const state = getItemState(type, variant);
-  
+  const pageFolder = pageLabel || getActivePages()[currentPageIndex].label;
+
   const item = document.createElement("div");
-  const thumb = document.createElement("div");
-  const image = document.createElement("img");
-  const caption = document.createElement("div");
-  
   item.className = "item";
   item.dataset.storageKey = key;
   item.dataset.type = type;
-  item.dataset.group = groupKey;
-  if (variant !== null) item.dataset.variant = variant;
 
+  const thumb = document.createElement("div");
   thumb.className = "item-thumb";
-  
-  const activePages = getActivePages();
-  const pageFolder = pageLabel || activePages[currentPageIndex].label;
 
+  const image = document.createElement("img");
   image.className = "collection-image";
-  image.src = variant === null
-    ? `images/${pageFolder}/${type}/${type}.webp`
-    : `images/${pageFolder}/${type}/${type}_${variant}.webp`;
-  image.alt = variant === null ? type : `${type} ${variant}`;
+  image.src = `images/${pageFolder}/${type}/${type}_${variant}.webp`;
+  image.alt = `${type} ${variant}`;
 
+  const canvas = document.createElement("canvas");
+  canvas.className = "check-canvas";
+
+  const caption = document.createElement("div");
   caption.className = "item-variant-caption";
-  caption.textContent = variant !== null ? variant : type;
-  
-  const canvas = createCheckCanvas(state);
+  caption.textContent = variant;
+
   thumb.append(image, canvas);
   item.append(thumb, caption);
-
   updateItemVisual(item, state);
 
   item.addEventListener("click", () => {
-    const currentState = getItemState(type, variant);
-    let nextState;
-
+    const cur = getItemState(type, variant);
+    let next;
     if (showUncheckedOnly) {
-      if (isExcludeMode) {
-        nextState = (currentState === "true" || currentState === "master") ? "false" : "true";
-      } else {
-        nextState = (currentState === "blue") ? "false" : "blue";
-      }
+      next = isExcludeMode ? (isItemChecked(type, variant) ? "false" : "true") : (cur === "blue" ? "false" : "blue");
+    } else if (isMasterMode) {
+      next = cur === "master" ? "true" : "master";
     } else {
-      if (isMasterMode) {
-        nextState = (currentState === "master") ? "true" : "master";
-      } else if (currentState === "blue") {
-        nextState = "true";
-      } else {
-        nextState = (currentState === "true" || currentState === "master") ? "false" : "true";
-      }
+      next = cur === "blue" ? "true" : (isItemChecked(type, variant) ? "false" : "true");
     }
 
-    localStorage.setItem(key, nextState);
-    updateItemVisual(item, nextState);
+    localStorage.setItem(key, next);
+    updateItemVisual(item, next);
 
-    if (showUncheckedOnly && isExcludeMode && nextState !== "false") {
+    if (showUncheckedOnly && isExcludeMode && next !== "false") {
       renderView();
     } else {
       updateCounter();
       updateTypeBulkCheckboxes();
     }
   });
-  
+
   return item;
 }
 
-/* 現在のページにある全 type グループを取得 */
-function getAllTypeGroups() {
-  const groups = [];
-  const seenTypes = new Set();
-  const currentPage = getActivePages()[currentPageIndex];
-
-  currentPage.collection.forEach(({ types }) => {
-    types.forEach(typeData => {
-      if (!seenTypes.has(typeData.type)) {
-        seenTypes.add(typeData.type);
-        groups.push({
-          groupKey: typeData.type,
-          label: typeData.type,
-          items: getVariants(typeData).map(variant => ({ type: typeData.type, variant })),
-          showBulkCheckbox: true
-        });
-      }
-    });
-  });
-
-  if (currentPage.standalone.length > 0) {
-    groups.push({
-      groupKey: "special",
-      label: "special",
-      items: currentPage.standalone.map(({ type }) => ({ type, variant: null })),
-      showBulkCheckbox: false
-    });
-  }
-
-  return groups;
-}
-
-/* variantが少ないtype（3個以下）を最大2つまで横並びにまとめる */
-function groupTypeRowsIntoLines(typeGroups) {
+function groupTypeRowsIntoLines(types) {
   const lines = [];
-  let currentCompactLine = [];
+  let compact = [];
 
-  typeGroups.forEach(group => {
-    const isCompact = group.groupKey !== "special" && group.items.length <= 3;
-
-    if (isCompact) {
-      currentCompactLine.push(group);
-      if (currentCompactLine.length === 2) {
-        lines.push(currentCompactLine);
-        currentCompactLine = [];
+  types.forEach(typeData => {
+    const variants = getVariants(typeData);
+    const group = { type: typeData.type, variants };
+    if (variants.length <= 3) {
+      compact.push(group);
+      if (compact.length === 2) {
+        lines.push(compact);
+        compact = [];
       }
     } else {
-      if (currentCompactLine.length > 0) {
-        lines.push(currentCompactLine);
-        currentCompactLine = [];
+      if (compact.length > 0) {
+        lines.push(compact);
+        compact = [];
       }
       lines.push([group]);
     }
   });
 
-  if (currentCompactLine.length > 0) {
-    lines.push(currentCompactLine);
-  }
-
+  if (compact.length > 0) lines.push(compact);
   return lines;
 }
 
-function getRenderedTypeItems(groupKey) {
-  return [...gallery.querySelectorAll(".item[data-group]")].filter(item => item.dataset.group === groupKey);
-}
-
-function applyBulkStateByType(groupKey, nextChecked) {
-  const items = getRenderedTypeItems(groupKey);
-  items.forEach(item => {
+function applyBulkStateByType(type, nextChecked) {
+  gallery.querySelectorAll(`.item[data-type="${type}"]`).forEach(item => {
     const key = item.dataset.storageKey;
-    const currentVal = localStorage.getItem(key);
-    let targetState;
-
-    if (nextChecked) {
-      if (showUncheckedOnly) {
-        targetState = isExcludeMode ? "true" : "blue";
-      } else {
-        targetState = (currentVal === "true" || currentVal === "master") ? currentVal : (isMasterMode ? "master" : "true");
-      }
-    } else {
-      targetState = "false";
-    }
-
-    localStorage.setItem(key, targetState);
-    updateItemVisual(item, targetState);
+    const cur = localStorage.getItem(key);
+    const target = nextChecked
+      ? (showUncheckedOnly ? (isExcludeMode ? "true" : "blue") : ((cur === "true" || cur === "master") ? cur : (isMasterMode ? "master" : "true")))
+      : "false";
+    localStorage.setItem(key, target);
+    updateItemVisual(item, target);
   });
 
   if (showUncheckedOnly && nextChecked && isExcludeMode) {
@@ -1165,78 +842,63 @@ function applyBulkStateByType(groupKey, nextChecked) {
 }
 
 function updateTypeBulkCheckboxes() {
-  gallery.querySelectorAll(".type-view-bulk-checkbox").forEach(checkbox => {
-    const groupKey = checkbox.dataset.group;
-    if (!groupKey) return;
-    const items = getRenderedTypeItems(groupKey);
-    const fullyCheckedCount = items.filter(item => item.classList.contains("checked") && !item.classList.contains("blue")).length;
-    checkbox.checked = items.length > 0 && fullyCheckedCount === items.length;
-    checkbox.indeterminate = false;
-    checkbox.title = checkbox.checked ? `${groupKey}をすべて解除` : `${groupKey}をすべてチェック`;
+  gallery.querySelectorAll(".type-view-bulk-checkbox").forEach(cb => {
+    const type = cb.dataset.type;
+    const items = [...gallery.querySelectorAll(`.item[data-type="${type}"]`)];
+    const checked = items.filter(i => i.classList.contains("checked") && !i.classList.contains("blue")).length;
+    cb.checked = items.length > 0 && checked === items.length;
+    cb.title = cb.checked ? `${type}をすべて解除` : `${type}をすべてチェック`;
   });
 }
 
-function createTypeViewRow(group) {
-  const row = document.createElement("div");
-  const header = document.createElement("div");
-  const label = document.createElement("div");
-  const itemArea = document.createElement("div");
-  
-  row.className = "type-view-row pc-top-label-type";
-  header.className = "type-view-header";
-  label.className = "type-view-label";
-  label.textContent = group.label;
-  header.appendChild(label);
-  
-  itemArea.className = "type-view-items";
-  if (!group.showBulkCheckbox) itemArea.classList.add("no-bulk-checkbox");
+function createBulkCheckbox(type) {
+  const cb = document.createElement("input");
+  cb.type = "checkbox";
+  cb.className = "type-view-bulk-checkbox";
+  cb.dataset.type = type;
+  cb.setAttribute("aria-label", `${type}をすべてチェック`);
+  cb.addEventListener("change", e => {
+    e.stopPropagation();
+    applyBulkStateByType(type, cb.checked);
+  });
+  return cb;
+}
 
-  const visibleItems = group.items.filter(item => !(showUncheckedOnly && isItemChecked(item.type, item.variant)));
-  if (showUncheckedOnly && visibleItems.length === 0) return null;
+function renderPCView(lines) {
+  lines.forEach(lineGroups => {
+    const lineDiv = document.createElement("div");
+    lineDiv.className = "type-view-line";
 
-  // 8種以上なら7列で改行
-  const cols = Math.min(MAX_VARIANTS_PER_LINE, Math.max(1, visibleItems.length));
-  itemArea.style.setProperty("--type-view-column-count", cols);
-  visibleItems.forEach(item => itemArea.appendChild(createCollectionItem(item.type, item.variant, group.groupKey)));
+    lineGroups.forEach(({ type, variants }) => {
+      const row = document.createElement("div");
+      row.className = "type-view-row";
 
-  if (group.showBulkCheckbox) {
-    const bulkCell = document.createElement("div");
-    const bulkCheckbox = document.createElement("input");
-    bulkCell.className = "type-view-bulk-cell";
-    bulkCheckbox.type = "checkbox";
-    bulkCheckbox.className = "type-view-bulk-checkbox";
-    bulkCheckbox.dataset.group = group.groupKey;
-    bulkCheckbox.setAttribute("aria-label", `${group.label}をすべてチェック`);
-    
-    bulkCheckbox.addEventListener("change", event => {
-      event.stopPropagation();
-      applyBulkStateByType(group.groupKey, bulkCheckbox.checked);
+      const header = document.createElement("div");
+      header.className = "type-view-header";
+      const label = document.createElement("div");
+      label.className = "type-view-label";
+      label.textContent = type;
+      header.appendChild(label);
+
+      const itemArea = document.createElement("div");
+      itemArea.className = "type-view-items";
+      itemArea.style.setProperty("--type-view-column-count", getBalancedColumnCount(variants.length));
+      variants.forEach(v => itemArea.appendChild(createCollectionItem(type, v)));
+
+      const bulkCell = document.createElement("div");
+      bulkCell.className = "type-view-bulk-cell";
+      bulkCell.appendChild(createBulkCheckbox(type));
+      itemArea.appendChild(bulkCell);
+
+      row.append(header, itemArea);
+      lineDiv.appendChild(row);
     });
-    
-    bulkCell.appendChild(bulkCheckbox);
-    itemArea.appendChild(bulkCell);
-  }
-  
-  row.append(header, itemArea);
-  return row;
-}
 
-function createMobileTypeBulkCheckbox(groupKey, label) {
-  const checkbox = document.createElement("input");
-  checkbox.type = "checkbox";
-  checkbox.className = "type-view-bulk-checkbox";
-  checkbox.dataset.group = groupKey;
-  checkbox.setAttribute("aria-label", `${label}をすべてチェック`);
-  checkbox.addEventListener("change", event => {
-    event.stopPropagation();
-    applyBulkStateByType(groupKey, checkbox.checked);
+    gallery.appendChild(lineDiv);
   });
-  return checkbox;
 }
 
-function renderMobileTypeView() {
-  const lines = groupTypeRowsIntoLines(getAllTypeGroups());
-
+function renderMobileView(lines) {
   const layout = document.createElement("div");
   layout.className = "mobile-type-layout";
 
@@ -1244,76 +906,56 @@ function renderMobileTypeView() {
     const lineDiv = document.createElement("div");
     lineDiv.className = "mobile-type-line";
 
-    lineGroups.forEach(group => {
-      const visibleItems = group.items.filter(item => !(showUncheckedOnly && isItemChecked(item.type, item.variant)));
-      if (showUncheckedOnly && visibleItems.length === 0) return;
-
+    lineGroups.forEach(({ type, variants }) => {
       const card = document.createElement("div");
-      const header = document.createElement("div");
-      const label = document.createElement("div");
-      const body = document.createElement("div");
-      const itemsGrid = document.createElement("div");
-
       card.className = "mobile-compact-type-group";
+
+      const header = document.createElement("div");
       header.className = "mobile-compact-type-header";
+      const label = document.createElement("div");
       label.className = "mobile-compact-type-label";
-      label.textContent = group.label;
-      body.className = "mobile-compact-type-body";
-      itemsGrid.className = "mobile-compact-type-items";
-
-      // 8種以上なら7列で改行
-      const cols = Math.min(MAX_VARIANTS_PER_LINE, Math.max(1, visibleItems.length));
-      itemsGrid.style.setProperty("--mobile-type-column-count", cols);
-
+      label.textContent = type;
       header.appendChild(label);
-      visibleItems.forEach(item => itemsGrid.appendChild(createCollectionItem(item.type, item.variant, group.groupKey)));
-      body.appendChild(itemsGrid);
 
-      if (group.showBulkCheckbox) {
-        const control = document.createElement("div");
-        control.className = "mobile-compact-type-control";
-        const bulkCheckbox = createMobileTypeBulkCheckbox(group.groupKey, group.label);
-        control.appendChild(bulkCheckbox);
-        control.addEventListener("click", event => {
-          if (event.target === bulkCheckbox) return;
-          bulkCheckbox.checked = !bulkCheckbox.checked;
-          bulkCheckbox.dispatchEvent(new Event("change", { bubbles: true }));
-        });
-        body.appendChild(control);
-      }
+      const body = document.createElement("div");
+      body.className = "mobile-compact-type-body";
 
+      const itemsGrid = document.createElement("div");
+      itemsGrid.className = "mobile-compact-type-items";
+      itemsGrid.style.setProperty("--mobile-type-column-count", getBalancedColumnCount(variants.length));
+      variants.forEach(v => itemsGrid.appendChild(createCollectionItem(type, v)));
+
+      const control = document.createElement("div");
+      control.className = "mobile-compact-type-control";
+      const cb = createBulkCheckbox(type);
+      control.appendChild(cb);
+      control.addEventListener("click", e => {
+        if (e.target !== cb) {
+          cb.checked = !cb.checked;
+          cb.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+
+      body.append(itemsGrid, control);
       card.append(header, body);
       lineDiv.appendChild(card);
     });
 
-    if (lineDiv.children.length > 0) {
-      layout.appendChild(lineDiv);
-    }
+    layout.appendChild(lineDiv);
   });
 
   gallery.appendChild(layout);
 }
 
-/* 「未獲得のみ」表示：公開中の全partから未獲得アイテムを抽出 */
-function renderUncheckedFlatTypeView() {
+function renderUncheckedFlatView() {
   const items = [];
-  const activePages = getActivePages();
-
-  activePages.forEach(page => {
-    page.collection.forEach(({ types }) => {
-      types.forEach(typeData => {
-        getVariants(typeData).forEach(variant => {
-          if (!isItemChecked(typeData.type, variant)) {
-            items.push({ type: typeData.type, variant, groupKey: typeData.type, pageLabel: page.label });
-          }
-        });
+  getActivePages().forEach(page => {
+    page.types.forEach(typeData => {
+      getVariants(typeData).forEach(variant => {
+        if (!isItemChecked(typeData.type, variant)) {
+          items.push({ type: typeData.type, variant, pageLabel: page.label });
+        }
       });
-    });
-
-    page.standalone.forEach(({ type }) => {
-      if (!isItemChecked(type, null)) {
-        items.push({ type, variant: null, groupKey: "special", pageLabel: page.label });
-      }
     });
   });
 
@@ -1321,40 +963,32 @@ function renderUncheckedFlatTypeView() {
 
   const container = document.createElement("div");
   container.className = "unchecked-flat-items";
-  container.style.setProperty("--unchecked-flat-column-count", Math.max(1, items.length));
-  items.forEach(item => container.appendChild(createCollectionItem(item.type, item.variant, item.groupKey, item.pageLabel)));
+  container.style.setProperty("--unchecked-flat-column-count", items.length);
+  items.forEach(i => container.appendChild(createCollectionItem(i.type, i.variant, i.pageLabel)));
   gallery.appendChild(container);
 
   requestAnimationFrame(() => {
     const captureRect = capture.getBoundingClientRect();
-    const headerRect = document.getElementById("header-area")?.getBoundingClientRect();
-    const controlsRect = document.querySelector(".controls")?.getBoundingClientRect();
-
+    const headerHeight = document.getElementById("header-area")?.getBoundingClientRect().height || 0;
+    const controlsHeight = document.querySelector(".controls")?.getBoundingClientRect().height || 0;
     const labelHeight = parseFloat(getComputedStyle(root).getPropertyValue("--item-label-height")) || 10;
-    const fixedHeight = (headerRect?.height || 0) + (controlsRect?.height || 0) + 30;
+
     const availableWidth = Math.max(1, captureRect.width - 16);
-    const availableHeight = Math.max(1, captureRect.height - fixedHeight);
+    const availableHeight = Math.max(1, captureRect.height - (headerHeight + controlsHeight + 30));
+
+    const variantCounts = new Map();
+    items.forEach(i => variantCounts.set(i.type, (variantCounts.get(i.type) || 0) + 1));
+    const maxVariantCount = Math.max(1, ...variantCounts.values());
 
     let bestColumns = 1, bestSize = 0;
+    for (let cols = 1; cols <= items.length; cols++) {
+      const rows = Math.ceil(items.length / cols);
+      const size = Math.min((availableWidth - (cols - 1) * 2) / cols, (availableHeight - (rows - 1) * 2) / rows - labelHeight);
+      const score = c => (c % maxVariantCount === 0) ? 2 : ((c % maxVariantCount === 1 || c % maxVariantCount === maxVariantCount - 1) ? 1 : 0);
 
-    for (let columns = 1; columns <= items.length; columns++) {
-      const rows = Math.ceil(items.length / columns);
-      const sizeByWidth = (availableWidth - (columns - 1) * 2) / columns;
-      const sizeByHeight = (availableHeight - (rows - 1) * 2) / rows - labelHeight;
-      const size = Math.min(sizeByWidth, sizeByHeight);
-
-      const variantCountByType = new Map();
-      items.forEach(item => variantCountByType.set(item.type, (variantCountByType.get(item.type) || 0) + 1));
-      const maxVariantCount = Math.max(1, ...variantCountByType.values());
-      const remainder = columns % maxVariantCount;
-      const groupingScore = (remainder === 0) ? 2 : ((remainder === 1 || remainder === maxVariantCount - 1) ? 1 : 0);
-      
-      const bestRemainder = bestColumns % maxVariantCount;
-      const bestGroupingScore = (bestRemainder === 0) ? 2 : ((bestRemainder === 1 || bestRemainder === maxVariantCount - 1) ? 1 : 0);
-
-      if (size > bestSize + 0.01 || (Math.abs(size - bestSize) <= 0.01 && groupingScore > bestGroupingScore)) {
+      if (size > bestSize + 0.01 || (Math.abs(size - bestSize) <= 0.01 && score(cols) > score(bestColumns))) {
         bestSize = size;
-        bestColumns = columns;
+        bestColumns = cols;
       }
     }
 
@@ -1363,78 +997,31 @@ function renderUncheckedFlatTypeView() {
   });
 }
 
-function renderTypeView() {
-  if (showUncheckedOnly) {
-    renderUncheckedFlatTypeView();
-    return;
-  }
-  if (isMobileView()) {
-    renderMobileTypeView();
-    return;
-  }
-
-  const lines = groupTypeRowsIntoLines(getAllTypeGroups());
-  lines.forEach(lineGroups => {
-    const lineDiv = document.createElement("div");
-    lineDiv.className = "type-view-line";
-
-    lineGroups.forEach(group => {
-      const row = createTypeViewRow(group);
-      if (row) lineDiv.appendChild(row);
-    });
-
-    if (lineDiv.children.length > 0) {
-      gallery.appendChild(lineDiv);
-    }
-  });
-}
-
 function renderPagination() {
-  if (paginationLeft) paginationLeft.replaceChildren();
-  if (paginationRight) paginationRight.replaceChildren();
+  paginationLeft.replaceChildren();
+  paginationRight.replaceChildren();
+  const active = getActivePages();
+  const splitIndex = Math.ceil(active.length / 2);
 
-  const activePages = getActivePages();
-  const splitIndex = Math.ceil(activePages.length / 2);
-
-  activePages.forEach((page, index) => {
+  active.forEach((page, index) => {
     const btn = document.createElement("button");
     btn.className = `page-btn${index === currentPageIndex ? " active" : ""}`;
     btn.textContent = page.label;
     btn.addEventListener("click", () => {
       if (currentPageIndex !== index) {
         currentPageIndex = index;
-        localStorage.setItem(LAST_PAGE_STORAGE_KEY, page.label);
+        localStorage.setItem(LAST_PAGE_KEY, page.label);
         renderPagination();
         renderView();
       }
     });
-
-    if (index < splitIndex) {
-      if (paginationLeft) paginationLeft.appendChild(btn);
-    } else {
-      if (paginationRight) paginationRight.appendChild(btn);
-    }
+    (index < splitIndex ? paginationLeft : paginationRight).appendChild(btn);
   });
-}
-
-function getCurrentPageCollectionKeys() {
-  const keys = new Set();
-  const page = getActivePages()[currentPageIndex];
-  page.collection.forEach(row => {
-    row.types.forEach(typeData => {
-      getVariants(typeData).forEach(variant => keys.add(getStorageKey(typeData.type, variant)));
-    });
-  });
-  page.standalone.forEach(item => keys.add(getStorageKey(item.type, null)));
-  return [...keys];
 }
 
 function updateCounter() {
-  const keys = getCurrentPageCollectionKeys();
-  const checkedCount = keys.reduce((count, key) => {
-    const val = localStorage.getItem(key);
-    return count + (val === "true" || val === "checked" || val === "master" || val === "blue" ? 1 : 0);
-  }, 0);
+  const keys = getActivePages()[currentPageIndex].types.flatMap(t => getVariants(t).map(v => `${t.type}_${v}`));
+  const checkedCount = keys.filter(k => ["true", "master", "blue"].includes(localStorage.getItem(k))).length;
   document.getElementById("current-count").textContent = checkedCount;
   document.getElementById("total-count").textContent = keys.length;
 }
@@ -1446,58 +1033,40 @@ function updateSegmentUI() {
 
 function renderView() {
   gallery.replaceChildren();
-  
-  const activePages = getActivePages();
-  if (currentPageIndex >= activePages.length) {
-    currentPageIndex = activePages.length - 1;
-  }
+  const active = getActivePages();
+  if (currentPageIndex >= active.length) currentPageIndex = active.length - 1;
+  localStorage.setItem(LAST_PAGE_KEY, active[currentPageIndex].label);
 
-  localStorage.setItem(LAST_PAGE_STORAGE_KEY, activePages[currentPageIndex].label);
+  masterButton.style.display = showUncheckedOnly ? "none" : "inline-flex";
+  excludeModeGroup.style.display = showUncheckedOnly ? "inline-flex" : "none";
+  if (showUncheckedOnly) updateSegmentUI();
 
   if (showUncheckedOnly) {
-    masterButton.style.display = "none";
-    excludeModeGroup.style.display = "inline-flex";
-    updateSegmentUI();
+    renderUncheckedFlatView();
   } else {
-    masterButton.style.display = "inline-flex";
-    excludeModeGroup.style.display = "none";
+    const lines = groupTypeRowsIntoLines(active[currentPageIndex].types);
+    isMobileView() ? renderMobileView(lines) : renderPCView(lines);
   }
 
-  renderTypeView();
   updateCounter();
   updateTypeBulkCheckboxes();
   scheduleAutoLayout();
 }
 
-function getAvailableSize() {
-  const style = getComputedStyle(capture);
-  return {
-    width: capture.clientWidth - (parseFloat(style.paddingLeft) + parseFloat(style.paddingRight)) - AUTO_FIT.safetyMargin,
-    height: capture.clientHeight - (parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)) - AUTO_FIT.safetyMargin
-  };
-}
-
-function contentFits() {
-  const available = getAvailableSize();
-  return (
-    gallery.getBoundingClientRect().width <= available.width &&
-    collectionContent.getBoundingClientRect().height <= available.height
-  );
-}
-
-function findLargestItemSize() {
-  const minSize = isMobileView() ? 12 : 42;
-  let low = minSize, high = AUTO_FIT.maxItemSize;
-  for (let i = 0; i < 14; i++) {
-    const middle = (low + high) / 2;
-    root.style.setProperty("--item-size", `${middle}px`);
-    if (contentFits()) low = middle; else high = middle;
-  }
-  return Math.max(minSize, Math.floor(low * 10) / 10);
-}
-
 function applyAutoLayout() {
-  root.style.setProperty("--item-size", `${findLargestItemSize()}px`);
+  const style = getComputedStyle(capture);
+  const availW = capture.clientWidth - (parseFloat(style.paddingLeft) + parseFloat(style.paddingRight)) - 2;
+  const availH = capture.clientHeight - (parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)) - 2;
+
+  const minSize = isMobileView() ? 12 : 42;
+  let low = minSize, high = 240;
+  for (let i = 0; i < 14; i++) {
+    const mid = (low + high) / 2;
+    root.style.setProperty("--item-size", `${mid}px`);
+    const fits = gallery.getBoundingClientRect().width <= availW && collectionContent.getBoundingClientRect().height <= availH;
+    fits ? (low = mid) : (high = mid);
+  }
+  root.style.setProperty("--item-size", `${Math.max(minSize, Math.floor(low * 10) / 10)}px`);
 }
 
 function scheduleAutoLayout() {
@@ -1508,98 +1077,35 @@ function scheduleAutoLayout() {
   });
 }
 
-function toggleMasterMode() {
+masterButton.addEventListener("click", () => {
   isMasterMode = !isMasterMode;
   masterButton.classList.toggle("active", isMasterMode);
-}
+});
 
-function toggleUncheckedOnly() {
+excludeModeGroup.addEventListener("click", () => {
+  isExcludeMode = !isExcludeMode;
+  updateSegmentUI();
+});
+
+uncheckedButton.addEventListener("click", () => {
   showUncheckedOnly = !showUncheckedOnly;
   uncheckedButton.classList.toggle("active", showUncheckedOnly);
-
   if (showUncheckedOnly) {
-    if (isMasterMode) {
-      isMasterMode = false;
-      masterButton.classList.remove("active");
-    }
-  } else if (isExcludeMode) {
+    isMasterMode = false;
+    masterButton.classList.remove("active");
+  } else {
     isExcludeMode = false;
     updateSegmentUI();
   }
-
   renderView();
-}
-
-async function waitForImages(target) {
-  const images = [...target.querySelectorAll(".collection-image")];
-  await Promise.all(images.map(async image => {
-    if (!image.complete) {
-      await new Promise(resolve => {
-        image.addEventListener("load", resolve, { once: true });
-        image.addEventListener("error", resolve, { once: true });
-      });
-    }
-    if (image.naturalWidth > 0 && image.decode) {
-      try { await image.decode(); } catch {}
-    }
-  }));
-}
-
-function cropControlSpace(sourceCanvas) {
-  const contentRect = collectionContent.getBoundingClientRect();
-  const captureRect = capture.getBoundingClientRect();
-
-  const canvasScaleX = sourceCanvas.width / captureRect.width;
-  const canvasScaleY = sourceCanvas.height / captureRect.height;
-
-  const left = Math.max(0, Math.round((contentRect.left - captureRect.left) * canvasScaleX));
-  const top = Math.max(0, Math.round((contentRect.top - captureRect.top) * canvasScaleY));
-  const right = Math.min(sourceCanvas.width, Math.round((contentRect.right - captureRect.left) * canvasScaleX));
-
-  const lastElement = gallery.lastElementChild;
-  const bottomBoundary = lastElement ? lastElement.getBoundingClientRect().bottom : contentRect.bottom;
-  const bottom = Math.min(sourceCanvas.height, Math.round((bottomBoundary - captureRect.top) * canvasScaleY));
-
-  const croppedWidth = Math.max(1, right - left);
-  const croppedHeight = Math.max(1, bottom - top);
-
-  const croppedCanvas = document.createElement("canvas");
-  croppedCanvas.width = croppedWidth;
-  croppedCanvas.height = croppedHeight;
-
-  const ctx = croppedCanvas.getContext("2d");
-  if (!ctx) return sourceCanvas;
-
-  ctx.drawImage(sourceCanvas, left, top, croppedWidth, croppedHeight, 0, 0, croppedWidth, croppedHeight);
-  return croppedCanvas;
-}
-
-function canvasToPNGBlob(canvas) {
-  return new Promise((resolve, reject) => {
-    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("PNG画像を作成できませんでした。")), "image/png");
-  });
-}
-
-function downloadPNGBlob(blob, fileName) {
-  const objectURL = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = objectURL;
-  link.download = fileName;
-  link.rel = "noopener";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(objectURL), 60000);
-}
+});
 
 let savingPNG = false;
 let currentObjectURL = null;
-
 const saveOverlay = document.getElementById("save-overlay");
 const saveOverlayImg = document.getElementById("save-overlay-img");
-const saveOverlayClose = document.getElementById("save-overlay-close");
 
-saveOverlayClose.addEventListener("click", () => {
+document.getElementById("save-overlay-close").addEventListener("click", () => {
   saveOverlay.classList.remove("active");
   saveOverlayImg.src = "";
   if (currentObjectURL) {
@@ -1608,22 +1114,24 @@ saveOverlayClose.addEventListener("click", () => {
   }
 });
 
-async function savePNG() {
+saveButton.addEventListener("click", async () => {
   if (savingPNG) return;
   savingPNG = true;
-  
-  const originalButtonText = saveButton.textContent;
+  const origText = saveButton.textContent;
   saveButton.disabled = true;
   saveButton.textContent = "作成中";
-  
+
   try {
-    await waitForImages(capture);
+    await Promise.all([...capture.querySelectorAll(".collection-image")].map(async img => {
+      if (!img.complete) await new Promise(r => { img.onload = img.onerror = r; });
+      if (img.naturalWidth > 0 && img.decode) { try { await img.decode(); } catch {} }
+    }));
+
     let fullCanvas;
     document.body.classList.add("is-saving");
-    
     try {
       applyAutoLayout();
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
       fullCanvas = await html2canvas(capture, {
         useCORS: true,
         backgroundColor: null,
@@ -1634,46 +1142,54 @@ async function savePNG() {
       document.body.classList.remove("is-saving");
       scheduleAutoLayout();
     }
-    
-    if (!fullCanvas) throw new Error("保存画像を作成できませんでした。");
-    const saveCanvas = cropControlSpace(fullCanvas);
-    const pngBlob = await canvasToPNGBlob(saveCanvas);
-    const activePages = getActivePages();
-    
+
+    const contentRect = collectionContent.getBoundingClientRect();
+    const captureRect = capture.getBoundingClientRect();
+    const scaleX = fullCanvas.width / captureRect.width;
+    const scaleY = fullCanvas.height / captureRect.height;
+
+    const left = Math.max(0, Math.round((contentRect.left - captureRect.left) * scaleX));
+    const top = Math.max(0, Math.round((contentRect.top - captureRect.top) * scaleY));
+    const right = Math.min(fullCanvas.width, Math.round((contentRect.right - captureRect.left) * scaleX));
+    const bottomBoundary = gallery.lastElementChild ? gallery.lastElementChild.getBoundingClientRect().bottom : contentRect.bottom;
+    const bottom = Math.min(fullCanvas.height, Math.round((bottomBoundary - captureRect.top) * scaleY));
+
+    const cropped = document.createElement("canvas");
+    cropped.width = Math.max(1, right - left);
+    cropped.height = Math.max(1, bottom - top);
+    cropped.getContext("2d").drawImage(fullCanvas, left, top, cropped.width, cropped.height, 0, 0, cropped.width, cropped.height);
+
+    const pngBlob = await new Promise((res, rej) => cropped.toBlob(b => b ? res(b) : rej(), "image/png"));
     if (isMobileView()) {
       if (currentObjectURL) URL.revokeObjectURL(currentObjectURL);
       currentObjectURL = URL.createObjectURL(pngBlob);
       saveOverlayImg.src = currentObjectURL;
       saveOverlay.classList.add("active");
     } else {
-      downloadPNGBlob(pngBlob, `collection_${activePages[currentPageIndex].label}.png`);
+      const url = URL.createObjectURL(pngBlob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `collection_${getActivePages()[currentPageIndex].label}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
     }
-  } catch (error) {
-    console.error(error);
+  } catch (e) {
+    console.error(e);
     alert("画像を保存できませんでした。ページを再読み込みして、もう一度お試しください。");
   } finally {
     saveButton.disabled = false;
-    saveButton.textContent = originalButtonText;
+    saveButton.textContent = origText;
     savingPNG = false;
   }
-}
-
-/* イベントリスナー */
-masterButton.addEventListener("click", toggleMasterMode);
-
-excludeModeGroup.addEventListener("click", () => {
-  isExcludeMode = !isExcludeMode;
-  updateSegmentUI();
 });
-
-uncheckedButton.addEventListener("click", toggleUncheckedOnly);
-saveButton.addEventListener("click", savePNG);
 
 let lastMobileView = isMobileView();
 function handleViewportChange() {
-  const mobileView = isMobileView();
-  if (mobileView !== lastMobileView) {
-    lastMobileView = mobileView;
+  const mobile = isMobileView();
+  if (mobile !== lastMobileView) {
+    lastMobileView = mobile;
     renderView();
     return;
   }
@@ -1681,15 +1197,11 @@ function handleViewportChange() {
 }
 window.addEventListener("resize", handleViewportChange, { passive: true });
 window.addEventListener("orientationchange", handleViewportChange, { passive: true });
-if ("ResizeObserver" in window) {
-  new ResizeObserver(scheduleAutoLayout).observe(capture);
-}
+if ("ResizeObserver" in window) new ResizeObserver(scheduleAutoLayout).observe(capture);
 
-/* 初期表示 */
 renderPagination();
 renderView();
 </script>
 
 </body>
 </html>
-```[cite: 6]
