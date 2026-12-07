@@ -181,7 +181,7 @@ body.is-saving .controls {
   align-content: center;
 }
 
-/* 複数typeを横並びにする行ラッパー（最大3個まで） */
+/* 複数typeを横並びにする行ラッパー */
 .type-view-line {
   flex: 0 0 auto;
   display: flex;
@@ -877,18 +877,60 @@ const PAGES = [
       }
     ],
     standalone: []
+  },
+  {
+    label: "week2",
+    releaseAt: "2026-12-13T23:00:00+09:00", // 12/13 23:00まで自動非表示
+    collection: [
+      {
+        rarity: "normal",
+        types: [
+          // ここにweek2のtypeとvariantsを記述（以下は仮データ）
+          { type: "sample1", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
+          { type: "sample2", variants: ["normal", "infinite"] },
+          { type: "sample3", variants: ["normal", "infinite"] },
+        ]
+      }
+    ],
+    standalone: []
   }
 ];
 
 const LAST_PAGE_STORAGE_KEY = "selected_week_page_label";
+const LATEST_WEEK_STORAGE_KEY = "latest_known_week_page_label";
+
+/* 公開日時(releaseAt)を過ぎているweekのみ取得 */
+function getActivePages() {
+  const now = Date.now();
+  const released = PAGES.filter(page => {
+    if (!page.releaseAt) return true;
+    const releaseTime = Date.parse(page.releaseAt);
+    return Number.isNaN(releaseTime) || now >= releaseTime;
+  });
+  return released.length > 0 ? released : [PAGES[0]];
+}
 
 function loadInitialPageIndex() {
+  const activePages = getActivePages();
+  const latestPage = activePages[activePages.length - 1];
+  const latestLabel = latestPage ? latestPage.label : "";
+  const savedLatestLabel = localStorage.getItem(LATEST_WEEK_STORAGE_KEY);
+
+  // 新しいweekが追加・公開されたら保存済み選択をリセットして最新weekを表示
+  if (savedLatestLabel !== latestLabel) {
+    localStorage.setItem(LATEST_WEEK_STORAGE_KEY, latestLabel);
+    localStorage.setItem(LAST_PAGE_STORAGE_KEY, latestLabel);
+    return activePages.length - 1;
+  }
+
+  // 新しいweekが未追加の間は、ユーザーが選択したweekを復元
   const savedLabel = localStorage.getItem(LAST_PAGE_STORAGE_KEY);
   if (savedLabel) {
-    const foundIndex = PAGES.findIndex(page => page.label === savedLabel);
+    const foundIndex = activePages.findIndex(page => page.label === savedLabel);
     if (foundIndex !== -1) return foundIndex;
   }
-  return 0;
+
+  return activePages.length - 1;
 }
 
 let currentPageIndex = loadInitialPageIndex();
@@ -998,7 +1040,7 @@ function updateItemVisual(item, state) {
   }
 }
 
-function createCollectionItem(type, variant = null, groupKey = type) {
+function createCollectionItem(type, variant = null, groupKey = type, pageLabel = null) {
   const key = getStorageKey(type, variant);
   const state = getItemState(type, variant);
   
@@ -1015,7 +1057,8 @@ function createCollectionItem(type, variant = null, groupKey = type) {
 
   thumb.className = "item-thumb";
   
-  const pageFolder = PAGES[currentPageIndex].label;
+  const activePages = getActivePages();
+  const pageFolder = pageLabel || activePages[currentPageIndex].label;
 
   image.className = "collection-image";
   image.src = variant === null
@@ -1076,8 +1119,9 @@ function createCollectionItem(type, variant = null, groupKey = type) {
 function getAllTypeGroups() {
   const groups = [];
   const seenTypes = new Set();
+  const currentPage = getActivePages()[currentPageIndex];
 
-  PAGES[currentPageIndex].collection.forEach(({ types }) => {
+  currentPage.collection.forEach(({ types }) => {
     types.forEach(typeData => {
       if (!seenTypes.has(typeData.type)) {
         seenTypes.add(typeData.type);
@@ -1091,7 +1135,7 @@ function getAllTypeGroups() {
     });
   });
 
-  const standalones = PAGES[currentPageIndex].standalone;
+  const standalones = currentPage.standalone;
   if (standalones.length > 0) {
     groups.push({
       groupKey: "special",
@@ -1104,7 +1148,7 @@ function getAllTypeGroups() {
   return groups;
 }
 
-/* variantが少ないtype（3個以下）を最大3つまで同じ行にまとめる */
+/* variantが少ないtype（3個以下）を横並びにまとめる */
 function groupTypeRowsIntoLines(typeGroups) {
   const lines = [];
   let currentCompactLine = [];
@@ -1298,22 +1342,27 @@ function renderMobileTypeView() {
   gallery.appendChild(layout);
 }
 
+/* 「未獲得のみ」表示：公開中の全weekから未獲得アイテムを抽出 */
 function renderUncheckedFlatTypeView() {
   const items = [];
-  PAGES[currentPageIndex].collection.forEach(({ types }) => {
-    types.forEach(typeData => {
-      getVariants(typeData).forEach(variant => {
-        if (!isItemChecked(typeData.type, variant)) {
-          items.push({ type: typeData.type, variant, groupKey: typeData.type });
-        }
+  const activePages = getActivePages();
+
+  activePages.forEach(page => {
+    page.collection.forEach(({ types }) => {
+      types.forEach(typeData => {
+        getVariants(typeData).forEach(variant => {
+          if (!isItemChecked(typeData.type, variant)) {
+            items.push({ type: typeData.type, variant, groupKey: typeData.type, pageLabel: page.label });
+          }
+        });
       });
     });
-  });
 
-  PAGES[currentPageIndex].standalone.forEach(({ type }) => {
-    if (!isItemChecked(type, null)) {
-      items.push({ type, variant: null, groupKey: "special" });
-    }
+    page.standalone.forEach(({ type }) => {
+      if (!isItemChecked(type, null)) {
+        items.push({ type, variant: null, groupKey: "special", pageLabel: page.label });
+      }
+    });
   });
 
   if (items.length === 0) return;
@@ -1321,7 +1370,7 @@ function renderUncheckedFlatTypeView() {
   const container = document.createElement("div");
   container.className = "unchecked-flat-items";
   container.style.setProperty("--unchecked-flat-column-count", Math.max(1, items.length));
-  items.forEach(item => container.appendChild(createCollectionItem(item.type, item.variant, item.groupKey)));
+  items.forEach(item => container.appendChild(createCollectionItem(item.type, item.variant, item.groupKey, item.pageLabel)));
   gallery.appendChild(container);
 
   requestAnimationFrame(() => {
@@ -1392,9 +1441,10 @@ function renderPagination() {
   if (paginationLeft) paginationLeft.replaceChildren();
   if (paginationRight) paginationRight.replaceChildren();
 
-  const splitIndex = Math.ceil(PAGES.length / 2);
+  const activePages = getActivePages();
+  const splitIndex = Math.ceil(activePages.length / 2);
 
-  PAGES.forEach((page, index) => {
+  activePages.forEach((page, index) => {
     const btn = document.createElement("button");
     btn.className = `page-btn${index === currentPageIndex ? " active" : ""}`;
     btn.textContent = page.label;
@@ -1417,7 +1467,7 @@ function renderPagination() {
 
 function getCurrentPageCollectionKeys() {
   const keys = new Set();
-  const page = PAGES[currentPageIndex];
+  const page = getActivePages()[currentPageIndex];
   page.collection.forEach(row => {
     row.types.forEach(typeData => {
       getVariants(typeData).forEach(variant => keys.add(getStorageKey(typeData.type, variant)));
@@ -1447,10 +1497,15 @@ function renderView() {
   gallery.replaceChildren();
   document.body.classList.add("is-type-view");
   
+  const activePages = getActivePages();
+  if (currentPageIndex >= activePages.length) {
+    currentPageIndex = activePages.length - 1;
+  }
+
   document.body.className = document.body.className.replace(/\bpage-theme-\d+\b/g, "").trim();
   document.body.classList.add(`page-theme-${currentPageIndex % 4}`);
 
-  localStorage.setItem(LAST_PAGE_STORAGE_KEY, PAGES[currentPageIndex].label);
+  localStorage.setItem(LAST_PAGE_STORAGE_KEY, activePages[currentPageIndex].label);
 
   if (uncheckedButton) {
     uncheckedButton.style.visibility = "visible";
@@ -1642,6 +1697,7 @@ async function savePNG() {
     if (!fullCanvas) throw new Error("保存画像を作成できませんでした。");
     const saveCanvas = cropControlSpace(fullCanvas);
     const pngBlob = await canvasToPNGBlob(saveCanvas);
+    const activePages = getActivePages();
     
     if (isMobileView()) {
       if (currentObjectURL) URL.revokeObjectURL(currentObjectURL);
@@ -1649,7 +1705,7 @@ async function savePNG() {
       saveOverlayImg.src = currentObjectURL;
       saveOverlay.classList.add("active");
     } else {
-      downloadPNGBlob(pngBlob, `collection_${PAGES[currentPageIndex].label}.png`);
+      downloadPNGBlob(pngBlob, `collection_${activePages[currentPageIndex].label}.png`);
     }
   } catch (error) {
     console.error(error);
