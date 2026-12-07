@@ -866,7 +866,7 @@ const ALL_VARIANTS = [
 
 const PAGES = [
   {
-    label: "week1",
+    label: "part1",
     collection: [
       {
         rarity: "normal",
@@ -889,13 +889,13 @@ const PAGES = [
     standalone: []
   },
   {
-    label: "week2",
+    label: "part2",
     releaseAt: "2026-12-13T23:00:00+09:00", // 12/13 23:00まで自動非表示
     collection: [
       {
         rarity: "normal",
         types: [
-          // ここにweek2のtypeとvariantsを記述（以下は仮データ）
+          // ここにpart2のtypeとvariantsを記述（以下は仮データ）
           { type: "air", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
           { type: "aura", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
           { type: "seven", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
@@ -907,10 +907,10 @@ const PAGES = [
   }
 ];
 
-const LAST_PAGE_STORAGE_KEY = "selected_week_page_label";
-const LATEST_WEEK_STORAGE_KEY = "latest_known_week_page_label";
+const LAST_PAGE_STORAGE_KEY = "selected_part_page_label";
+const LATEST_PART_STORAGE_KEY = "latest_known_part_page_label";
 
-/* 公開日時(releaseAt)を過ぎているweekのみ取得 */
+/* 公開日時(releaseAt)を過ぎているpartのみ取得 */
 function getActivePages() {
   const now = Date.now();
   const released = PAGES.filter(page => {
@@ -925,16 +925,16 @@ function loadInitialPageIndex() {
   const activePages = getActivePages();
   const latestPage = activePages[activePages.length - 1];
   const latestLabel = latestPage ? latestPage.label : "";
-  const savedLatestLabel = localStorage.getItem(LATEST_WEEK_STORAGE_KEY);
+  const savedLatestLabel = localStorage.getItem(LATEST_PART_STORAGE_KEY);
 
-  // 新しいweekが追加・公開されたら保存済み選択をリセットして最新weekを表示
+  // 新しいpartが追加・公開されたら保存済み選択をリセットして最新partを表示
   if (savedLatestLabel !== latestLabel) {
-    localStorage.setItem(LATEST_WEEK_STORAGE_KEY, latestLabel);
+    localStorage.setItem(LATEST_PART_STORAGE_KEY, latestLabel);
     localStorage.setItem(LAST_PAGE_STORAGE_KEY, latestLabel);
     return activePages.length - 1;
   }
 
-  // 新しいweekが未追加の間は、ユーザーが選択したweekを復元
+  // 新しいpartが未追加の間は、ユーザーが選択したpartを復元
   const savedLabel = localStorage.getItem(LAST_PAGE_STORAGE_KEY);
   if (savedLabel) {
     const foundIndex = activePages.findIndex(page => page.label === savedLabel);
@@ -1353,7 +1353,7 @@ function renderMobileTypeView() {
   gallery.appendChild(layout);
 }
 
-/* 「未獲得のみ」表示：公開中の全weekから未獲得アイテムを抽出 */
+/* 「未獲得のみ」表示：公開中の全partから未獲得アイテムを抽出 */
 function renderUncheckedFlatTypeView() {
   const items = [];
   const activePages = getActivePages();
