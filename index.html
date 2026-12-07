@@ -42,7 +42,7 @@ body {
   font-family: "Noto Sans JP", sans-serif;
 }
 
-/* キャプチャ領域（デフォルト背景グラデーション） */
+/* キャプチャ領域（part1のグラデーションで固定） */
 #capture {
   flex: 1;
   min-height: 0;
@@ -58,43 +58,6 @@ body {
     rgba(0, 200, 190, 1),
     rgba(245, 252, 255, 1) 18% 81%,
     rgba(130, 60, 230, 1)
-  );
-}
-
-/* ページ別グラデーションバリエーション（週が増えても循環して適用） */
-body.page-theme-0 #capture {
-  background-image: linear-gradient(
-    148deg,
-    rgba(0, 200, 190, 1),
-    rgba(245, 252, 255, 1) 18% 81%,
-    rgba(130, 60, 230, 1)
-  );
-}
-
-body.page-theme-1 #capture {
-  background-image: linear-gradient(
-    148deg,
-    rgba(16, 44, 87, 1),
-    rgba(246, 238, 220, 1) 18% 81%,
-    rgba(180, 120, 40, 1)
-  );
-}
-
-body.page-theme-2 #capture {
-  background-image: linear-gradient(
-    148deg,
-    rgba(140, 230, 255, 1),
-    rgba(255, 255, 255, 1) 18% 81%,
-    rgba(235, 70, 160, 1)
-  );
-}
-
-body.page-theme-3 #capture {
-  background-image: linear-gradient(
-    148deg,
-    rgba(255, 93, 4, 1),
-    rgba(255, 255, 236, 1) 18% 81%,
-    rgba(77, 84, 224, 1)
   );
 }
 
@@ -235,7 +198,9 @@ body.is-saving .controls {
 
 .type-view-bulk-cell {
   width: var(--variant-bulk-column-width);
-  height: calc(var(--item-size) + var(--item-label-height));
+  height: 100%;
+  grid-column: calc(var(--type-view-column-count) + 1);
+  grid-row: 1 / -1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -316,10 +281,6 @@ body.is-saving .controls {
   z-index: 2;
 }
 
-.item-variant-caption.is-empty {
-  background: transparent;
-}
-
 .check-canvas {
   display: none;
   position: absolute;
@@ -332,7 +293,6 @@ body.is-saving .controls {
 }
 
 .item.checked .check-canvas { display: block; }
-
 
 /* ボタンコントロール群：Gridで中央固定レイアウトを構築 */
 .controls {
@@ -573,7 +533,7 @@ button {
 
   body.is-saving #capture { padding: 1px 2px; }
 
-  body.is-type-view #collection-content {
+  #collection-content {
     width: auto;
     min-width: 0;
     justify-content: flex-start;
@@ -594,14 +554,14 @@ button {
     padding: 0 6px;
   }
 
-  body.is-type-view #gallery {
+  #gallery {
     width: auto;
     align-items: center;
     justify-content: center;
     gap: 2px;
   }
 
-  body.is-type-view .type-view-line { display: none; }
+  .type-view-line { display: none; }
 
   .mobile-type-layout {
     width: max-content;
@@ -666,7 +626,7 @@ button {
 
   .mobile-compact-type-items {
     display: grid;
-    grid-template-columns: repeat(var(--mobile-type-column-count, 8), var(--item-size));
+    grid-template-columns: repeat(var(--mobile-type-column-count, 7), var(--item-size));
     gap: var(--gap-item);
   }
 
@@ -774,7 +734,6 @@ button {
   .item.checked.master .item-thumb::after {
     border-color: #ff9900;
   }
-  
 
   .item.checked.blue .item-thumb::after {
     border-color: #007bff;
@@ -804,7 +763,6 @@ body.is-saving .item-variant-caption {
   <div id="collection-content">
 
     <div id="header-area">
-      <!-- TOTALの左側ボタン配置域 -->
       <div id="pagination-left"></div>
       
       <div id="counter">
@@ -814,7 +772,6 @@ body.is-saving .item-variant-caption {
         <span id="total-count">0</span>
       </div>
 
-      <!-- TOTALの右側ボタン配置域 -->
       <div id="pagination-right"></div>
 
       <div class="controls">
@@ -824,7 +781,6 @@ body.is-saving .item-variant-caption {
           </svg>
         </button>
 
-        <!-- 青チェック / ゴミ箱マークのトグルスイッチ -->
         <div id="exclude-mode-group" class="segment-control" style="display: none;" title="タップで切り替え">
           <div id="btn-mode-check" class="segment-btn active">
             <svg id="icon-check-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -857,11 +813,7 @@ body.is-saving .item-variant-caption {
 
 <script>
 const VARIANT_DISPLAY_ORDER = [
-  "normal", "infinite", "time","fortune", "cursed", "liquid-gold", "quack","gold", "gummy", "galaxy", "holofoil", "cube", "gem", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat", 
-];
-
-const ALL_VARIANTS = [
-  "normal", "infinite", "fortune", "cursed", "liquid-gold", "gold", "gummy", "galaxy", "holofoil", "cube", "gem", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat", "quack"
+  "normal", "infinite", "time", "fortune", "cursed", "liquid-gold", "quack", "gold", "gummy", "galaxy", "holofoil", "cube", "gem", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"
 ];
 
 const PAGES = [
@@ -882,7 +834,7 @@ const PAGES = [
           { type: "maddival", variants: ["normal","infinite"] },
           { type: "durrry", variants: ["normal","infinite"] },
           { type: "cammo", variants: ["normal","infinite"] },
-          { type: "dirk", variants: ["normal","infinite"] },
+          { type: "dirk", variants: ["normal","infinite"] }
         ]
       }
     ],
@@ -890,16 +842,15 @@ const PAGES = [
   },
   {
     label: "part2",
-    releaseAt: "2026-12-13T23:00:00+09:00", // 12/13 23:00まで自動非表示
+    releaseAt: "2026-12-13T23:00:00+09:00",
     collection: [
       {
         rarity: "normal",
         types: [
-          // ここにpart2のtypeとvariantsを記述（以下は仮データ）
           { type: "air", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
           { type: "aura", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
           { type: "seven", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
-          { type: "zero-point", variants: ["normal", "gold", "quack","gummy", "galaxy", "gem","holofoil","cube"] },
+          { type: "zero-point", variants: ["normal", "gold", "quack", "gummy", "galaxy", "gem", "holofoil", "cube"] }
         ]
       }
     ],
@@ -907,8 +858,24 @@ const PAGES = [
   }
 ];
 
+const MAX_VARIANTS_PER_LINE = 7; // 8種以上なら改行（1行最大7列）
 const LAST_PAGE_STORAGE_KEY = "selected_part_page_label";
 const LATEST_PART_STORAGE_KEY = "latest_known_part_page_label";
+const AUTO_FIT = { minItemSize: 6, maxItemSize: 240, safetyMargin: 2 };
+
+const root = document.documentElement;
+const capture = document.getElementById("capture");
+const collectionContent = document.getElementById("collection-content");
+const gallery = document.getElementById("gallery");
+const paginationLeft = document.getElementById("pagination-left");
+const paginationRight = document.getElementById("pagination-right");
+
+const masterButton = document.getElementById("btn-toggle-master");
+const excludeModeGroup = document.getElementById("exclude-mode-group");
+const modeCheckBtn = document.getElementById("btn-mode-check");
+const modeRemoveBtn = document.getElementById("btn-mode-remove");
+const uncheckedButton = document.getElementById("btn-toggle-unchecked");
+const saveButton = document.getElementById("btn-save");
 
 /* 公開日時(releaseAt)を過ぎているpartのみ取得 */
 function getActivePages() {
@@ -927,14 +894,12 @@ function loadInitialPageIndex() {
   const latestLabel = latestPage ? latestPage.label : "";
   const savedLatestLabel = localStorage.getItem(LATEST_PART_STORAGE_KEY);
 
-  // 新しいpartが追加・公開されたら保存済み選択をリセットして最新partを表示
   if (savedLatestLabel !== latestLabel) {
     localStorage.setItem(LATEST_PART_STORAGE_KEY, latestLabel);
     localStorage.setItem(LAST_PAGE_STORAGE_KEY, latestLabel);
     return activePages.length - 1;
   }
 
-  // 新しいpartが未追加の間は、ユーザーが選択したpartを復元
   const savedLabel = localStorage.getItem(LAST_PAGE_STORAGE_KEY);
   if (savedLabel) {
     const foundIndex = activePages.findIndex(page => page.label === savedLabel);
@@ -948,26 +913,11 @@ let currentPageIndex = loadInitialPageIndex();
 let showUncheckedOnly = false;
 let isMasterMode = false;
 let isExcludeMode = false;
-
-const AUTO_FIT = { minItemSize: 6, maxItemSize: 240, safetyMargin: 2 };
-const PEANUT_KEY = "special_peanut";
-const root = document.documentElement;
-const capture = document.getElementById("capture");
-const collectionContent = document.getElementById("collection-content");
-const gallery = document.getElementById("gallery");
-const paginationLeft = document.getElementById("pagination-left");
-const paginationRight = document.getElementById("pagination-right");
-
-const masterButton = document.getElementById("btn-toggle-master");
-const excludeModeGroup = document.getElementById("exclude-mode-group");
-const modeCheckBtn = document.getElementById("btn-mode-check");
-const modeRemoveBtn = document.getElementById("btn-mode-remove");
-const uncheckedButton = document.getElementById("btn-toggle-unchecked");
-const saveButton = document.getElementById("btn-save");
-
 let layoutFrameId = null;
 
-function isMobileView() { return window.matchMedia("(max-width: 768px)").matches; }
+function isMobileView() {
+  return window.matchMedia("(max-width: 768px)").matches;
+}
 
 function getVariants(typeData) {
   const raw = Array.isArray(typeData.variants) ? [...new Set(typeData.variants)] : [];
@@ -978,8 +928,7 @@ function getVariants(typeData) {
 }
 
 function getStorageKey(type, variant) {
-  if (variant !== null) return `${type}_${variant}`;
-  return type === "peanut" ? PEANUT_KEY : type;
+  return variant !== null ? `${type}_${variant}` : type;
 }
 
 function getItemState(type, variant) {
@@ -1078,11 +1027,7 @@ function createCollectionItem(type, variant = null, groupKey = type, pageLabel =
   image.alt = variant === null ? type : `${type} ${variant}`;
 
   caption.className = "item-variant-caption";
-  if (variant !== null) {
-    caption.textContent = variant;
-  } else {
-    caption.textContent = type;
-  }
+  caption.textContent = variant !== null ? variant : type;
   
   const canvas = createCheckCanvas(state);
   thumb.append(image, canvas);
@@ -1103,12 +1048,10 @@ function createCollectionItem(type, variant = null, groupKey = type, pageLabel =
     } else {
       if (isMasterMode) {
         nextState = (currentState === "master") ? "true" : "master";
+      } else if (currentState === "blue") {
+        nextState = "true";
       } else {
-        if (currentState === "blue") {
-          nextState = "true";
-        } else {
-          nextState = (currentState === "true" || currentState === "master") ? "false" : "true";
-        }
+        nextState = (currentState === "true" || currentState === "master") ? "false" : "true";
       }
     }
 
@@ -1146,12 +1089,11 @@ function getAllTypeGroups() {
     });
   });
 
-  const standalones = currentPage.standalone;
-  if (standalones.length > 0) {
+  if (currentPage.standalone.length > 0) {
     groups.push({
       groupKey: "special",
       label: "special",
-      items: standalones.map(({ type }) => ({ type, variant: null })),
+      items: currentPage.standalone.map(({ type }) => ({ type, variant: null })),
       showBulkCheckbox: false
     });
   }
@@ -1159,7 +1101,7 @@ function getAllTypeGroups() {
   return groups;
 }
 
-/* variantが少ないtype（3個以下）を横並びにまとめる */
+/* variantが少ないtype（3個以下）を最大2つまで横並びにまとめる */
 function groupTypeRowsIntoLines(typeGroups) {
   const lines = [];
   let currentCompactLine = [];
@@ -1252,7 +1194,9 @@ function createTypeViewRow(group) {
   const visibleItems = group.items.filter(item => !(showUncheckedOnly && isItemChecked(item.type, item.variant)));
   if (showUncheckedOnly && visibleItems.length === 0) return null;
 
-  itemArea.style.setProperty("--type-view-column-count", Math.max(1, visibleItems.length));
+  // 8種以上なら7列で改行
+  const cols = Math.min(MAX_VARIANTS_PER_LINE, Math.max(1, visibleItems.length));
+  itemArea.style.setProperty("--type-view-column-count", cols);
   visibleItems.forEach(item => itemArea.appendChild(createCollectionItem(item.type, item.variant, group.groupKey)));
 
   if (group.showBulkCheckbox) {
@@ -1291,11 +1235,7 @@ function createMobileTypeBulkCheckbox(groupKey, label) {
 }
 
 function renderMobileTypeView() {
-  const typeGroups = getAllTypeGroups();
-  const lines = groupTypeRowsIntoLines(typeGroups);
-  const maxItemsInGroup = Math.max(1, ...typeGroups.map(g => g.items.length));
-  // スマホは1行最大8列で折り返し（16個なら8×2）
-  const columnLimit = maxItemsInGroup <= 8 ? maxItemsInGroup : Math.ceil(maxItemsInGroup / Math.ceil(maxItemsInGroup / 8));
+  const lines = groupTypeRowsIntoLines(getAllTypeGroups());
 
   const layout = document.createElement("div");
   layout.className = "mobile-type-layout";
@@ -1321,7 +1261,8 @@ function renderMobileTypeView() {
       body.className = "mobile-compact-type-body";
       itemsGrid.className = "mobile-compact-type-items";
 
-      const cols = Math.min(columnLimit, Math.max(1, visibleItems.length));
+      // 8種以上なら7列で改行
+      const cols = Math.min(MAX_VARIANTS_PER_LINE, Math.max(1, visibleItems.length));
       itemsGrid.style.setProperty("--mobile-type-column-count", cols);
 
       header.appendChild(label);
@@ -1498,7 +1439,6 @@ function updateCounter() {
   document.getElementById("total-count").textContent = keys.length;
 }
 
-/* セグメントコントロールのUI状態更新 */
 function updateSegmentUI() {
   modeCheckBtn.classList.toggle("active", !isExcludeMode);
   modeRemoveBtn.classList.toggle("active", isExcludeMode);
@@ -1506,21 +1446,13 @@ function updateSegmentUI() {
 
 function renderView() {
   gallery.replaceChildren();
-  document.body.classList.add("is-type-view");
   
   const activePages = getActivePages();
   if (currentPageIndex >= activePages.length) {
     currentPageIndex = activePages.length - 1;
   }
 
-  document.body.className = document.body.className.replace(/\bpage-theme-\d+\b/g, "").trim();
-  document.body.classList.add(`page-theme-${currentPageIndex % 4}`);
-
   localStorage.setItem(LAST_PAGE_STORAGE_KEY, activePages[currentPageIndex].label);
-
-  if (uncheckedButton) {
-    uncheckedButton.style.visibility = "visible";
-  }
 
   if (showUncheckedOnly) {
     masterButton.style.display = "none";
@@ -1590,11 +1522,9 @@ function toggleUncheckedOnly() {
       isMasterMode = false;
       masterButton.classList.remove("active");
     }
-  } else {
-    if (isExcludeMode) {
-      isExcludeMode = false;
-      updateSegmentUI();
-    }
+  } else if (isExcludeMode) {
+    isExcludeMode = false;
+    updateSegmentUI();
   }
 
   renderView();
@@ -1731,7 +1661,6 @@ async function savePNG() {
 /* イベントリスナー */
 masterButton.addEventListener("click", toggleMasterMode);
 
-/* 枠内のどこをタップしても反転（トグル）切り替え */
 excludeModeGroup.addEventListener("click", () => {
   isExcludeMode = !isExcludeMode;
   updateSegmentUI();
@@ -1763,3 +1692,4 @@ renderView();
 
 </body>
 </html>
+```[cite: 6]
