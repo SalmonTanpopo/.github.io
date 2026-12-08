@@ -49,11 +49,16 @@ body {
   background-image: linear-gradient(148deg, #00c8be, #f5fcff 18% 81%, #823ce6);
 }
 
-#collection-content {
+#collection-content, #gallery {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+#gallery {
+  gap: var(--gap-block);
+  min-height: 0;
 }
 
 #header-area {
@@ -66,9 +71,12 @@ body {
   gap: 10px;
 }
 
-#counter {
+#counter, .type-view-label, .mobile-compact-type-label {
   color: #ffffff;
   font-family: "Anton", "Impact", "Arial Black", sans-serif;
+}
+
+#counter {
   font-size: 24px;
   letter-spacing: 1.5px;
   -webkit-text-stroke: 1.5px #000000;
@@ -147,15 +155,6 @@ body.is-saving .controls {
   display: none !important;
 }
 
-#gallery {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--gap-block);
-  min-height: 0;
-}
-
 .unchecked-flat-items {
   display: grid;
   grid-template-columns: repeat(var(--unchecked-flat-column-count), var(--item-size));
@@ -170,22 +169,22 @@ body.is-saving .controls {
   gap: var(--gap-block);
 }
 
-.type-view-row {
+.type-view-row, .mobile-compact-type-group {
   display: flex;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.type-view-row {
   align-items: center;
   gap: 3px;
   padding: 2px 3px;
-  background: rgba(255, 255, 255, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 6px;
   box-shadow: 0 3px 5px rgba(0, 0, 0, 0.08);
 }
 
-.type-view-label,
-.mobile-compact-type-label {
-  color: #ffffff;
+.type-view-label, .mobile-compact-type-label {
   background: rgba(0, 0, 0, 0.78);
-  font-family: "Anton", "Impact", "Arial Black", sans-serif;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -351,6 +350,7 @@ button {
   width: 19px;
   height: 19px;
   pointer-events: none;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
 }
 
 .save-icon-img {
@@ -360,23 +360,16 @@ button {
   display: block;
 }
 
-#btn-save:disabled {
-  opacity: 0.55;
-  cursor: wait;
-}
+#btn-save:disabled { opacity: 0.55; cursor: wait; }
 
-#btn-toggle-unchecked.active {
-  background: #ff5d04;
-  color: #ffffff;
-  border-color: #ffffff;
-}
-
+#btn-toggle-unchecked.active,
 #btn-toggle-master.active {
-  background: #ff8c00;
   color: #ffffff;
   border-color: #ffffff;
-  box-shadow: 0 0 8px rgba(255, 140, 0, 0.8);
 }
+
+#btn-toggle-unchecked.active { background: #ff5d04; }
+#btn-toggle-master.active { background: #ff8c00; box-shadow: 0 0 8px rgba(255, 140, 0, 0.8); }
 #btn-toggle-master.active #icon-crown-svg { fill: #fff700; stroke: #ffffff; }
 
 .segment-control {
@@ -484,11 +477,8 @@ button {
   .mobile-type-line { display: flex; gap: 3px; }
 
   .mobile-compact-type-group {
-    display: flex;
     flex-direction: column;
     padding: 1px;
-    background: rgba(255, 255, 255, 0.25);
-    border: 1px solid rgba(255, 255, 255, 0.7);
     border-radius: 4px;
   }
 
@@ -653,11 +643,9 @@ body.is-saving .item-variant-caption {
         <button id="btn-toggle-unchecked" type="button" aria-label="未獲得のみ表示" title="未獲得のみ">
           <span class="unchecked-icon-wrap">
             <img class="unchecked-silhouette" src="images/part2/air/air_normal.webp" alt="">
-            <svg class="unchecked-search-svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="10.5" cy="10.5" r="6" fill="#ffffff" stroke="#ffffff" stroke-width="6.5"/>
-              <path d="M15 15L20.5 20.5" stroke="#ffffff" stroke-width="7"/>
-              <circle cx="10.5" cy="10.5" r="6" fill="#ffffff" stroke="#ff2a2a" stroke-width="3.2"/>
-              <path d="M15 15L20.5 20.5" stroke="#ff2a2a" stroke-width="3.6"/>
+            <svg class="unchecked-search-svg" viewBox="0 0 24 24" fill="none" stroke="#ff2a2a" stroke-width="3.4" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6" fill="#ffffff"/>
+              <path d="M15 15L20.5 20.5"/>
             </svg>
           </span>
         </button>
@@ -679,31 +667,29 @@ body.is-saving .item-variant-caption {
 </div>
 
 <script>
+// 画像を差し替えたらこの数字を増やす（例: "2" → "3"）
+const IMG_VER = "2";
+
+const V_STD = ["normal", "gold", "gummy", "galaxy", "holofoil"];
+const V_INF = ["normal", "infinite"];
 const PAGES = [
   {
     label: "part1",
     types: [
-      { type: "water", variants: ["normal","gold","quack","gummy","galaxy","gem","holofoil"] },
-      { type: "ghost", variants: ["normal","gold","gummy","galaxy","holofoil"] },
-      { type: "peely", variants: ["normal","gold","gummy","galaxy","holofoil"] },
-      { type: "nox", variants: ["normal","time"] },
-      { type: "specks", variants: ["normal","infinite"] },
-      { type: "stitchup", variants: ["normal","infinite"] },
-      { type: "fixem", variants: ["normal","infinite"] },
-      { type: "burdee", variants: ["normal","infinite"] },
-      { type: "maddival", variants: ["normal","infinite"] },
-      { type: "durrry", variants: ["normal","infinite"] },
-      { type: "cammo", variants: ["normal","infinite"] },
-      { type: "dirk", variants: ["normal","infinite"] }
+      { type: "water", variants: ["normal", "gold", "quack", "gummy", "galaxy", "gem", "holofoil"] },
+      { type: "ghost", variants: V_STD },
+      { type: "peely", variants: V_STD },
+      { type: "nox", variants: ["normal", "time"] },
+      ...["specks", "stitchup", "fixem", "burdee", "maddival", "durrry", "cammo", "dirk"].map(type => ({ type, variants: V_INF }))
     ]
   },
   {
     label: "part2",
     releaseAt: "2026-12-13T23:00:00+09:00",
     types: [
-      { type: "air", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
+      { type: "air", variants: V_STD },
       { type: "aura", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
-      { type: "seven", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
+      { type: "seven", variants: V_STD },
       { type: "zero-point", variants: ["normal", "gold", "quack", "gummy", "galaxy", "gem", "holofoil", "cube"] }
     ]
   }
@@ -726,9 +712,10 @@ const excludeModeGroup = $("exclude-mode-group");
 const uncheckedButton = $("btn-toggle-unchecked");
 const saveButton = $("btn-save");
 
+document.querySelector(".unchecked-silhouette").src = `images/part2/air/air_normal.webp?v=${IMG_VER}`;
+
 const isMobileView = () => window.matchMedia("(max-width: 768px)").matches;
 const getBalancedCols = n => n <= MAX_COLS ? Math.max(1, n) : Math.ceil(n / Math.ceil(n / MAX_COLS));
-const getVariants = ({ variants = [] }) => [...new Set(variants)];
 const getItemState = (type, v) => {
   const val = localStorage.getItem(`${type}_${v}`);
   return ["true", "master", "blue"].includes(val) ? val : "false";
@@ -742,7 +729,7 @@ function getActivePages() {
 
 let currentPageIndex = (() => {
   const active = getActivePages();
-  const latestLabel = active[active.length - 1].label;
+  const latestLabel = active.at(-1).label;
   if (localStorage.getItem(LATEST_PART_KEY) !== latestLabel) {
     localStorage.setItem(LATEST_PART_KEY, latestLabel);
     localStorage.setItem(LAST_PAGE_KEY, latestLabel);
@@ -764,8 +751,7 @@ function setPartMenuOpen(open) {
 
 partToggleBtn.addEventListener("click", e => {
   e.stopPropagation();
-  if (getActivePages().length <= 1) return;
-  setPartMenuOpen(!partToggleWrapper.classList.contains("open"));
+  if (getActivePages().length > 1) setPartMenuOpen(!partToggleWrapper.classList.contains("open"));
 });
 
 document.addEventListener("click", e => {
@@ -780,16 +766,15 @@ function renderPartToggle() {
   $("part-toggle-arrow").style.display = hasMultiple ? "inline" : "none";
   partToggleBtn.classList.toggle("is-single", !hasMultiple);
   setPartMenuOpen(false);
-
   partToggleMenu.replaceChildren();
   if (!hasMultiple) return;
 
-  for (let i = active.length - 1; i >= 0; i--) {
-    const page = active[i];
-    const itemBtn = document.createElement("button");
-    itemBtn.type = "button";
-    itemBtn.className = `part-menu-item${i === currentPageIndex ? " active" : ""}`;
-    itemBtn.textContent = page.label;
+  active.map((page, i) => ({ page, i })).reverse().forEach(({ page, i }) => {
+    const itemBtn = Object.assign(document.createElement("button"), {
+      type: "button",
+      className: `part-menu-item${i === currentPageIndex ? " active" : ""}`,
+      textContent: page.label
+    });
     itemBtn.setAttribute("role", "option");
     itemBtn.setAttribute("aria-selected", String(i === currentPageIndex));
     itemBtn.addEventListener("click", e => {
@@ -803,7 +788,7 @@ function renderPartToggle() {
       }
     });
     partToggleMenu.appendChild(itemBtn);
-  }
+  });
 }
 
 function drawCheckMark(canvas, state) {
@@ -848,13 +833,12 @@ function createCollectionItem(type, variant, pageLabel = null) {
   const key = `${type}_${variant}`;
   const folder = pageLabel || getActivePages()[currentPageIndex].label;
 
-  const item = document.createElement("div");
-  item.className = "item";
+  const item = Object.assign(document.createElement("div"), { className: "item" });
   item.dataset.storageKey = key;
   item.dataset.type = type;
   item.innerHTML = `
     <div class="item-thumb">
-      <img class="collection-image" src="images/${folder}/${type}/${type}_${variant}.webp" alt="${type} ${variant}">
+      <img class="collection-image" src="images/${folder}/${type}/${type}_${variant}.webp?v=${IMG_VER}" alt="${type} ${variant}">
       <canvas class="check-canvas"></canvas>
     </div>
     <div class="item-variant-caption">${variant}</div>
@@ -872,10 +856,7 @@ function createCollectionItem(type, variant, pageLabel = null) {
     updateItemVisual(item, next);
 
     if (showUncheckedOnly && isExcludeMode && next !== "false") renderView();
-    else {
-      updateCounter();
-      updateTypeBulkCheckboxes();
-    }
+    else { updateCounter(); updateTypeBulkCheckboxes(); }
   });
 
   return item;
@@ -885,8 +866,7 @@ function groupTypeRowsIntoLines(types) {
   const lines = [];
   let compact = [];
 
-  types.forEach(t => {
-    const group = { type: t.type, variants: getVariants(t) };
+  types.forEach(group => {
     if (group.variants.length <= 3) {
       compact.push(group);
       if (compact.length === 2) { lines.push(compact); compact = []; }
@@ -905,14 +885,12 @@ function updateTypeBulkCheckboxes() {
     const items = [...gallery.querySelectorAll(`.item[data-type="${cb.dataset.type}"]`)];
     const count = items.filter(i => i.classList.contains("checked") && !i.classList.contains("blue")).length;
     cb.checked = items.length > 0 && count === items.length;
-    cb.title = cb.checked ? `${cb.dataset.type}をすべて解除` : `${cb.dataset.type}をすべてチェック`;
+    cb.title = `${cb.dataset.type}をすべて${cb.checked ? "解除" : "チェック"}`;
   });
 }
 
 function createBulkCheckbox(type) {
-  const cb = document.createElement("input");
-  cb.type = "checkbox";
-  cb.className = "type-view-bulk-checkbox";
+  const cb = Object.assign(document.createElement("input"), { type: "checkbox", className: "type-view-bulk-checkbox" });
   cb.dataset.type = type;
   cb.setAttribute("aria-label", `${type}をすべてチェック`);
   cb.addEventListener("change", e => {
@@ -936,53 +914,33 @@ function renderGroupedView(lines, mobile) {
   const rootEl = mobile ? Object.assign(document.createElement("div"), { className: "mobile-type-layout" }) : gallery;
 
   lines.forEach(lineGroups => {
-    const lineDiv = document.createElement("div");
-    lineDiv.className = mobile ? "mobile-type-line" : "type-view-line";
+    const lineDiv = Object.assign(document.createElement("div"), { className: mobile ? "mobile-type-line" : "type-view-line" });
 
     lineGroups.forEach(({ type, variants }) => {
       const cols = getBalancedCols(variants.length);
+      const card = Object.assign(document.createElement("div"), { className: mobile ? "mobile-compact-type-group" : "type-view-row" });
+      card.innerHTML = `<div class="${mobile ? "mobile-compact-type-header" : "type-view-header"}"><div class="${mobile ? "mobile-compact-type-label" : "type-view-label"}">${type}</div></div>`;
+
+      const grid = Object.assign(document.createElement("div"), { className: mobile ? "mobile-compact-type-items" : "type-view-items" });
+      grid.style.setProperty(mobile ? "--mobile-type-column-count" : "--type-view-column-count", cols);
+      variants.forEach(v => grid.appendChild(createCollectionItem(type, v)));
+
+      const ctrl = Object.assign(document.createElement("div"), { className: mobile ? "mobile-compact-type-control" : "type-view-bulk-cell" });
+      const cb = createBulkCheckbox(type);
+      ctrl.appendChild(cb);
+
       if (mobile) {
-        const card = document.createElement("div");
-        card.className = "mobile-compact-type-group";
-        card.innerHTML = `<div class="mobile-compact-type-header"><div class="mobile-compact-type-label">${type}</div></div>`;
-
-        const body = document.createElement("div");
-        body.className = "mobile-compact-type-body";
-
-        const grid = document.createElement("div");
-        grid.className = "mobile-compact-type-items";
-        grid.style.setProperty("--mobile-type-column-count", cols);
-        variants.forEach(v => grid.appendChild(createCollectionItem(type, v)));
-
-        const ctrl = document.createElement("div");
-        ctrl.className = "mobile-compact-type-control";
-        const cb = createBulkCheckbox(type);
-        ctrl.appendChild(cb);
         ctrl.addEventListener("click", e => {
           if (e.target !== cb) { cb.checked = !cb.checked; cb.dispatchEvent(new Event("change", { bubbles: true })); }
         });
-
+        const body = Object.assign(document.createElement("div"), { className: "mobile-compact-type-body" });
         body.append(grid, ctrl);
         card.appendChild(body);
-        lineDiv.appendChild(card);
       } else {
-        const row = document.createElement("div");
-        row.className = "type-view-row";
-        row.innerHTML = `<div class="type-view-header"><div class="type-view-label">${type}</div></div>`;
-
-        const area = document.createElement("div");
-        area.className = "type-view-items";
-        area.style.setProperty("--type-view-column-count", cols);
-        variants.forEach(v => area.appendChild(createCollectionItem(type, v)));
-
-        const cell = document.createElement("div");
-        cell.className = "type-view-bulk-cell";
-        cell.appendChild(createBulkCheckbox(type));
-        area.appendChild(cell);
-
-        row.appendChild(area);
-        lineDiv.appendChild(row);
+        grid.appendChild(ctrl);
+        card.appendChild(grid);
       }
+      lineDiv.appendChild(card);
     });
 
     rootEl.appendChild(lineDiv);
@@ -993,15 +951,14 @@ function renderGroupedView(lines, mobile) {
 
 function renderUncheckedFlatView() {
   const items = getActivePages().flatMap(page =>
-    page.types.flatMap(t => getVariants(t)
+    page.types.flatMap(t => t.variants
       .filter(v => !["true", "master"].includes(getItemState(t.type, v)))
       .map(v => ({ type: t.type, variant: v, pageLabel: page.label }))
     )
   );
   if (!items.length) return;
 
-  const container = document.createElement("div");
-  container.className = "unchecked-flat-items";
+  const container = Object.assign(document.createElement("div"), { className: "unchecked-flat-items" });
   container.style.setProperty("--unchecked-flat-column-count", items.length);
   items.forEach(i => container.appendChild(createCollectionItem(i.type, i.variant, i.pageLabel)));
   gallery.appendChild(container);
@@ -1032,7 +989,7 @@ function renderUncheckedFlatView() {
 }
 
 function updateCounter() {
-  const keys = getActivePages()[currentPageIndex].types.flatMap(t => getVariants(t).map(v => `${t.type}_${v}`));
+  const keys = getActivePages()[currentPageIndex].types.flatMap(t => t.variants.map(v => `${t.type}_${v}`));
   $("current-count").textContent = keys.filter(k => ["true", "master", "blue"].includes(localStorage.getItem(k))).length;
   $("total-count").textContent = keys.length;
 }
@@ -1141,9 +1098,10 @@ saveButton.addEventListener("click", async () => {
     const bottomEl = gallery.lastElementChild ? gallery.lastElementChild.getBoundingClientRect().bottom : cRect.bottom;
     const bottom = Math.min(fullCanvas.height, Math.round((bottomEl - capRect.top) * sy));
 
-    const cropped = document.createElement("canvas");
-    cropped.width = Math.max(1, right - left);
-    cropped.height = Math.max(1, bottom - top);
+    const cropped = Object.assign(document.createElement("canvas"), {
+      width: Math.max(1, right - left),
+      height: Math.max(1, bottom - top)
+    });
     cropped.getContext("2d").drawImage(fullCanvas, left, top, cropped.width, cropped.height, 0, 0, cropped.width, cropped.height);
 
     const pngBlob = await new Promise((res, rej) => cropped.toBlob(b => b ? res(b) : rej(), "image/png"));
