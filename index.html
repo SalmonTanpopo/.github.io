@@ -74,33 +74,91 @@ body {
   -webkit-text-stroke: 1.5px #000000;
 }
 
-#pagination-left, #pagination-right {
-  display: flex;
+/* パート切り替えトグル */
+#part-toggle-wrapper {
+  position: relative;
+  display: inline-flex;
   align-items: center;
-  gap: 5px;
+  z-index: 20;
 }
 
-.page-btn {
-  min-width: 65px;
+#part-toggle-btn {
+  min-width: 78px;
   height: 30px;
-  padding: 0 10px;
+  padding: 0 12px;
+  gap: 5px;
   font-size: 14px;
+  font-weight: 900;
   border: 2px solid #ffffff;
   border-radius: 15px;
-  background: rgba(0, 0, 0, 0.4);
-  color: #ffffff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-}
-
-.page-btn.active {
   background: #ff5d04;
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease;
 }
 
-body.is-saving #pagination-left,
-body.is-saving #pagination-right,
-body.is-saving .controls {
+#part-toggle-btn.is-single {
+  cursor: default;
+}
+
+#part-toggle-arrow {
+  font-size: 11px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+#part-toggle-wrapper.open #part-toggle-arrow {
+  transform: rotate(180deg);
+}
+
+#part-toggle-menu {
   display: none;
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 100%;
+  padding: 4px;
+  flex-direction: column;
+  gap: 3px;
+  background: rgba(20, 20, 28, 0.94);
+  border: 2px solid #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+#part-toggle-wrapper.open #part-toggle-menu {
+  display: flex;
+}
+
+.part-menu-item {
+  width: 100%;
+  min-width: 74px;
+  height: 28px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  box-shadow: none;
+  justify-content: center;
+}
+
+.part-menu-item:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.part-menu-item.active {
+  background: #ff5d04;
+  color: #ffffff;
+}
+
+body.is-saving #part-toggle-arrow,
+body.is-saving #part-toggle-menu,
+body.is-saving .controls {
+  display: none !important;
 }
 
 #gallery {
@@ -378,7 +436,9 @@ button {
   #collection-content, #gallery { width: auto; }
   #header-area { margin-bottom: 2px; gap: 6px; }
   #counter { font-size: 16px; -webkit-text-stroke: 1px #000000; }
-  .page-btn { min-width: 50px; height: 24px; font-size: 11px; padding: 0 6px; }
+  #part-toggle-btn { min-width: 60px; height: 24px; font-size: 11px; padding: 0 8px; gap: 3px; }
+  #part-toggle-arrow { font-size: 9px; }
+  .part-menu-item { min-width: 58px; height: 24px; font-size: 11px; padding: 0 8px; }
   .type-view-line { display: none; }
 
   .mobile-type-layout {
@@ -526,9 +586,15 @@ body.is-saving .item-variant-caption {
 <div id="capture">
   <div id="collection-content">
     <div id="header-area">
-      <div id="pagination-left"></div>
+      <div id="part-toggle-wrapper">
+        <button id="part-toggle-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span id="part-toggle-label">part1</span>
+          <span id="part-toggle-arrow">▾</span>
+        </button>
+        <div id="part-toggle-menu" role="listbox"></div>
+      </div>
+
       <div id="counter">TOTAL: <span id="current-count">0</span> / <span id="total-count">0</span></div>
-      <div id="pagination-right"></div>
 
       <div class="controls">
         <button id="btn-toggle-master" type="button" aria-label="マスターモード切り替え" title="マスターモード">
@@ -610,6 +676,9 @@ const root = document.documentElement;
 const capture = $("capture");
 const collectionContent = $("collection-content");
 const gallery = $("gallery");
+const partToggleWrapper = $("part-toggle-wrapper");
+const partToggleBtn = $("part-toggle-btn");
+const partToggleMenu = $("part-toggle-menu");
 const masterButton = $("btn-toggle-master");
 const excludeModeGroup = $("exclude-mode-group");
 const uncheckedButton = $("btn-toggle-unchecked");
@@ -648,6 +717,56 @@ let showUncheckedOnly = false;
 let isMasterMode = false;
 let isExcludeMode = false;
 let layoutFrameId = null;
+
+function setPartMenuOpen(open) {
+  partToggleWrapper.classList.toggle("open", open);
+  partToggleBtn.setAttribute("aria-expanded", String(open));
+}
+
+partToggleBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  if (getActivePages().length <= 1) return;
+  setPartMenuOpen(!partToggleWrapper.classList.contains("open"));
+});
+
+document.addEventListener("click", e => {
+  if (!partToggleWrapper.contains(e.target)) setPartMenuOpen(false);
+});
+
+function renderPartToggle() {
+  const active = getActivePages();
+  const hasMultiple = active.length > 1;
+
+  $("part-toggle-label").textContent = active[currentPageIndex].label;
+  $("part-toggle-arrow").style.display = hasMultiple ? "inline" : "none";
+  partToggleBtn.classList.toggle("is-single", !hasMultiple);
+  setPartMenuOpen(false);
+
+  partToggleMenu.replaceChildren();
+  if (!hasMultiple) return;
+
+  // 新しいpartが上・古いpartが下になるよう逆順で追加
+  for (let i = active.length - 1; i >= 0; i--) {
+    const page = active[i];
+    const itemBtn = document.createElement("button");
+    itemBtn.type = "button";
+    itemBtn.className = `part-menu-item${i === currentPageIndex ? " active" : ""}`;
+    itemBtn.textContent = page.label;
+    itemBtn.setAttribute("role", "option");
+    itemBtn.setAttribute("aria-selected", String(i === currentPageIndex));
+    itemBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      setPartMenuOpen(false);
+      if (currentPageIndex !== i) {
+        currentPageIndex = i;
+        localStorage.setItem(LAST_PAGE_KEY, page.label);
+        renderPartToggle();
+        renderView();
+      }
+    });
+    partToggleMenu.appendChild(itemBtn);
+  }
+}
 
 function drawCheckMark(canvas, state) {
   const ctx = canvas.getContext("2d");
@@ -878,28 +997,6 @@ function renderUncheckedFlatView() {
   });
 }
 
-function renderPagination() {
-  const left = $("pagination-left"), right = $("pagination-right");
-  left.replaceChildren(); right.replaceChildren();
-  const active = getActivePages();
-  const split = Math.ceil(active.length / 2);
-
-  active.forEach((page, i) => {
-    const btn = document.createElement("button");
-    btn.className = `page-btn${i === currentPageIndex ? " active" : ""}`;
-    btn.textContent = page.label;
-    btn.addEventListener("click", () => {
-      if (currentPageIndex !== i) {
-        currentPageIndex = i;
-        localStorage.setItem(LAST_PAGE_KEY, page.label);
-        renderPagination();
-        renderView();
-      }
-    });
-    (i < split ? left : right).appendChild(btn);
-  });
-}
-
 function updateCounter() {
   const keys = getActivePages()[currentPageIndex].types.flatMap(t => getVariants(t).map(v => `${t.type}_${v}`));
   $("current-count").textContent = keys.filter(k => ["true", "master", "blue"].includes(localStorage.getItem(k))).length;
@@ -979,6 +1076,7 @@ $("save-overlay-close").addEventListener("click", () => {
 saveButton.addEventListener("click", async () => {
   if (savingPNG) return;
   savingPNG = true;
+  setPartMenuOpen(false);
   const origText = saveButton.textContent;
   saveButton.disabled = true;
   saveButton.textContent = "作成中";
@@ -1045,7 +1143,7 @@ window.addEventListener("resize", onViewport, { passive: true });
 window.addEventListener("orientationchange", onViewport, { passive: true });
 if ("ResizeObserver" in window) new ResizeObserver(scheduleAutoLayout).observe(capture);
 
-renderPagination();
+renderPartToggle();
 renderView();
 </script>
 
