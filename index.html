@@ -340,8 +340,8 @@ button {
 
 .unchecked-icon-wrap {
   position: relative;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -356,9 +356,10 @@ button {
 
 .unchecked-cross-svg {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  right: -2px;
+  bottom: -2px;
+  width: 18px;
+  height: 18px;
   pointer-events: none;
 }
 
@@ -592,7 +593,8 @@ button {
   }
 
   #btn-toggle-master #icon-crown-svg { width: 21px; height: 21px; }
-  .unchecked-icon-wrap { width: 27px; height: 27px; }
+  .unchecked-icon-wrap { width: 28px; height: 28px; }
+  .unchecked-cross-svg { width: 14px; height: 14px; right: -1px; bottom: -1px; }
   .save-icon-img { width: 24px; height: 24px; }
   .segment-control { padding: 2px; gap: 2px; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15); }
   .segment-btn svg { width: 17px; height: 17px; }
@@ -673,8 +675,8 @@ body.is-saving .item-variant-caption {
           <span class="unchecked-icon-wrap">
             <img class="unchecked-silhouette" src="images/part2/air/air_normal.webp" alt="">
             <svg class="unchecked-cross-svg" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 6L18 18M18 6L6 18" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
-              <path d="M6 6L18 18M18 6L6 18" stroke="#ff2a2a" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M6 6L18 18M18 6L6 18" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/>
+              <path d="M6 6L18 18M18 6L6 18" stroke="#ff2a2a" stroke-width="3.8" stroke-linecap="round"/>
             </svg>
           </span>
         </button>
@@ -696,10 +698,6 @@ body.is-saving .item-variant-caption {
 </div>
 
 <script>
-const VARIANT_ORDER = [
-  "normal", "infinite", "time", "fortune", "cursed", "liquid-gold", "quack", "gold", "gummy", "galaxy", "holofoil", "cube", "gem", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"
-];
-
 const PAGES = [
   {
     label: "part1",
@@ -749,10 +747,7 @@ const saveButton = $("btn-save");
 
 const isMobileView = () => window.matchMedia("(max-width: 768px)").matches;
 const getBalancedCols = n => n <= MAX_COLS ? Math.max(1, n) : Math.ceil(n / Math.ceil(n / MAX_COLS));
-const getVariants = ({ variants = [] }) => {
-  const raw = [...new Set(variants)];
-  return [...VARIANT_ORDER.filter(v => raw.includes(v)), ...raw.filter(v => !VARIANT_ORDER.includes(v))];
-};
+const getVariants = ({ variants = [] }) => [...new Set(variants)];
 const getItemState = (type, v) => {
   const val = localStorage.getItem(`${type}_${v}`);
   return ["true", "master", "blue"].includes(val) ? val : "false";
