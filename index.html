@@ -307,8 +307,37 @@ body.is-saving .controls {
 }
 
 #btn-toggle-master, #exclude-mode-group { grid-column: 1; }
-#btn-toggle-unchecked { grid-column: 2; }
-#btn-save { grid-column: 3; }
+#btn-toggle-unchecked { grid-column: 2; gap: 4px; }
+#btn-save { grid-column: 3; gap: 5px; }
+
+.unchecked-icon {
+  position: relative;
+  display: inline-block;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+}
+.unchecked-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0);
+}
+.unchecked-icon svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#btn-save img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  object-fit: contain;
+}
 
 button {
   min-width: 70px;
@@ -617,8 +646,19 @@ body.is-saving .item-variant-caption {
           </div>
         </div>
 
-        <button id="btn-toggle-unchecked" type="button">未獲得のみ</button>
-        <button id="btn-save" type="button">画像保存</button>
+        <button id="btn-toggle-unchecked" type="button" aria-label="未獲得のみ">
+          <span class="unchecked-icon" aria-hidden="true">
+            <img src="images/part1/water/water_normal.webp" alt="">
+            <svg viewBox="0 0 32 32">
+              <path d="M8 8 L24 24 M24 8 L8 24" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+              <path d="M8 8 L24 24 M24 8 L8 24" fill="none" stroke="#ed1c24" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>のみ</span>
+        </button>
+        <button id="btn-save" type="button" aria-label="画像保存" title="画像保存">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAEB0lEQVR4nO2XT0g6WxTHv6MuEhqFWgjtisQCIRLERSZEi8haCcFsLBIKo01RuY8WkYsWUmSLbNEfw2whlEObrBBCAnOpLdRNi/bCFITnLX44z3zHGPz18vRbvCxcu95577mfuOefODENE+E1S/dcAtfp1QJpmBqlUij4+PtqyWUdHB2w2G/NtoHw+T0tLS3h6emoLSI3Ibrdjb28PfX19MjhGKakdDgdlMpl/A0bU8PAwHh4emgPlcjmyWq0AAIvFgo2NDXR2drYFolQqYWdnB5WHfX5+hslkkkDJQlYoFMT+7OwspqamGsb8u3p7exNPv1gswmQySeZlVVYqlcS+Xq9vJwsAoKurS3GvukCNlE6nieM4MhgMZDAYiOM4SqfTbb1Zm5Z9Nczk5CQEQRDH4vE4EokEeJ4ni8XSltC2fEJ+v1+EsdvtsNvtAABBEOD3+9vB8j2gRCIhwsTjcSYejzMVqMrcjwL9lGQ5xDCMYn9sbAzxeBzJZBJOp5MAIJlMinO1ymazdHd3B41Gg7GxMRiNRqaR/7pA1Rdldd/n8yGRSEAQBBEEALRaLXw+n8TH7e0tud1uVN6BWq0W5+fnND4+ztTzX1HLIbNYLAzP83A6ndBqtdBqtXA6neB5HtUVFovFiOM4VL+QBUHAzMwMYrFY0ytCdkIq1d+MtUdqsViYi4uLus4ikQgtLi6iXC5DrVZjbW0N5XIZu7u7+Pr6wtzcHCYmJur6VwQql8ti/ztfk5FIhBYWFkBEUKvVODk5wfT0NAMAZrOZPB4PyuUyeJ5v6L8tVVYLc3R0JMIAgMvlYoLBoOKJtB3o7OxMBuNyuWQ7cxzHBAKB5g6JSNIuLy+JZVliWZai0SjVzle309NT0ul0xLIs6fV6urq6ktm/vLxIxg4PD0X/r6+vMnvZJtFoVFygtEGlhUIh0U6n01E4HJbZbm1tEcuyZLVaJXOZTIaKxaKi75bvoWqFQiFaXV0F8Kcqg8EgOI6ThSmXywEAstmsZHxoaKhuMrX8tq+GWVlZAfCnbOvB/FN9K6lrYQKBgAQmlUqR2Wymzc1NqthUKxgMkk6no/n5+fr3SW0MeZ4Xc+Pg4ECM8/7+vjjOsiyFQiFZDni9XnF+eXmZ3G63xFf1+nq5KRvIZrPiosHBQQqHw7S9vS1x5vF46P7+nh4fHyWOC4UCmUwm0a67u1uyTulBmwIRERwOh6Ijpdbf3y9xns/naWBgoK59IxgiUs6h4+NjjIyMtJRXGo20Lnp7e5nr62v09PTIbP1+P7xeb8MCUPxRrFYqlaL393eo1WrZ/5lKpcLo6KjiBvl8nmw2Gz4/P1uGAaAcsna1m5sbMhqNtL6+3jBM1a3pCf20ft039f9AzfQXUMhrjh1/VvsAAAAASUVORK5CYII=" alt="" aria-hidden="true">
+        </button>
       </div>
     </div>
 
@@ -1077,9 +1117,9 @@ saveButton.addEventListener("click", async () => {
   if (savingPNG) return;
   savingPNG = true;
   setPartMenuOpen(false);
-  const origText = saveButton.textContent;
+  const origContent = saveButton.innerHTML;
   saveButton.disabled = true;
-  saveButton.textContent = "作成中";
+  saveButton.innerHTML = "作成中";
 
   try {
     await Promise.all([...capture.querySelectorAll(".collection-image")].map(async img => {
@@ -1128,7 +1168,7 @@ saveButton.addEventListener("click", async () => {
     alert("画像を保存できませんでした。ページを再読み込みして、もう一度お試しください。");
   } finally {
     saveButton.disabled = false;
-    saveButton.textContent = origText;
+    saveButton.innerHTML = origContent;
     savingPNG = false;
   }
 });
