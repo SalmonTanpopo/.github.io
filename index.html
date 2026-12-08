@@ -46,7 +46,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-image: linear-gradient(148deg, rgba(0, 200, 190, 1), rgba(245, 252, 255, 1) 18% 81%, rgba(130, 60, 230, 1));
+  background-image: linear-gradient(148deg, #00c8be, #f5fcff 18% 81%, #823ce6);
 }
 
 #collection-content {
@@ -94,12 +94,9 @@ body {
   background: #ff5d04;
   color: #ffffff;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
-  transition: transform 0.15s ease, background 0.15s ease;
 }
 
-#part-toggle-btn.is-single {
-  cursor: default;
-}
+#part-toggle-btn.is-single { cursor: default; }
 
 #part-toggle-arrow {
   font-size: 11px;
@@ -107,9 +104,7 @@ body {
   transition: transform 0.2s ease;
 }
 
-#part-toggle-wrapper.open #part-toggle-arrow {
-  transform: rotate(180deg);
-}
+#part-toggle-wrapper.open #part-toggle-arrow { transform: rotate(180deg); }
 
 #part-toggle-menu {
   display: none;
@@ -127,9 +122,7 @@ body {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
 }
 
-#part-toggle-wrapper.open #part-toggle-menu {
-  display: flex;
-}
+#part-toggle-wrapper.open #part-toggle-menu { display: flex; }
 
 .part-menu-item {
   width: 100%;
@@ -143,17 +136,10 @@ body {
   border: none;
   border-radius: 8px;
   box-shadow: none;
-  justify-content: center;
 }
 
-.part-menu-item:hover {
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.part-menu-item.active {
-  background: #ff5d04;
-  color: #ffffff;
-}
+.part-menu-item:hover { background: rgba(255, 255, 255, 0.16); }
+.part-menu-item.active { background: #ff5d04; }
 
 body.is-saving #part-toggle-arrow,
 body.is-saving #part-toggle-menu,
@@ -195,19 +181,23 @@ body.is-saving .controls {
   box-shadow: 0 3px 5px rgba(0, 0, 0, 0.08);
 }
 
-.type-view-label {
-  padding: 3px 4px 4px;
+.type-view-label,
+.mobile-compact-type-label {
   color: #ffffff;
   background: rgba(0, 0, 0, 0.78);
+  font-family: "Anton", "Impact", "Arial Black", sans-serif;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.type-view-label {
+  padding: 3px 4px 4px;
   border: 1px solid rgba(255, 255, 255, 0.92);
   border-radius: 4px;
   white-space: nowrap;
-  font-family: "Anton", "Impact", "Arial Black", sans-serif;
   font-size: clamp(10px, calc(var(--item-size) * 0.22), 15px);
-  line-height: 1;
   letter-spacing: 0.4px;
-  text-transform: uppercase;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 1), 0 0 3px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 1px 2px #000000, 0 0 3px rgba(0, 0, 0, 0.9);
   -webkit-text-stroke: 0.7px #000000;
 }
 
@@ -336,7 +326,7 @@ button {
   padding: 0;
 }
 
-#btn-toggle-master #icon-crown-svg { fill: #ffd700; stroke: #b8860b; transition: all 0.2s ease; }
+#icon-crown-svg { fill: #ffd700; stroke: #b8860b; transition: all 0.2s ease; }
 
 .unchecked-icon-wrap {
   position: relative;
@@ -354,12 +344,12 @@ button {
   filter: brightness(0);
 }
 
-.unchecked-cross-svg {
+.unchecked-search-svg {
   position: absolute;
   right: -2px;
   bottom: -2px;
-  width: 18px;
-  height: 18px;
+  width: 19px;
+  height: 19px;
   pointer-events: none;
 }
 
@@ -410,8 +400,8 @@ button {
 }
 
 .segment-btn.active { background: #ff5d04; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); }
-.segment-btn #icon-check-svg { stroke: #007bff; }
-.segment-btn #icon-trash-svg { stroke: #555555; }
+#icon-check-svg { stroke: #007bff; }
+#icon-trash-svg { stroke: #555555; }
 .segment-btn.active svg { stroke: #ffffff !important; }
 
 #save-overlay {
@@ -491,10 +481,7 @@ button {
     gap: 2px;
   }
 
-  .mobile-type-line {
-    display: flex;
-    gap: 3px;
-  }
+  .mobile-type-line { display: flex; gap: 3px; }
 
   .mobile-compact-type-group {
     display: flex;
@@ -514,23 +501,15 @@ button {
 
   .mobile-compact-type-label {
     padding: 1px 5px;
-    color: #ffffff;
-    background: rgba(0, 0, 0, 0.78);
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 3px;
-    font-family: "Anton", "Impact", "Arial Black", sans-serif;
     font-size: 9.5px;
-    line-height: 1;
     letter-spacing: 0.3px;
-    text-transform: uppercase;
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.9);
     -webkit-text-stroke: 0.35px #000000;
   }
 
-  .mobile-compact-type-body {
-    display: flex;
-    gap: 2px;
-  }
+  .mobile-compact-type-body { display: flex; gap: 2px; }
 
   .mobile-compact-type-items {
     display: grid;
@@ -592,11 +571,11 @@ button {
     box-shadow: none;
   }
 
-  #btn-toggle-master #icon-crown-svg { width: 21px; height: 21px; }
+  #icon-crown-svg { width: 21px; height: 21px; }
   .unchecked-icon-wrap { width: 28px; height: 28px; }
-  .unchecked-cross-svg { width: 14px; height: 14px; right: -1px; bottom: -1px; }
+  .unchecked-search-svg { width: 15px; height: 15px; right: -1px; bottom: -1px; }
   .save-icon-img { width: 24px; height: 24px; }
-  .segment-control { padding: 2px; gap: 2px; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15); }
+  .segment-control { padding: 2px; gap: 2px; }
   .segment-btn svg { width: 17px; height: 17px; }
 
   .check-canvas {
@@ -674,9 +653,11 @@ body.is-saving .item-variant-caption {
         <button id="btn-toggle-unchecked" type="button" aria-label="未獲得のみ表示" title="未獲得のみ">
           <span class="unchecked-icon-wrap">
             <img class="unchecked-silhouette" src="images/part2/air/air_normal.webp" alt="">
-            <svg class="unchecked-cross-svg" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 6L18 18M18 6L6 18" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/>
-              <path d="M6 6L18 18M18 6L6 18" stroke="#ff2a2a" stroke-width="3.8" stroke-linecap="round"/>
+            <svg class="unchecked-search-svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6" fill="#ffffff" stroke="#ffffff" stroke-width="6.5"/>
+              <path d="M15 15L20.5 20.5" stroke="#ffffff" stroke-width="7"/>
+              <circle cx="10.5" cy="10.5" r="6" fill="#ffffff" stroke="#ff2a2a" stroke-width="3.2"/>
+              <path d="M15 15L20.5 20.5" stroke="#ff2a2a" stroke-width="3.6"/>
             </svg>
           </span>
         </button>
@@ -803,7 +784,6 @@ function renderPartToggle() {
   partToggleMenu.replaceChildren();
   if (!hasMultiple) return;
 
-  // 新しいpartが上・古いpartが下になるよう逆順で追加
   for (let i = active.length - 1; i >= 0; i--) {
     const page = active[i];
     const itemBtn = document.createElement("button");
@@ -858,14 +838,10 @@ function drawCheckMark(canvas, state) {
 }
 
 function updateItemVisual(item, state) {
-  if (state === "false") {
-    item.classList.remove("checked", "master", "blue");
-  } else {
-    item.classList.add("checked");
-    item.classList.toggle("master", state === "master");
-    item.classList.toggle("blue", state === "blue");
-    drawCheckMark(item.querySelector(".check-canvas"), state);
-  }
+  item.classList.toggle("checked", state !== "false");
+  item.classList.toggle("master", state === "master");
+  item.classList.toggle("blue", state === "blue");
+  if (state !== "false") drawCheckMark(item.querySelector(".check-canvas"), state);
 }
 
 function createCollectionItem(type, variant, pageLabel = null) {
@@ -1074,10 +1050,13 @@ function renderView() {
 
   masterButton.style.display = showUncheckedOnly ? "none" : "inline-flex";
   excludeModeGroup.style.display = showUncheckedOnly ? "inline-flex" : "none";
-  if (showUncheckedOnly) updateSegmentUI();
 
-  if (showUncheckedOnly) renderUncheckedFlatView();
-  else renderGroupedView(groupTypeRowsIntoLines(active[currentPageIndex].types), isMobileView());
+  if (showUncheckedOnly) {
+    updateSegmentUI();
+    renderUncheckedFlatView();
+  } else {
+    renderGroupedView(groupTypeRowsIntoLines(active[currentPageIndex].types), isMobileView());
+  }
 
   updateCounter();
   updateTypeBulkCheckboxes();
