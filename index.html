@@ -676,20 +676,27 @@ const PAGES = [
   {
     label: "part1",
     types: [
-      { type: "water", variants: ["normal", "gold", "quack", "gummy", "galaxy", "gem", "holofoil"] },
-      { type: "ghost", variants: V_STD },
-      { type: "peely", variants: V_STD },
-      { type: "nox", variants: ["normal", "time"] },
-      ...["specks", "stitchup", "fixem", "burdee", "maddival", "durrry", "cammo", "dirk"].map(type => ({ type, variants: V_INF }))
+      { type: "water", variants: ["normal","gold","quack","gummy","galaxy","gem","holofoil"] },
+      { type: "ghost", variants: ["normal","gold","gummy","galaxy","holofoil"] },
+      { type: "peely", variants: ["normal","gold","gummy","galaxy","holofoil"] },
+      { type: "nox", variants: ["normal","time"] },
+      { type: "specks", variants: ["normal","infinite"] },
+      { type: "stitchup", variants: ["normal","infinite"] },
+      { type: "fixem", variants: ["normal","infinite"] },
+      { type: "burdee", variants: ["normal","infinite"] },
+      { type: "maddival", variants: ["normal","infinite"] },
+      { type: "durrry", variants: ["normal","infinite"] },
+      { type: "cammo", variants: ["normal","infinite"] },
+      { type: "dirk", variants: ["normal","infinite"] }
     ]
   },
   {
     label: "part2",
     releaseAt: "2026-12-13T23:00:00+09:00",
     types: [
-      { type: "air", variants: V_STD },
+      { type: "air", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
       { type: "aura", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
-      { type: "seven", variants: V_STD },
+      { type: "seven", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
       { type: "zero-point", variants: ["normal", "gold", "quack", "gummy", "galaxy", "gem", "holofoil", "cube"] }
     ]
   }
