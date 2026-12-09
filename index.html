@@ -10,8 +10,8 @@
 
 <script>
 /* =========================================================
-   【自動更新・キャッシュ管理バージョン】
-   HTML・機能・画像を更新したらこの値を変更（例: "20261210_1" → "20261210_2"）
+   【自動更新用バージョン（HTML・機能更新時に変更）】
+   例: "20261210_1" → "20261210_2"
    ========================================================= */
 const APP_VER = "20261210_1";
 
@@ -55,7 +55,7 @@ const APP_VER = "20261210_1";
 <style>
 :root {
   --item-size: 48px;
-  --item-label-height: 11px;
+  --item-label-height: 12px;
   --gap-item: 2px;
   --gap-block: 5px;
   --bulk-col-width: 28px;
@@ -331,16 +331,15 @@ body.is-saving .controls {
 .item-variant-caption {
   width: 100%;
   height: var(--item-label-height);
-  padding: 0 1px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 1px 1px 0;
+  display: block;
+  text-align: center;
   background: rgba(0, 0, 0, 0.68);
   color: #ffffff;
   border-radius: 0 0 3px 3px;
   font-size: clamp(6px, calc(var(--item-size) * 0.145), 9.5px);
   font-weight: 700;
-  line-height: 1;
+  line-height: calc(var(--item-label-height) - 1px);
   letter-spacing: -0.2px;
   white-space: nowrap;
   overflow: hidden;
@@ -349,7 +348,8 @@ body.is-saving .controls {
   z-index: 2;
 }
 
-.check-canvas {
+/* 高精細SVGチェックマーク（ジャギーなし） */
+.check-svg {
   display: none;
   position: absolute;
   z-index: 3;
@@ -358,9 +358,14 @@ body.is-saving .controls {
   width: 56%;
   height: 56%;
   pointer-events: none;
+  overflow: visible;
+  filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.75));
 }
 
-.item.checked .check-canvas { display: block; }
+.item.checked .check-svg { display: block; }
+.check-svg .check-inner { stroke: #ff2a2a; }
+.item.checked.master .check-svg .check-inner { stroke: #ff9900; }
+.item.checked.blue .check-svg .check-inner { stroke: #007bff; }
 
 .item.checked .item-thumb::after {
   content: "";
@@ -374,7 +379,7 @@ body.is-saving .controls {
 .item.checked.master .item-thumb::after { border-color: #ff9900; }
 .item.checked.blue .item-thumb::after { border-color: #007bff; }
 
-/* コントロールボタン */
+/* コントロールボタン（PC版は大きめサイズ） */
 .controls {
   z-index: 10;
   position: absolute;
@@ -383,7 +388,7 @@ body.is-saving .controls {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   transform: translateY(-50%);
 }
 
@@ -411,18 +416,19 @@ button {
 
 .controls > button,
 .controls > .segment-control {
-  width: 54px;
-  min-width: 54px;
-  height: 46px;
+  width: 68px;
+  min-width: 68px;
+  height: 58px;
   padding: 0;
+  border-radius: 10px;
 }
 
-#icon-crown-svg { fill: #ffd700; stroke: #b8860b; transition: all 0.2s ease; }
+#icon-crown-svg { width: 28px; height: 28px; fill: #ffd700; stroke: #b8860b; transition: all 0.2s ease; }
 
 .unchecked-icon-wrap {
   position: relative;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -439,15 +445,15 @@ button {
   position: absolute;
   right: -2px;
   bottom: -2px;
-  width: 19px;
-  height: 19px;
+  width: 23px;
+  height: 23px;
   pointer-events: none;
   filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
 }
 
 .save-icon-img {
-  width: 30px;
-  height: 30px;
+  width: 38px;
+  height: 38px;
   object-fit: contain;
   display: block;
 }
@@ -468,9 +474,9 @@ button {
   display: inline-flex;
   background: #e6e6e6;
   border: 1px solid #cccccc;
-  border-radius: 8px;
-  padding: 3px;
-  gap: 2px;
+  border-radius: 10px;
+  padding: 4px;
+  gap: 3px;
   box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);
   cursor: pointer;
 }
@@ -480,10 +486,11 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 5px;
+  border-radius: 6px;
   transition: all 0.2s ease;
 }
 
+.segment-btn svg { width: 24px; height: 24px; }
 .segment-btn.active { background: #ff5d04; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); }
 #icon-check-svg { stroke: #007bff; }
 #icon-trash-svg { stroke: #555555; }
@@ -577,7 +584,11 @@ button {
   .type-bulk-control { border-radius: 0 3px 3px 0; }
   .type-bulk-checkbox { width: 16px; height: 16px; }
 
-  .item-variant-caption { font-size: clamp(5.5px, calc(var(--item-size) * 0.16), 8px); }
+  .item-variant-caption {
+    padding: 0 1px;
+    font-size: clamp(5.5px, calc(var(--item-size) * 0.16), 8px);
+    line-height: var(--item-label-height);
+  }
 
   .controls {
     position: fixed;
@@ -620,7 +631,7 @@ button {
   .segment-control { padding: 2px; gap: 2px; }
   .segment-btn svg { width: 17px; height: 17px; }
 
-  .check-canvas {
+  .check-svg {
     left: 20% !important;
     top: 50% !important;
     width: 60% !important;
@@ -639,7 +650,6 @@ body.is-saving .item-variant-caption {
   line-height: 0.85 !important;
   padding-top: 0 !important;
   padding-bottom: 2px !important;
-  align-items: flex-start !important;
 }
 </style>
 </head>
@@ -661,19 +671,19 @@ body.is-saving .item-variant-caption {
 
       <div class="controls">
         <button id="btn-toggle-master" type="button" aria-label="マスターモード切り替え" title="マスターモード">
-          <svg id="icon-crown-svg" viewBox="0 0 24 24" width="22" height="22" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="icon-crown-svg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
             <path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.3 8.87l6.23-2.394a.5.5 0 0 1 .66.616l-2.6 11.7a1 1 0 0 1-.975.784H5.385a1 1 0 0 1-.975-.784l-2.6-11.7a.5.5 0 0 1 .66-.616L8.7 8.87z"/>
           </svg>
         </button>
 
         <div id="exclude-mode-group" class="segment-control" style="display: none;" title="タップで切り替え">
           <div id="btn-mode-check" class="segment-btn active">
-            <svg id="icon-check-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <svg id="icon-check-svg" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </div>
           <div id="btn-mode-remove" class="segment-btn">
-            <svg id="icon-trash-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg id="icon-trash-svg" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="3 6 5 6 21 6"></polyline>
               <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
             </svg>
@@ -707,6 +717,9 @@ body.is-saving .item-variant-caption {
 </div>
 
 <script>
+// 画像を差し替えたらこの数字を増やす（例: "2" → "3"）
+const IMG_VER = "2";
+
 const V_STD = ["normal", "gold", "gummy", "galaxy", "holofoil"];
 const V_INF = ["normal", "infinite"];
 const PAGES = [
@@ -756,8 +769,8 @@ const excludeModeGroup = $("exclude-mode-group");
 const uncheckedButton = $("btn-toggle-unchecked");
 const saveButton = $("btn-save");
 
-document.querySelector(".unchecked-silhouette").src = `images/part2/air/air_normal.webp?v=${APP_VER}`;
-document.querySelector(".save-icon-img").src = `save_icon.png?v=${APP_VER}`;
+document.querySelector(".unchecked-silhouette").src = `images/part2/air/air_normal.webp?v=${IMG_VER}`;
+document.querySelector(".save-icon-img").src = `save_icon.png?v=${IMG_VER}`;
 
 const isMobileView = () => window.matchMedia("(max-width: 768px)").matches;
 const getBalancedCols = n => n <= MAX_COLS ? Math.max(1, n) : Math.ceil(n / Math.ceil(n / MAX_COLS));
@@ -836,42 +849,10 @@ function renderPartToggle() {
   });
 }
 
-function drawCheckMark(canvas, state) {
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  canvas.width = canvas.height = 300;
-  ctx.save();
-  ctx.scale(3, 3);
-  ctx.shadowColor = "rgba(0, 0, 0, 0.75)";
-  ctx.shadowBlur = 5;
-  ctx.shadowOffsetX = ctx.shadowOffsetY = 2;
-
-  ctx.beginPath();
-  ctx.moveTo(25, 50);
-  ctx.lineTo(45, 70);
-  ctx.lineTo(80, 25);
-  ctx.lineCap = ctx.lineJoin = "round";
-
-  ctx.strokeStyle = "rgba(0, 0, 0, 0.65)";
-  ctx.lineWidth = 30;
-  ctx.stroke();
-
-  ctx.strokeStyle = "#ffffff";
-  ctx.lineWidth = 20;
-  ctx.stroke();
-
-  ctx.shadowColor = "transparent";
-  ctx.strokeStyle = state === "master" ? "#ff9900" : (state === "blue" ? "#007bff" : "#ff2a2a");
-  ctx.lineWidth = 12;
-  ctx.stroke();
-  ctx.restore();
-}
-
 function updateItemVisual(item, state) {
   item.classList.toggle("checked", state !== "false");
   item.classList.toggle("master", state === "master");
   item.classList.toggle("blue", state === "blue");
-  if (state !== "false") drawCheckMark(item.querySelector(".check-canvas"), state);
 }
 
 function createCollectionItem(type, variant, pageLabel = null) {
@@ -883,8 +864,12 @@ function createCollectionItem(type, variant, pageLabel = null) {
   item.dataset.type = type;
   item.innerHTML = `
     <div class="item-thumb">
-      <img class="collection-image" src="images/${folder}/${type}/${type}_${variant}.webp?v=${APP_VER}" alt="${type} ${variant}">
-      <canvas class="check-canvas"></canvas>
+      <img class="collection-image" src="images/${folder}/${type}/${type}_${variant}.webp?v=${IMG_VER}" alt="${type} ${variant}">
+      <svg class="check-svg" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M25 50 L45 70 L80 25" fill="none" stroke="rgba(0,0,0,0.65)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25 50 L45 70 L80 25" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="check-inner" d="M25 50 L45 70 L80 25" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
     </div>
     <div class="item-variant-caption">${variant}</div>
   `;
