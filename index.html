@@ -10,25 +10,22 @@
 
 <script>
 /* =========================================================
-   【自動更新用バージョン】
-   HTMLや機能を更新したらこの値を変更（例: "20261210_1" → "20261210_2"）
+   【自動更新・キャッシュ管理バージョン】
+   HTML・機能・画像を更新したらこの値を変更（例: "20261210_1" → "20261210_2"）
    ========================================================= */
 const APP_VER = "20261210_1";
 
 (async function autoReloadIfUpdated() {
   const RELOAD_GUARD_KEY = "app_auto_reloaded_ver";
   try {
-    // 1. リロード直後に付与した ?_v= パラメータをURLから綺麗に消す
     const url = new URL(window.location.href);
     if (url.searchParams.has("_v")) {
       url.searchParams.delete("_v");
       window.history.replaceState(null, "", url.pathname + url.search + url.hash);
     }
 
-    // 2. このバージョンで既にリロード済みなら何もしない（無限ループ完全防止）
     if (sessionStorage.getItem(RELOAD_GUARD_KEY) === APP_VER) return;
 
-    // 3. サーバー上の最新HTMLをキャッシュ無視で取得し、APP_VERを比較
     const res = await fetch(`${window.location.pathname}?_chk=${Date.now()}`, {
       cache: "no-store"
     });
@@ -45,7 +42,7 @@ const APP_VER = "20261210_1";
       sessionStorage.setItem(RELOAD_GUARD_KEY, APP_VER);
     }
   } catch (e) {
-    // オフライン時やローカルファイル(file://)直接起動時は無視して通常動作
+    // オフライン時やローカルファイル直開き時は無視
   }
 })();
 </script>
@@ -61,7 +58,7 @@ const APP_VER = "20261210_1";
   --item-label-height: 11px;
   --gap-item: 2px;
   --gap-block: 5px;
-  --variant-bulk-column-width: 22px;
+  --bulk-col-width: 28px;
 }
 
 * { box-sizing: border-box; }
@@ -116,8 +113,7 @@ body {
   gap: 10px;
 }
 
-#counter, .type-view-label, .mobile-compact-type-label,
-.type-view-number, .mobile-compact-type-number {
+#counter, .type-label, .type-number {
   color: #ffffff;
   font-family: "Anton", "Impact", "Arial Black", sans-serif;
 }
@@ -208,88 +204,107 @@ body.is-saving .controls {
   gap: var(--gap-item);
 }
 
-.type-view-line {
+/* =========================================================
+   PC・スマホ共通のtypeグループ枠・チェック枠レイアウト
+   ========================================================= */
+.type-layout {
+  width: max-content;
   display: flex;
-  align-items: stretch;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   gap: var(--gap-block);
 }
 
-.type-view-row, .mobile-compact-type-group {
+.type-line {
   display: flex;
-  background: rgba(255, 255, 255, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  align-items: stretch;
+  justify-content: center;
+  gap: calc(var(--item-size) * 0.45 + 12px);
 }
 
-.type-view-row {
-  align-items: center;
-  gap: 3px;
-  padding: 2px 3px;
+.type-group {
+  display: flex;
+  flex-direction: column;
+  padding: 3px 4px 4px;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 6px;
   box-shadow: 0 3px 5px rgba(0, 0, 0, 0.08);
 }
 
-.type-view-header {
+.type-header {
   display: flex;
   align-items: center;
   gap: 5px;
+  margin-bottom: 3px;
+  padding: 0 1px;
 }
 
-.type-view-label, .mobile-compact-type-label {
+.type-label {
+  padding: 3px 6px;
   background: rgba(0, 0, 0, 0.78);
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.type-view-label {
-  padding: 3px 4px 4px;
   border: 1px solid rgba(255, 255, 255, 0.92);
   border-radius: 4px;
-  white-space: nowrap;
-  font-size: clamp(10px, calc(var(--item-size) * 0.22), 15px);
-  letter-spacing: 0.4px;
-  text-shadow: 0 1px 2px #000000, 0 0 3px rgba(0, 0, 0, 0.9);
-  -webkit-text-stroke: 0.7px #000000;
-}
-
-.type-view-number {
-  position: relative;
-  top: -1px;   /* 下にずらす（上なら -1px のようにマイナスにする） */
-  
   line-height: 1;
   white-space: nowrap;
-  font-size: clamp(11px, calc(var(--item-size) * 0.23), 16px);
+  text-transform: uppercase;
+  font-size: clamp(10px, calc(var(--item-size) * 0.22), 14px);
+  letter-spacing: 0.4px;
+  text-shadow: 0 1px 2px #000000, 0 0 3px rgba(0, 0, 0, 0.9);
+  -webkit-text-stroke: 0.65px #000000;
+}
+
+.type-number {
+  position: relative;
+  top: -1px;
+  line-height: 1;
+  white-space: nowrap;
+  font-size: clamp(11px, calc(var(--item-size) * 0.23), 15px);
   letter-spacing: 0.5px;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-  -webkit-text-stroke: 0.9px #000000;
+  -webkit-text-stroke: 0.85px #000000;
 }
 
-.type-view-bulk-cell {
-  width: var(--variant-bulk-column-width);
-  height: 100%;
-  grid-column: calc(var(--type-view-column-count) + 1);
-  grid-row: 1 / -1;
+.type-body {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
+  gap: 3px;
 }
 
-.type-view-bulk-checkbox {
-  width: clamp(13px, calc(var(--item-size) * 0.28), 19px);
-  height: clamp(13px, calc(var(--item-size) * 0.28), 19px);
-  margin: 0;
-  cursor: pointer;
-}
-
-.type-view-items {
+.type-items {
   display: grid;
-  grid-template-columns: repeat(var(--type-view-column-count), var(--item-size)) var(--variant-bulk-column-width);
-  grid-auto-rows: calc(var(--item-size) + var(--item-label-height));
+  grid-template-columns: repeat(var(--type-column-count, 7), var(--item-size));
   gap: var(--gap-item);
 }
 
-.mobile-type-layout { display: none; }
+.type-bulk-control {
+  flex: 0 0 var(--bulk-col-width);
+  min-height: calc(var(--item-size) + var(--item-label-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.24);
+  border-left: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 0 4px 4px 0;
+  transition: background 0.15s ease;
+}
 
+.type-bulk-control:hover {
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.type-bulk-checkbox {
+  width: clamp(14px, calc(var(--item-size) * 0.28), 18px);
+  height: clamp(14px, calc(var(--item-size) * 0.28), 18px);
+  margin: 0;
+  cursor: pointer;
+  accent-color: #ff5a5a;
+}
+
+/* =========================================================
+   アイテム枠・チェック表示（PC・スマホ共通）
+   ========================================================= */
 .item {
   width: var(--item-size);
   height: calc(var(--item-size) + var(--item-label-height));
@@ -338,15 +353,28 @@ body.is-saving .controls {
   display: none;
   position: absolute;
   z-index: 3;
-  left: 25%;
-  top: 55%;
-  width: 50%;
-  height: 50%;
+  left: 22%;
+  top: 52%;
+  width: 56%;
+  height: 56%;
   pointer-events: none;
 }
 
 .item.checked .check-canvas { display: block; }
 
+.item.checked .item-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2.5px solid #ff2a2a;
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 2;
+}
+.item.checked.master .item-thumb::after { border-color: #ff9900; }
+.item.checked.blue .item-thumb::after { border-color: #007bff; }
+
+/* コントロールボタン */
 .controls {
   z-index: 10;
   position: absolute;
@@ -502,22 +530,21 @@ button {
   border-radius: 25px;
 }
 
-/* PC版 */
+/* PC版固有レイアウト（操作ボタン位置・余白） */
 @media (min-width: 769px) {
   #collection-content { width: max-content; max-width: 100%; }
   #capture { position: relative; }
   #header-area { position: static; }
   .controls { top: 18px; right: 20px; transform: none; }
-  .type-view-row { position: relative; padding-top: 20px; }
-  .type-view-header { position: absolute; top: 2px; left: 3px; }
 }
 
-/* スマホ版 */
+/* スマホ版固有レイアウト（コンパクト余白・下部バー） */
 @media (max-width: 768px) {
   :root {
     --item-label-height: 9px;
     --gap-item: 1px;
     --gap-block: 2px;
+    --bulk-col-width: 24px;
   }
 
   #capture { padding: 1px 2px calc(44px + env(safe-area-inset-bottom)); }
@@ -528,78 +555,27 @@ button {
   #part-toggle-btn { min-width: 60px; height: 24px; font-size: 11px; padding: 0 8px; gap: 3px; }
   #part-toggle-arrow { font-size: 13px; }
   .part-menu-item { min-width: 58px; height: 24px; font-size: 11px; padding: 0 8px; }
-  .type-view-line { display: none; }
 
-  .mobile-type-layout {
-    width: max-content;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-  }
-
-  .mobile-type-line { display: flex; gap: 6px; }
-
-  .mobile-compact-type-group {
-    flex-direction: column;
-    padding: 1px;
-    border-radius: 4px;
-  }
-
-  .mobile-compact-type-header {
-    height: 14px;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 0 1px;
-  }
-
-  .mobile-compact-type-label {
+  .type-line { gap: 6px; }
+  .type-group { padding: 1px; border-radius: 4px; }
+  .type-header { height: 14px; gap: 4px; margin-bottom: 1px; }
+  .type-label {
     padding: 1px 5px;
-    border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 3px;
     font-size: 9.5px;
     letter-spacing: 0.3px;
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.9);
     -webkit-text-stroke: 0.35px #000000;
   }
-
-  .mobile-compact-type-number {
-    position: relative;
-    top: -1px;   /* 下にずらす（上なら -1px のようにマイナスにする） */
-    
-    line-height: 1;
+  .type-number {
     font-size: 10px;
     letter-spacing: 0.4px;
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.85);
     -webkit-text-stroke: 0.65px #000000;
   }
-
-  .mobile-compact-type-body { display: flex; gap: 2px; }
-
-  .mobile-compact-type-items {
-    display: grid;
-    grid-template-columns: repeat(var(--mobile-type-column-count, 7), var(--item-size));
-    gap: var(--gap-item);
-  }
-
-  .mobile-compact-type-control {
-    flex: 0 0 24px;
-    min-height: calc(var(--item-size) + var(--item-label-height));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    background: rgba(255, 255, 255, 0.22);
-    border-left: 1px solid rgba(255, 255, 255, 0.65);
-    border-radius: 0 3px 3px 0;
-  }
-
-  .mobile-compact-type-control .type-view-bulk-checkbox {
-    width: 16px;
-    height: 16px;
-    accent-color: #ff5a5a;
-  }
+  .type-body { gap: 2px; }
+  .type-bulk-control { border-radius: 0 3px 3px 0; }
+  .type-bulk-checkbox { width: 16px; height: 16px; }
 
   .item-variant-caption { font-size: clamp(5.5px, calc(var(--item-size) * 0.16), 8px); }
 
@@ -650,21 +626,9 @@ button {
     width: 60% !important;
     height: 60% !important;
   }
-
-  .item.checked .item-thumb::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 2.5px solid #ff2a2a;
-    border-radius: 4px;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .item.checked.master .item-thumb::after { border-color: #ff9900; }
-  .item.checked.blue .item-thumb::after { border-color: #007bff; }
 }
 
-body.is-saving .mobile-compact-type-label {
+body.is-saving .type-label {
   padding-top: 0 !important;
   padding-bottom: 3px !important;
   line-height: 0.9 !important;
@@ -743,9 +707,6 @@ body.is-saving .item-variant-caption {
 </div>
 
 <script>
-// 画像を差し替えたらこの数字を増やす（例: "2" → "3"）
-const IMG_VER = "2";
-
 const V_STD = ["normal", "gold", "gummy", "galaxy", "holofoil"];
 const V_INF = ["normal", "infinite"];
 const PAGES = [
@@ -773,7 +734,7 @@ const PAGES = [
       { no: "#011", type: "zero-point", variants: ["normal", "gold", "quack", "gummy", "galaxy", "gem", "holofoil", "cube"] },
       { no: "#014", type: "aura", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
       { no: "#017", type: "air", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
-      { no: "#018", type: "seven", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
+      { no: "#018", type: "seven", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] }
     ]
   }
 ];
@@ -795,8 +756,8 @@ const excludeModeGroup = $("exclude-mode-group");
 const uncheckedButton = $("btn-toggle-unchecked");
 const saveButton = $("btn-save");
 
-document.querySelector(".unchecked-silhouette").src = `images/part2/air/air_normal.webp?v=${IMG_VER}`;
-document.querySelector(".save-icon-img").src = `save_icon.png?v=${IMG_VER}`;
+document.querySelector(".unchecked-silhouette").src = `images/part2/air/air_normal.webp?v=${APP_VER}`;
+document.querySelector(".save-icon-img").src = `save_icon.png?v=${APP_VER}`;
 
 const isMobileView = () => window.matchMedia("(max-width: 768px)").matches;
 const getBalancedCols = n => n <= MAX_COLS ? Math.max(1, n) : Math.ceil(n / Math.ceil(n / MAX_COLS));
@@ -922,7 +883,7 @@ function createCollectionItem(type, variant, pageLabel = null) {
   item.dataset.type = type;
   item.innerHTML = `
     <div class="item-thumb">
-      <img class="collection-image" src="images/${folder}/${type}/${type}_${variant}.webp?v=${IMG_VER}" alt="${type} ${variant}">
+      <img class="collection-image" src="images/${folder}/${type}/${type}_${variant}.webp?v=${APP_VER}" alt="${type} ${variant}">
       <canvas class="check-canvas"></canvas>
     </div>
     <div class="item-variant-caption">${variant}</div>
@@ -965,7 +926,7 @@ function groupTypeRowsIntoLines(types) {
 }
 
 function updateTypeBulkCheckboxes() {
-  gallery.querySelectorAll(".type-view-bulk-checkbox").forEach(cb => {
+  gallery.querySelectorAll(".type-bulk-checkbox").forEach(cb => {
     const items = [...gallery.querySelectorAll(`.item[data-type="${cb.dataset.type}"]`)];
     const count = items.filter(i => i.classList.contains("checked") && !i.classList.contains("blue")).length;
     cb.checked = items.length > 0 && count === items.length;
@@ -974,7 +935,7 @@ function updateTypeBulkCheckboxes() {
 }
 
 function createBulkCheckbox(type) {
-  const cb = Object.assign(document.createElement("input"), { type: "checkbox", className: "type-view-bulk-checkbox" });
+  const cb = Object.assign(document.createElement("input"), { type: "checkbox", className: "type-bulk-checkbox" });
   cb.dataset.type = type;
   cb.setAttribute("aria-label", `${type}をすべてチェック`);
   cb.addEventListener("change", e => {
@@ -994,48 +955,46 @@ function createBulkCheckbox(type) {
   return cb;
 }
 
-function renderGroupedView(lines, mobile) {
-  const rootEl = mobile ? Object.assign(document.createElement("div"), { className: "mobile-type-layout" }) : gallery;
+function renderGroupedView(lines) {
+  const rootEl = Object.assign(document.createElement("div"), { className: "type-layout" });
 
   lines.forEach(lineGroups => {
-    const lineDiv = Object.assign(document.createElement("div"), { className: mobile ? "mobile-type-line" : "type-view-line" });
+    const lineDiv = Object.assign(document.createElement("div"), { className: "type-line" });
 
     lineGroups.forEach(({ no, type, variants }) => {
       const cols = getBalancedCols(variants.length);
-      const card = Object.assign(document.createElement("div"), { className: mobile ? "mobile-compact-type-group" : "type-view-row" });
+      const card = Object.assign(document.createElement("div"), { className: "type-group" });
       card.innerHTML = `
-        <div class="${mobile ? "mobile-compact-type-header" : "type-view-header"}">
-          <div class="${mobile ? "mobile-compact-type-label" : "type-view-label"}">${type}</div>
-          ${no ? `<span class="${mobile ? "mobile-compact-type-number" : "type-view-number"}">${no}</span>` : ""}
+        <div class="type-header">
+          <div class="type-label">${type}</div>
+          ${no ? `<span class="type-number">${no}</span>` : ""}
         </div>
       `;
 
-      const grid = Object.assign(document.createElement("div"), { className: mobile ? "mobile-compact-type-items" : "type-view-items" });
-      grid.style.setProperty(mobile ? "--mobile-type-column-count" : "--type-view-column-count", cols);
+      const grid = Object.assign(document.createElement("div"), { className: "type-items" });
+      grid.style.setProperty("--type-column-count", cols);
       variants.forEach(v => grid.appendChild(createCollectionItem(type, v)));
 
-      const ctrl = Object.assign(document.createElement("div"), { className: mobile ? "mobile-compact-type-control" : "type-view-bulk-cell" });
+      const ctrl = Object.assign(document.createElement("div"), { className: "type-bulk-control" });
       const cb = createBulkCheckbox(type);
       ctrl.appendChild(cb);
+      ctrl.addEventListener("click", e => {
+        if (e.target !== cb) {
+          cb.checked = !cb.checked;
+          cb.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
 
-      if (mobile) {
-        ctrl.addEventListener("click", e => {
-          if (e.target !== cb) { cb.checked = !cb.checked; cb.dispatchEvent(new Event("change", { bubbles: true })); }
-        });
-        const body = Object.assign(document.createElement("div"), { className: "mobile-compact-type-body" });
-        body.append(grid, ctrl);
-        card.appendChild(body);
-      } else {
-        grid.appendChild(ctrl);
-        card.appendChild(grid);
-      }
+      const body = Object.assign(document.createElement("div"), { className: "type-body" });
+      body.append(grid, ctrl);
+      card.appendChild(body);
       lineDiv.appendChild(card);
     });
 
     rootEl.appendChild(lineDiv);
   });
 
-  if (mobile) gallery.appendChild(rootEl);
+  gallery.appendChild(rootEl);
 }
 
 function renderUncheckedFlatView() {
@@ -1101,7 +1060,7 @@ function renderView() {
     updateSegmentUI();
     renderUncheckedFlatView();
   } else {
-    renderGroupedView(groupTypeRowsIntoLines(active[currentPageIndex].types), isMobileView());
+    renderGroupedView(groupTypeRowsIntoLines(active[currentPageIndex].types));
   }
 
   updateCounter();
@@ -1169,7 +1128,6 @@ saveButton.addEventListener("click", async () => {
     }));
 
     const mobile = isMobileView();
-    // PC版は常に3倍解像度（高画質）、スマホ版は端末解像度に応じて2〜3倍で出力
     const renderScale = mobile ? Math.min(3, Math.max(2, window.devicePixelRatio || 2)) : 3;
 
     let fullCanvas;
