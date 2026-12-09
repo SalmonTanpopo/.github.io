@@ -3,7 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>コレクション</title>
+
+<script>
+/* =========================================================
+   【自動更新用バージョン】
+   HTMLや機能を更新したらこの値を変更（例: "20261210_1" → "20261210_2"）
+   ========================================================= */
+const APP_VER = "20261210_1";
+
+(async function autoReloadIfUpdated() {
+  const RELOAD_GUARD_KEY = "app_auto_reloaded_ver";
+  try {
+    // 1. リロード直後に付与した ?_v= パラメータをURLから綺麗に消す
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("_v")) {
+      url.searchParams.delete("_v");
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
+
+    // 2. このバージョンで既にリロード済みなら何もしない（無限ループ完全防止）
+    if (sessionStorage.getItem(RELOAD_GUARD_KEY) === APP_VER) return;
+
+    // 3. サーバー上の最新HTMLをキャッシュ無視で取得し、APP_VERを比較
+    const res = await fetch(`${window.location.pathname}?_chk=${Date.now()}`, {
+      cache: "no-store"
+    });
+    if (!res.ok) return;
+
+    const latestHtml = await res.text();
+    const match = latestHtml.match(/const\s+APP_VER\s*=\s*["']([^"']+)["']/);
+    if (match && match[1] && match[1] !== APP_VER) {
+      sessionStorage.setItem(RELOAD_GUARD_KEY, match[1]);
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set("_v", match[1]);
+      window.location.replace(nextUrl.toString());
+    } else {
+      sessionStorage.setItem(RELOAD_GUARD_KEY, APP_VER);
+    }
+  } catch (e) {
+    // オフライン時やローカルファイル(file://)直接起動時は無視して通常動作
+  }
+})();
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,7 +116,8 @@ body {
   gap: 10px;
 }
 
-#counter, .type-view-label, .mobile-compact-type-label {
+#counter, .type-view-label, .mobile-compact-type-label,
+.type-view-number, .mobile-compact-type-number {
   color: #ffffff;
   font-family: "Anton", "Impact", "Arial Black", sans-serif;
 }
@@ -183,6 +229,12 @@ body.is-saving .controls {
   box-shadow: 0 3px 5px rgba(0, 0, 0, 0.08);
 }
 
+.type-view-header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
 .type-view-label, .mobile-compact-type-label {
   background: rgba(0, 0, 0, 0.78);
   line-height: 1;
@@ -198,6 +250,15 @@ body.is-saving .controls {
   letter-spacing: 0.4px;
   text-shadow: 0 1px 2px #000000, 0 0 3px rgba(0, 0, 0, 0.9);
   -webkit-text-stroke: 0.7px #000000;
+}
+
+.type-view-number {
+  line-height: 1;
+  white-space: nowrap;
+  font-size: clamp(11px, calc(var(--item-size) * 0.23), 16px);
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  -webkit-text-stroke: 0.9px #000000;
 }
 
 .type-view-bulk-cell {
@@ -486,6 +547,7 @@ button {
     height: 14px;
     display: flex;
     align-items: center;
+    gap: 4px;
     padding: 0 1px;
   }
 
@@ -497,6 +559,14 @@ button {
     letter-spacing: 0.3px;
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.9);
     -webkit-text-stroke: 0.35px #000000;
+  }
+
+  .mobile-compact-type-number {
+    line-height: 1;
+    font-size: 10px;
+    letter-spacing: 0.4px;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.85);
+    -webkit-text-stroke: 0.65px #000000;
   }
 
   .mobile-compact-type-body { display: flex; gap: 2px; }
@@ -676,28 +746,28 @@ const PAGES = [
   {
     label: "part1",
     types: [
-      { type: "water", variants: ["normal","gold","quack","gummy","galaxy","gem","holofoil"] },
-      { type: "ghost", variants: ["normal","gold","gummy","galaxy","holofoil"] },
-      { type: "peely", variants: ["normal","gold","gummy","galaxy","holofoil"] },
-      { type: "nox", variants: ["normal","time"] },
-      { type: "specks", variants: ["normal","infinite"] },
-      { type: "stitchup", variants: ["normal","infinite"] },
-      { type: "fixem", variants: ["normal","infinite"] },
-      { type: "burdee", variants: ["normal","infinite"] },
-      { type: "maddival", variants: ["normal","infinite"] },
-      { type: "durrry", variants: ["normal","infinite"] },
-      { type: "cammo", variants: ["normal","infinite"] },
-      { type: "dirk", variants: ["normal","infinite"] }
+      { no: "#001", type: "water", variants: ["normal","gold","quack","gummy","galaxy","gem","holofoil"] },
+      { no: "#005", type: "ghost", variants: ["normal","gold","gummy","galaxy","holofoil"] },
+      { no: "#024", type: "peely", variants: ["normal","gold","gummy","galaxy","holofoil"] },
+      { no: "#070", type: "nox", variants: ["normal","time"] },
+      { no: "#071", type: "specks", variants: ["normal","infinite"] },
+      { no: "#072", type: "stitchup", variants: ["normal","infinite"] },
+      { no: "#073", type: "fixem", variants: ["normal","infinite"] },
+      { no: "#074", type: "burdee", variants: ["normal","infinite"] },
+      { no: "#075", type: "maddival", variants: ["normal","infinite"] },
+      { no: "#076", type: "durrry", variants: ["normal","infinite"] },
+      { no: "#077", type: "cammo", variants: ["normal","infinite"] },
+      { no: "#078", type: "dirk", variants: ["normal","infinite"] }
     ]
   },
   {
     label: "part2",
     releaseAt: "2026-12-13T23:00:00+09:00",
     types: [
-      { type: "air", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
-      { type: "aura", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
-      { type: "seven", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
-      { type: "zero-point", variants: ["normal", "gold", "quack", "gummy", "galaxy", "gem", "holofoil", "cube"] }
+      { no: "#011", type: "zero-point", variants: ["normal", "gold", "quack", "gummy", "galaxy", "gem", "holofoil", "cube"] },
+      { no: "#014", type: "aura", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
+      { no: "#017", type: "air", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
+      { no: "#018", type: "seven", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
     ]
   }
 ];
@@ -720,6 +790,7 @@ const uncheckedButton = $("btn-toggle-unchecked");
 const saveButton = $("btn-save");
 
 document.querySelector(".unchecked-silhouette").src = `images/part2/air/air_normal.webp?v=${IMG_VER}`;
+document.querySelector(".save-icon-img").src = `save_icon.png?v=${IMG_VER}`;
 
 const isMobileView = () => window.matchMedia("(max-width: 768px)").matches;
 const getBalancedCols = n => n <= MAX_COLS ? Math.max(1, n) : Math.ceil(n / Math.ceil(n / MAX_COLS));
@@ -801,9 +872,9 @@ function renderPartToggle() {
 function drawCheckMark(canvas, state) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
-  canvas.width = canvas.height = 200;
+  canvas.width = canvas.height = 300;
   ctx.save();
-  ctx.scale(2, 2);
+  ctx.scale(3, 3);
   ctx.shadowColor = "rgba(0, 0, 0, 0.75)";
   ctx.shadowBlur = 5;
   ctx.shadowOffsetX = ctx.shadowOffsetY = 2;
@@ -923,10 +994,15 @@ function renderGroupedView(lines, mobile) {
   lines.forEach(lineGroups => {
     const lineDiv = Object.assign(document.createElement("div"), { className: mobile ? "mobile-type-line" : "type-view-line" });
 
-    lineGroups.forEach(({ type, variants }) => {
+    lineGroups.forEach(({ no, type, variants }) => {
       const cols = getBalancedCols(variants.length);
       const card = Object.assign(document.createElement("div"), { className: mobile ? "mobile-compact-type-group" : "type-view-row" });
-      card.innerHTML = `<div class="${mobile ? "mobile-compact-type-header" : "type-view-header"}"><div class="${mobile ? "mobile-compact-type-label" : "type-view-label"}">${type}</div></div>`;
+      card.innerHTML = `
+        <div class="${mobile ? "mobile-compact-type-header" : "type-view-header"}">
+          <div class="${mobile ? "mobile-compact-type-label" : "type-view-label"}">${type}</div>
+          ${no ? `<span class="${mobile ? "mobile-compact-type-number" : "type-view-number"}">${no}</span>` : ""}
+        </div>
+      `;
 
       const grid = Object.assign(document.createElement("div"), { className: mobile ? "mobile-compact-type-items" : "type-view-items" });
       grid.style.setProperty(mobile ? "--mobile-type-column-count" : "--type-view-column-count", cols);
@@ -1086,12 +1162,21 @@ saveButton.addEventListener("click", async () => {
       if (img.naturalWidth > 0 && img.decode) { try { await img.decode(); } catch {} }
     }));
 
+    const mobile = isMobileView();
+    // PC版は常に3倍解像度（高画質）、スマホ版は端末解像度に応じて2〜3倍で出力
+    const renderScale = mobile ? Math.min(3, Math.max(2, window.devicePixelRatio || 2)) : 3;
+
     let fullCanvas;
     document.body.classList.add("is-saving");
     try {
       applyAutoLayout();
       await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-      fullCanvas = await html2canvas(capture, { useCORS: true, backgroundColor: null, scale: Math.min(2, Math.max(1, window.devicePixelRatio || 1)), logging: false });
+      fullCanvas = await html2canvas(capture, {
+        useCORS: true,
+        backgroundColor: null,
+        scale: renderScale,
+        logging: false
+      });
     } finally {
       document.body.classList.remove("is-saving");
       scheduleAutoLayout();
@@ -1109,10 +1194,13 @@ saveButton.addEventListener("click", async () => {
       width: Math.max(1, right - left),
       height: Math.max(1, bottom - top)
     });
-    cropped.getContext("2d").drawImage(fullCanvas, left, top, cropped.width, cropped.height, 0, 0, cropped.width, cropped.height);
+    const croppedCtx = cropped.getContext("2d");
+    croppedCtx.imageSmoothingEnabled = true;
+    croppedCtx.imageSmoothingQuality = "high";
+    croppedCtx.drawImage(fullCanvas, left, top, cropped.width, cropped.height, 0, 0, cropped.width, cropped.height);
 
     const pngBlob = await new Promise((res, rej) => cropped.toBlob(b => b ? res(b) : rej(), "image/png"));
-    if (isMobileView()) {
+    if (mobile) {
       if (currentObjectURL) URL.revokeObjectURL(currentObjectURL);
       currentObjectURL = URL.createObjectURL(pngBlob);
       saveOverlayImg.src = currentObjectURL;
