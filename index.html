@@ -13,7 +13,7 @@
    【自動更新用バージョン（HTML・機能更新時に変更）】
    例: "20261210_1" → "20261210_2"
    ========================================================= */
-const APP_VER = "20261210_3";
+const APP_VER = "20261210_4";
 
 (async function autoReloadIfUpdated() {
   const RELOAD_GUARD_KEY = "app_auto_reloaded_ver";
@@ -55,6 +55,7 @@ const APP_VER = "20261210_3";
 <style>
 :root {
   --item-size: 48px;
+  --base-item-size: 48px;
   --item-label-height: 12px;
   --gap-item: 2px;
   --gap-block: 5px;
@@ -555,14 +556,14 @@ button {
   .controls { top: 18px; right: 20px; transform: none; }
 }
 
-/* スマホ版固有レイアウト（すべてのUIを --item-size に比例させつつ、下部ボタン領域を死守） */
+/* スマホ版固有レイアウト（UIは常に --base-item-size 基準で統一し、モード切替でも不変） */
 @media (max-width: 768px) {
   :root {
     --item-label-height: calc(var(--item-size) * 0.22);
     --gap-item: max(1px, calc(var(--item-size) * 0.025));
     --gap-block: max(1.5px, calc(var(--item-size) * 0.05));
     --bulk-col-width: calc(var(--item-size) * 0.56);
-    --mobile-ctrl-h: clamp(32px, calc(var(--item-size) * 0.85), 42px);
+    --mobile-ctrl-h: clamp(32px, calc(var(--base-item-size) * 0.85), 42px);
   }
 
   body.is-unchecked-view {
@@ -576,29 +577,29 @@ button {
   #collection-content, #gallery { width: auto; }
 
   #header-area {
-    margin-bottom: max(1.5px, calc(var(--item-size) * 0.05));
-    gap: max(4px, calc(var(--item-size) * 0.14));
+    margin-bottom: max(1.5px, calc(var(--base-item-size) * 0.05));
+    gap: max(4px, calc(var(--base-item-size) * 0.14));
   }
   #counter {
-    font-size: clamp(13px, calc(var(--item-size) * 0.4), 20px);
-    letter-spacing: calc(var(--item-size) * 0.025);
-    -webkit-text-stroke: max(0.5px, calc(var(--item-size) * 0.024)) #000000;
+    font-size: clamp(13px, calc(var(--base-item-size) * 0.4), 20px);
+    letter-spacing: clamp(0.5px, calc(var(--base-item-size) * 0.025), 1.5px);
+    -webkit-text-stroke: clamp(0.5px, calc(var(--base-item-size) * 0.024), 1.2px) #000000;
   }
   #part-toggle-btn {
-    min-width: clamp(50px, calc(var(--item-size) * 1.45), 74px);
-    height: clamp(20px, calc(var(--item-size) * 0.58), 28px);
-    font-size: clamp(10px, calc(var(--item-size) * 0.27), 13px);
-    padding: 0 calc(var(--item-size) * 0.18);
-    gap: calc(var(--item-size) * 0.07);
-    border-width: max(1px, calc(var(--item-size) * 0.04));
+    min-width: clamp(50px, calc(var(--base-item-size) * 1.45), 74px);
+    height: clamp(20px, calc(var(--base-item-size) * 0.58), 28px);
+    font-size: clamp(10px, calc(var(--base-item-size) * 0.27), 13px);
+    padding: 0 clamp(6px, calc(var(--base-item-size) * 0.18), 10px);
+    gap: clamp(2px, calc(var(--base-item-size) * 0.07), 4px);
+    border-width: clamp(1px, calc(var(--base-item-size) * 0.04), 2px);
     border-radius: 999px;
   }
-  #part-toggle-arrow { font-size: clamp(10px, calc(var(--item-size) * 0.3), 13px); }
+  #part-toggle-arrow { font-size: clamp(10px, calc(var(--base-item-size) * 0.3), 13px); }
   .part-menu-item {
-    min-width: clamp(48px, calc(var(--item-size) * 1.4), 70px);
-    height: clamp(22px, calc(var(--item-size) * 0.58), 28px);
-    font-size: clamp(10px, calc(var(--item-size) * 0.27), 13px);
-    padding: 0 calc(var(--item-size) * 0.18);
+    min-width: clamp(48px, calc(var(--base-item-size) * 1.4), 70px);
+    height: clamp(22px, calc(var(--base-item-size) * 0.58), 28px);
+    font-size: clamp(10px, calc(var(--base-item-size) * 0.27), 13px);
+    padding: 0 clamp(6px, calc(var(--base-item-size) * 0.18), 10px);
   }
 
   .type-line { gap: calc(var(--item-size) * 0.16); }
@@ -654,7 +655,7 @@ button {
     bottom: max(2px, env(safe-area-inset-bottom));
     left: 50%;
     z-index: 30;
-    gap: clamp(4px, calc(var(--item-size) * 0.14), 8px);
+    gap: clamp(4px, calc(var(--base-item-size) * 0.14), 8px);
     padding: 2px;
     background: rgba(255, 255, 255, 0.92);
     border: 1px solid rgba(0, 0, 0, 0.16);
@@ -674,20 +675,20 @@ button {
 
   .controls > button,
   .controls > .segment-control {
-    width: clamp(44px, calc(var(--item-size) * 1.22), 58px);
-    min-width: clamp(44px, calc(var(--item-size) * 1.22), 58px);
+    width: clamp(44px, calc(var(--base-item-size) * 1.22), 58px);
+    min-width: clamp(44px, calc(var(--base-item-size) * 1.22), 58px);
     height: var(--mobile-ctrl-h);
     padding: 0;
     border-radius: 6px;
     box-shadow: none;
   }
 
-  #icon-crown-svg { width: clamp(18px, calc(var(--item-size) * 0.5), 24px); height: clamp(18px, calc(var(--item-size) * 0.5), 24px); }
-  .unchecked-icon-wrap { width: clamp(24px, calc(var(--item-size) * 0.66), 32px); height: clamp(24px, calc(var(--item-size) * 0.66), 32px); }
-  .unchecked-search-svg { width: clamp(13px, calc(var(--item-size) * 0.36), 17px); height: clamp(13px, calc(var(--item-size) * 0.36), 17px); right: -1px; bottom: -1px; }
-  .save-icon-img { width: clamp(20px, calc(var(--item-size) * 0.56), 27px); height: clamp(20px, calc(var(--item-size) * 0.56), 27px); }
+  #icon-crown-svg { width: clamp(18px, calc(var(--base-item-size) * 0.5), 24px); height: clamp(18px, calc(var(--base-item-size) * 0.5), 24px); }
+  .unchecked-icon-wrap { width: clamp(24px, calc(var(--base-item-size) * 0.66), 32px); height: clamp(24px, calc(var(--base-item-size) * 0.66), 32px); }
+  .unchecked-search-svg { width: clamp(13px, calc(var(--base-item-size) * 0.36), 17px); height: clamp(13px, calc(var(--base-item-size) * 0.36), 17px); right: -1px; bottom: -1px; }
+  .save-icon-img { width: clamp(20px, calc(var(--base-item-size) * 0.56), 27px); height: clamp(20px, calc(var(--base-item-size) * 0.56), 27px); }
   .segment-control { padding: 2px; gap: 2px; }
-  .segment-btn svg { width: clamp(15px, calc(var(--item-size) * 0.4), 20px); height: clamp(15px, calc(var(--item-size) * 0.4), 20px); }
+  .segment-btn svg { width: clamp(15px, calc(var(--base-item-size) * 0.4), 20px); height: clamp(15px, calc(var(--base-item-size) * 0.4), 20px); }
 
   .check-svg {
     left: 20% !important;
@@ -1148,13 +1149,20 @@ function applyAutoLayout() {
   for (let i = 0; i < 18; i++) {
     const mid = (low + high) / 2;
     root.style.setProperty("--item-size", `${mid}px`);
+    if (!showUncheckedOnly) {
+      root.style.setProperty("--base-item-size", `${mid}px`);
+    }
     const gRect = gallery.getBoundingClientRect();
     const cRect = collectionContent.getBoundingClientRect();
     const fitsW = gRect.width <= availW;
     const fitsH = cRect.height <= availH && gRect.bottom <= maxBottom;
     (fitsW && fitsH) ? (low = mid) : (high = mid);
   }
-  root.style.setProperty("--item-size", `${Math.max(min, Math.floor(low * 10) / 10)}px`);
+  const finalSize = `${Math.max(min, Math.floor(low * 10) / 10)}px`;
+  root.style.setProperty("--item-size", finalSize);
+  if (!showUncheckedOnly) {
+    root.style.setProperty("--base-item-size", finalSize);
+  }
 }
 
 function scheduleAutoLayout() {
