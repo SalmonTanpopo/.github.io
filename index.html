@@ -13,7 +13,7 @@
    【自動更新用バージョン（HTML・機能更新時に変更）】
    例: "20261210_1" → "20261210_2"
    ========================================================= */
-const APP_VER = "20261210_1";
+const APP_VER = "20261210_2";
 
 (async function autoReloadIfUpdated() {
   const RELOAD_GUARD_KEY = "app_auto_reloaded_ver";
@@ -545,49 +545,88 @@ button {
   .controls { top: 18px; right: 20px; transform: none; }
 }
 
-/* スマホ版固有レイアウト（コンパクト余白・下部バー） */
+/* スマホ版固有レイアウト（すべてのUIを --item-size に比例させて一律拡縮） */
 @media (max-width: 768px) {
   :root {
-    --item-label-height: 9px;
-    --gap-item: 1px;
-    --gap-block: 2px;
-    --bulk-col-width: 24px;
+    --item-label-height: calc(var(--item-size) * 0.22);
+    --gap-item: max(1px, calc(var(--item-size) * 0.025));
+    --gap-block: max(1.5px, calc(var(--item-size) * 0.05));
+    --bulk-col-width: calc(var(--item-size) * 0.56);
+    --mobile-ctrl-h: calc(var(--item-size) * 0.85);
   }
 
-  #capture { padding: 1px 2px calc(44px + env(safe-area-inset-bottom)); }
-  body.is-saving #capture { padding: 1px 2px; }
+  #capture {
+    padding: 2px 2px calc(var(--mobile-ctrl-h) + 6px + env(safe-area-inset-bottom));
+  }
+  body.is-saving #capture { padding: 2px; }
   #collection-content, #gallery { width: auto; }
-  #header-area { margin-bottom: 2px; gap: 6px; }
-  #counter { font-size: 16px; -webkit-text-stroke: 1px #000000; }
-  #part-toggle-btn { min-width: 60px; height: 24px; font-size: 11px; padding: 0 8px; gap: 3px; }
-  #part-toggle-arrow { font-size: 13px; }
-  .part-menu-item { min-width: 58px; height: 24px; font-size: 11px; padding: 0 8px; }
 
-  .type-line { gap: 6px; }
-  .type-group { padding: 1px; border-radius: 4px; }
-  .type-header { height: 14px; gap: 4px; margin-bottom: 1px; }
+  #header-area {
+    margin-bottom: max(1.5px, calc(var(--item-size) * 0.05));
+    gap: max(4px, calc(var(--item-size) * 0.14));
+  }
+  #counter {
+    font-size: calc(var(--item-size) * 0.4);
+    letter-spacing: calc(var(--item-size) * 0.025);
+    -webkit-text-stroke: max(0.5px, calc(var(--item-size) * 0.024)) #000000;
+  }
+  #part-toggle-btn {
+    min-width: calc(var(--item-size) * 1.45);
+    height: calc(var(--item-size) * 0.58);
+    font-size: calc(var(--item-size) * 0.27);
+    padding: 0 calc(var(--item-size) * 0.18);
+    gap: calc(var(--item-size) * 0.07);
+    border-width: max(1px, calc(var(--item-size) * 0.04));
+    border-radius: 999px;
+  }
+  #part-toggle-arrow { font-size: calc(var(--item-size) * 0.3); }
+  .part-menu-item {
+    min-width: calc(var(--item-size) * 1.4);
+    height: calc(var(--item-size) * 0.58);
+    font-size: calc(var(--item-size) * 0.27);
+    padding: 0 calc(var(--item-size) * 0.18);
+  }
+
+  .type-line { gap: calc(var(--item-size) * 0.16); }
+  .type-group {
+    padding: max(1px, calc(var(--item-size) * 0.03));
+    border-radius: max(3px, calc(var(--item-size) * 0.09));
+  }
+  .type-header {
+    height: calc(var(--item-size) * 0.34);
+    gap: max(2px, calc(var(--item-size) * 0.09));
+    margin-bottom: max(1px, calc(var(--item-size) * 0.025));
+  }
   .type-label {
-    padding: 1px 5px;
-    border-radius: 3px;
-    font-size: 9.5px;
+    padding: max(1px, calc(var(--item-size) * 0.025)) max(3px, calc(var(--item-size) * 0.11));
+    border-radius: max(2px, calc(var(--item-size) * 0.07));
+    font-size: calc(var(--item-size) * 0.23);
     letter-spacing: 0.3px;
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.9);
-    -webkit-text-stroke: 0.35px #000000;
+    -webkit-text-stroke: max(0.25px, calc(var(--item-size) * 0.008)) #000000;
   }
   .type-number {
-    font-size: 10px;
+    font-size: calc(var(--item-size) * 0.24);
     letter-spacing: 0.4px;
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.85);
-    -webkit-text-stroke: 0.65px #000000;
+    -webkit-text-stroke: max(0.4px, calc(var(--item-size) * 0.015)) #000000;
   }
-  .type-body { gap: 2px; }
+  .type-body { gap: max(1px, calc(var(--item-size) * 0.045)); }
   .type-bulk-control { border-radius: 0 3px 3px 0; }
-  .type-bulk-checkbox { width: 16px; height: 16px; }
+  .type-bulk-checkbox {
+    width: calc(var(--item-size) * 0.38);
+    height: calc(var(--item-size) * 0.38);
+  }
 
   .item-variant-caption {
     padding: 0 1px;
-    font-size: clamp(5.5px, calc(var(--item-size) * 0.16), 8px);
+    font-size: calc(var(--item-size) * 0.165);
     line-height: var(--item-label-height);
+  }
+
+  .item.checked .item-thumb::after {
+    border-width: max(1.5px, calc(var(--item-size) * 0.055));
+    border-radius: max(2px, calc(var(--item-size) * 0.09));
   }
 
   .controls {
@@ -596,40 +635,43 @@ button {
     right: auto;
     bottom: max(2px, env(safe-area-inset-bottom));
     left: 50%;
-    gap: 6px;
-    padding: 2px;
+    gap: max(3px, calc(var(--item-size) * 0.14));
+    padding: max(1.5px, calc(var(--item-size) * 0.045));
     background: rgba(255, 255, 255, 0.9);
     border: 1px solid rgba(0, 0, 0, 0.16);
-    border-radius: 8px;
+    border-radius: max(5px, calc(var(--item-size) * 0.18));
     transform: translateX(-50%);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   }
 
   button {
     min-width: 0;
-    height: 28px;
-    padding: 0 7px;
-    font-size: 11px;
-    border-radius: 5px;
+    height: calc(var(--item-size) * 0.65);
+    padding: 0 calc(var(--item-size) * 0.16);
+    font-size: calc(var(--item-size) * 0.26);
+    border-radius: max(3px, calc(var(--item-size) * 0.11));
     box-shadow: none;
   }
 
   .controls > button,
   .controls > .segment-control {
-    width: 52px;
-    min-width: 52px;
-    height: 36px;
+    width: calc(var(--item-size) * 1.22);
+    min-width: calc(var(--item-size) * 1.22);
+    height: var(--mobile-ctrl-h);
     padding: 0;
-    border-radius: 6px;
+    border-radius: max(4px, calc(var(--item-size) * 0.14));
     box-shadow: none;
   }
 
-  #icon-crown-svg { width: 21px; height: 21px; }
-  .unchecked-icon-wrap { width: 28px; height: 28px; }
-  .unchecked-search-svg { width: 15px; height: 15px; right: -1px; bottom: -1px; }
-  .save-icon-img { width: 24px; height: 24px; }
-  .segment-control { padding: 2px; gap: 2px; }
-  .segment-btn svg { width: 17px; height: 17px; }
+  #icon-crown-svg { width: calc(var(--item-size) * 0.5); height: calc(var(--item-size) * 0.5); }
+  .unchecked-icon-wrap { width: calc(var(--item-size) * 0.66); height: calc(var(--item-size) * 0.66); }
+  .unchecked-search-svg { width: calc(var(--item-size) * 0.36); height: calc(var(--item-size) * 0.36); right: -1px; bottom: -1px; }
+  .save-icon-img { width: calc(var(--item-size) * 0.56); height: calc(var(--item-size) * 0.56); }
+  .segment-control {
+    padding: max(1.5px, calc(var(--item-size) * 0.045));
+    gap: max(1.5px, calc(var(--item-size) * 0.045));
+  }
+  .segment-btn svg { width: calc(var(--item-size) * 0.4); height: calc(var(--item-size) * 0.4); }
 
   .check-svg {
     left: 20% !important;
@@ -1057,10 +1099,10 @@ function applyAutoLayout() {
   const s = getComputedStyle(capture);
   const availW = capture.clientWidth - (parseFloat(s.paddingLeft) + parseFloat(s.paddingRight)) - 2;
   const availH = capture.clientHeight - (parseFloat(s.paddingTop) + parseFloat(s.paddingBottom)) - 2;
-  const min = isMobileView() ? 12 : 42;
+  const min = isMobileView() ? 10 : 42;
   let low = min, high = 240;
 
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 16; i++) {
     const mid = (low + high) / 2;
     root.style.setProperty("--item-size", `${mid}px`);
     (gallery.getBoundingClientRect().width <= availW && collectionContent.getBoundingClientRect().height <= availH) ? (low = mid) : (high = mid);
