@@ -253,6 +253,9 @@ body.is-saving .controls {
 }
 
 .type-view-number {
+  position: relative;
+  top: -1px;   /* 下にずらす（上なら -1px のようにマイナスにする） */
+  
   line-height: 1;
   white-space: nowrap;
   font-size: clamp(11px, calc(var(--item-size) * 0.23), 16px);
@@ -562,6 +565,9 @@ button {
   }
 
   .mobile-compact-type-number {
+    position: relative;
+    top: -1px;   /* 下にずらす（上なら -1px のようにマイナスにする） */
+    
     line-height: 1;
     font-size: 10px;
     letter-spacing: 0.4px;
