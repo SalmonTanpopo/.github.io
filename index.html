@@ -212,7 +212,7 @@ body.is-saving .controls {
   display: flex;
   align-items: stretch;
   justify-content: center;
-  gap: calc(var(--item-size) + var(--variant-bulk-column-width) + 10px);
+  gap: var(--gap-block);
 }
 
 .type-view-row, .mobile-compact-type-group {
@@ -538,7 +538,7 @@ button {
     gap: 2px;
   }
 
-  .mobile-type-line { display: flex; gap: calc(var(--item-size) + 28px); }
+  .mobile-type-line { display: flex; gap: 6px; }
 
   .mobile-compact-type-group {
     flex-direction: column;
@@ -567,7 +567,7 @@ button {
   .mobile-compact-type-number {
     position: relative;
     top: -1px;   /* 下にずらす（上なら -1px のようにマイナスにする） */
-
+    
     line-height: 1;
     font-size: 10px;
     letter-spacing: 0.4px;
