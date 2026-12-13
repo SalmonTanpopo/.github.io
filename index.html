@@ -13,7 +13,7 @@
    【自動更新用バージョン（HTML・機能更新時に変更）】
    例: "20261210_1" → "20261210_2"
    ========================================================= */
-const APP_VER = "20261210_4";
+const APP_VER = "20261213_1";
 
 (async function autoReloadIfUpdated() {
   const RELOAD_GUARD_KEY = "app_auto_reloaded_ver";
@@ -720,7 +720,7 @@ body.is-saving .item-variant-caption {
     <div id="header-area">
       <div id="part-toggle-wrapper">
         <button id="part-toggle-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
-          <span id="part-toggle-label">part1</span>
+          <span id="part-toggle-label">new</span>
           <span id="part-toggle-arrow">▾</span>
         </button>
         <div id="part-toggle-menu" role="listbox"></div>
@@ -783,37 +783,35 @@ const V_STD = ["normal", "gold", "gummy", "galaxy", "holofoil"];
 const V_INF = ["normal", "infinite"];
 const PAGES = [
   {
-    label: "part1",
+    label: "old",
     types: [
-      { no: "#001", type: "water", variants: ["normal","gold","quack","gummy","galaxy","gem","holofoil"] },
-      { no: "#005", type: "ghost", variants: ["normal","gold","gummy","galaxy","holofoil"] },
-      { no: "#024", type: "peely", variants: ["normal","gold","gummy","galaxy","holofoil"] },
-      { no: "#070", type: "nox", variants: ["normal","time"] },
-      { no: "#071", type: "specks", variants: ["normal","infinite"] },
-      { no: "#072", type: "stitchup", variants: ["normal","infinite"] },
-      { no: "#073", type: "fixem", variants: ["normal","infinite"] },
-      { no: "#074", type: "burdee", variants: ["normal","infinite"] },
-      { no: "#075", type: "maddival", variants: ["normal","infinite"] },
-      { no: "#076", type: "durrry", variants: ["normal","infinite"] },
-      { no: "#077", type: "cammo", variants: ["normal","infinite"] },
-      { no: "#078", type: "dirk", variants: ["normal","infinite"] }
+      { no: "#001", type: "water", folder: "part1", variants: ["normal","gold","quack","gummy","galaxy","gem","holofoil"] },
+      { no: "#005", type: "ghost", folder: "part1", variants: ["normal","gold","gummy","galaxy","holofoil"] },
+      { no: "#011", type: "zero-point", folder: "part2", variants: ["normal", "gold", "quack", "gummy", "galaxy", "gem", "holofoil", "cube"] },
+      { no: "#014", type: "aura", folder: "part2", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
+      { no: "#017", type: "air", folder: "part2", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
+      { no: "#018", type: "seven", folder: "part2", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
+      { no: "#024", type: "peely", folder: "part1", variants: ["normal","gold","gummy","galaxy","holofoil"] }
     ]
   },
   {
-    label: "part2",
-    releaseAt: "2026-12-13T23:00:00+09:00",
+    label: "new",
     types: [
-      { no: "#011", type: "zero-point", variants: ["normal", "gold", "quack", "gummy", "galaxy", "gem", "holofoil", "cube"] },
-      { no: "#014", type: "aura", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
-      { no: "#017", type: "air", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
-      { no: "#018", type: "seven", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] }
+      { no: "#070", type: "nox", folder: "part1", variants: ["normal","time"] },
+      { no: "#071", type: "specks", folder: "part1", variants: ["normal","infinite"] },
+      { no: "#072", type: "stitchup", folder: "part1", variants: ["normal","infinite"] },
+      { no: "#073", type: "fixem", folder: "part1", variants: ["normal","infinite"] },
+      { no: "#074", type: "burdee", folder: "part1", variants: ["normal","infinite"] },
+      { no: "#075", type: "maddival", folder: "part1", variants: ["normal","infinite"] },
+      { no: "#076", type: "durrry", folder: "part1", variants: ["normal","infinite"] },
+      { no: "#077", type: "cammo", folder: "part1", variants: ["normal","infinite"] },
+      { no: "#078", type: "dirk", folder: "part1", variants: ["normal","infinite"] }
     ]
   }
 ];
 
 const MAX_COLS = 7;
 const LAST_PAGE_KEY = "selected_part_page_label";
-const LATEST_PART_KEY = "latest_known_part_page_label";
 
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
@@ -846,14 +844,13 @@ function getActivePages() {
 
 let currentPageIndex = (() => {
   const active = getActivePages();
-  const latestLabel = active.at(-1).label;
-  if (localStorage.getItem(LATEST_PART_KEY) !== latestLabel) {
-    localStorage.setItem(LATEST_PART_KEY, latestLabel);
-    localStorage.setItem(LAST_PAGE_KEY, latestLabel);
-    return active.length - 1;
-  }
-  const idx = active.findIndex(p => p.label === localStorage.getItem(LAST_PAGE_KEY));
-  return idx !== -1 ? idx : active.length - 1;
+  const savedLabel = localStorage.getItem(LAST_PAGE_KEY);
+  const idx = active.findIndex(p => p.label === savedLabel);
+  if (idx !== -1) return idx;
+
+  // 初回時（保存データがない、または古いラベルしか残っていない場合）は "new" を開く
+  const newIdx = active.findIndex(p => p.label === "new");
+  return newIdx !== -1 ? newIdx : active.length - 1;
 })();
 
 let showUncheckedOnly = false;
@@ -914,9 +911,9 @@ function updateItemVisual(item, state) {
   item.classList.toggle("blue", state === "blue");
 }
 
-function createCollectionItem(type, variant, pageLabel = null) {
+function createCollectionItem(type, variant, folderName = null) {
   const key = `${type}_${variant}`;
-  const folder = pageLabel || getActivePages()[currentPageIndex].label;
+  const folder = folderName || getActivePages()[currentPageIndex].label;
 
   const item = Object.assign(document.createElement("div"), { className: "item" });
   item.dataset.storageKey = key;
@@ -1005,7 +1002,7 @@ function renderGroupedView(lines) {
   lines.forEach(lineGroups => {
     const lineDiv = Object.assign(document.createElement("div"), { className: "type-line" });
 
-    lineGroups.forEach(({ no, type, variants }) => {
+    lineGroups.forEach(({ no, type, folder, variants }) => {
       const cols = getBalancedCols(variants.length);
       const card = Object.assign(document.createElement("div"), { className: "type-group" });
       card.innerHTML = `
@@ -1017,7 +1014,7 @@ function renderGroupedView(lines) {
 
       const grid = Object.assign(document.createElement("div"), { className: "type-items" });
       grid.style.setProperty("--type-column-count", cols);
-      variants.forEach(v => grid.appendChild(createCollectionItem(type, v)));
+      variants.forEach(v => grid.appendChild(createCollectionItem(type, v, folder)));
 
       const ctrl = Object.assign(document.createElement("div"), { className: "type-bulk-control" });
       const cb = createBulkCheckbox(type);
@@ -1071,14 +1068,14 @@ function renderUncheckedFlatView() {
   const items = getActivePages().flatMap(page =>
     page.types.flatMap(t => t.variants
       .filter(v => !["true", "master"].includes(getItemState(t.type, v)))
-      .map(v => ({ type: t.type, variant: v, pageLabel: page.label }))
+      .map(v => ({ type: t.type, variant: v, folder: t.folder || page.label }))
     )
   );
   if (!items.length) return;
 
   const container = Object.assign(document.createElement("div"), { className: "unchecked-flat-items" });
   container.style.setProperty("--unchecked-flat-column-count", items.length);
-  items.forEach(i => container.appendChild(createCollectionItem(i.type, i.variant, i.pageLabel)));
+  items.forEach(i => container.appendChild(createCollectionItem(i.type, i.variant, i.folder)));
   gallery.appendChild(container);
 
   requestAnimationFrame(() => {
