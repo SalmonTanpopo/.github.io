@@ -1105,7 +1105,9 @@ function renderUncheckedFlatView() {
 }
 
 function updateCounter() {
-  const keys = getActivePages()[currentPageIndex].types.flatMap(t => t.variants.map(v => `${t.type}_${v}`));
+  const keys = getActivePages().flatMap(page =>
+    page.types.flatMap(t => t.variants.map(v => `${t.type}_${v}`))
+  );
   $("current-count").textContent = keys.filter(k => ["true", "master", "blue"].includes(localStorage.getItem(k))).length;
   $("total-count").textContent = keys.length;
 }
