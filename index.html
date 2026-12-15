@@ -13,7 +13,7 @@
    【自動更新用バージョン（HTML・機能更新時に変更）】
    例: "20261210_1" → "20261210_2"
    ========================================================= */
-const APP_VER = "20261215_1";
+const APP_VER = "20261215_2";
 
 (async function autoReloadIfUpdated() {
   const RELOAD_GUARD_KEY = "app_auto_reloaded_ver";
@@ -111,7 +111,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 #counter, .type-label, .type-number {
@@ -125,75 +125,29 @@ body {
   -webkit-text-stroke: 1.5px #000000;
 }
 
-/* パート切り替えトグル */
-#part-toggle-wrapper {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  z-index: 20;
-}
-
-#part-toggle-btn {
-  min-width: 78px;
+/* ページ切り替えボタン（TOTALの左右に配置） */
+.page-switch-btn {
+  min-width: 68px;
   height: 30px;
-  padding: 0 12px;
-  gap: 5px;
+  padding: 0 14px;
   font-size: 14px;
   font-weight: 900;
   border: 2px solid #ffffff;
   border-radius: 15px;
-  background: #ff5d04;
+  background: rgba(20, 20, 28, 0.65);
   color: #ffffff;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  transition: background 0.15s ease, transform 0.1s ease;
 }
 
-#part-toggle-btn.is-single { cursor: default; }
-
-#part-toggle-arrow {
-  font-size: 11px;
-  line-height: 1;
-  transition: transform 0.2s ease;
+.page-switch-btn:hover {
+  background: rgba(20, 20, 28, 0.85);
 }
 
-#part-toggle-wrapper.open #part-toggle-arrow { transform: rotate(180deg); }
-
-#part-toggle-menu {
-  display: none;
-  position: absolute;
-  top: calc(100% + 5px);
-  left: 50%;
-  transform: translateX(-50%);
-  min-width: 100%;
-  padding: 4px;
-  flex-direction: column;
-  gap: 3px;
-  background: rgba(20, 20, 28, 0.94);
-  border: 2px solid #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+.page-switch-btn.active {
+  background: #ff5d04;
 }
 
-#part-toggle-wrapper.open #part-toggle-menu { display: flex; }
-
-.part-menu-item {
-  width: 100%;
-  min-width: 74px;
-  height: 28px;
-  padding: 0 12px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #ffffff;
-  background: transparent;
-  border: none;
-  border-radius: 8px;
-  box-shadow: none;
-}
-
-.part-menu-item:hover { background: rgba(255, 255, 255, 0.16); }
-.part-menu-item.active { background: #ff5d04; }
-
-body.is-saving #part-toggle-arrow,
-body.is-saving #part-toggle-menu,
 body.is-saving .controls {
   display: none !important;
 }
@@ -578,28 +532,20 @@ button {
 
   #header-area {
     margin-bottom: max(1.5px, calc(var(--base-item-size) * 0.05));
-    gap: max(4px, calc(var(--base-item-size) * 0.14));
+    gap: max(6px, calc(var(--base-item-size) * 0.18));
   }
   #counter {
     font-size: clamp(13px, calc(var(--base-item-size) * 0.4), 20px);
     letter-spacing: clamp(0.5px, calc(var(--base-item-size) * 0.025), 1.5px);
     -webkit-text-stroke: clamp(0.5px, calc(var(--base-item-size) * 0.024), 1.2px) #000000;
   }
-  #part-toggle-btn {
-    min-width: clamp(50px, calc(var(--base-item-size) * 1.45), 74px);
+  .page-switch-btn {
+    min-width: clamp(46px, calc(var(--base-item-size) * 1.3), 66px);
     height: clamp(20px, calc(var(--base-item-size) * 0.58), 28px);
     font-size: clamp(10px, calc(var(--base-item-size) * 0.27), 13px);
-    padding: 0 clamp(6px, calc(var(--base-item-size) * 0.18), 10px);
-    gap: clamp(2px, calc(var(--base-item-size) * 0.07), 4px);
+    padding: 0 clamp(8px, calc(var(--base-item-size) * 0.22), 12px);
     border-width: clamp(1px, calc(var(--base-item-size) * 0.04), 2px);
     border-radius: 999px;
-  }
-  #part-toggle-arrow { font-size: clamp(10px, calc(var(--base-item-size) * 0.3), 13px); }
-  .part-menu-item {
-    min-width: clamp(48px, calc(var(--base-item-size) * 1.4), 70px);
-    height: clamp(22px, calc(var(--base-item-size) * 0.58), 28px);
-    font-size: clamp(10px, calc(var(--base-item-size) * 0.27), 13px);
-    padding: 0 clamp(6px, calc(var(--base-item-size) * 0.18), 10px);
   }
 
   .type-line { gap: calc(var(--item-size) * 0.16); }
@@ -718,15 +664,11 @@ body.is-saving .item-variant-caption {
 <div id="capture">
   <div id="collection-content">
     <div id="header-area">
-      <div id="part-toggle-wrapper">
-        <button id="part-toggle-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
-          <span id="part-toggle-label">new</span>
-          <span id="part-toggle-arrow">▾</span>
-        </button>
-        <div id="part-toggle-menu" role="listbox"></div>
-      </div>
+      <button type="button" class="page-switch-btn" data-page="new">new</button>
 
       <div id="counter">TOTAL: <span id="current-count">0</span> / <span id="total-count">0</span></div>
+
+      <button type="button" class="page-switch-btn" data-page="old">old</button>
 
       <div class="controls">
         <button id="btn-toggle-master" type="button" aria-label="マスターモード切り替え" title="マスターモード">
@@ -806,7 +748,7 @@ const PAGES = [
       { no: "#076", type: "durrry", folder: "part1", variants: ["normal","infinite"] },
       { no: "#077", type: "cammo", folder: "part1", variants: ["normal","infinite"] },
       { no: "#078", type: "dirk", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#079", type: "fin", folder: "part1", variants: ["normal","infinite"] },
+      { no: "#079", type: "fin", folder: "part1", variants: ["normal","infinite"] }
     ]
   }
 ];
@@ -819,9 +761,6 @@ const root = document.documentElement;
 const capture = $("capture");
 const collectionContent = $("collection-content");
 const gallery = $("gallery");
-const partToggleWrapper = $("part-toggle-wrapper");
-const partToggleBtn = $("part-toggle-btn");
-const partToggleMenu = $("part-toggle-menu");
 const masterButton = $("btn-toggle-master");
 const excludeModeGroup = $("exclude-mode-group");
 const uncheckedButton = $("btn-toggle-unchecked");
@@ -849,7 +788,7 @@ let currentPageIndex = (() => {
   const idx = active.findIndex(p => p.label === savedLabel);
   if (idx !== -1) return idx;
 
-  // 初回時（保存データがない、または古いラベルしか残っていない場合）は "new" を開く
+  // 初回時は "new" を開く
   const newIdx = active.findIndex(p => p.label === "new");
   return newIdx !== -1 ? newIdx : active.length - 1;
 })();
@@ -859,50 +798,25 @@ let isMasterMode = false;
 let isExcludeMode = false;
 let layoutFrameId = null;
 
-function setPartMenuOpen(open) {
-  partToggleWrapper.classList.toggle("open", open);
-  partToggleBtn.setAttribute("aria-expanded", String(open));
-}
-
-partToggleBtn.addEventListener("click", e => {
-  e.stopPropagation();
-  if (getActivePages().length > 1) setPartMenuOpen(!partToggleWrapper.classList.contains("open"));
-});
-
-document.addEventListener("click", e => {
-  if (!partToggleWrapper.contains(e.target)) setPartMenuOpen(false);
-});
-
-function renderPartToggle() {
+function renderPageButtons() {
   const active = getActivePages();
-  const hasMultiple = active.length > 1;
+  const currentLabel = active[currentPageIndex].label;
 
-  $("part-toggle-label").textContent = active[currentPageIndex].label;
-  $("part-toggle-arrow").style.display = hasMultiple ? "inline" : "none";
-  partToggleBtn.classList.toggle("is-single", !hasMultiple);
-  setPartMenuOpen(false);
-  partToggleMenu.replaceChildren();
-  if (!hasMultiple) return;
+  document.querySelectorAll(".page-switch-btn").forEach(btn => {
+    const targetLabel = btn.dataset.page;
+    const idx = active.findIndex(p => p.label === targetLabel);
+    btn.style.display = idx !== -1 ? "inline-flex" : "none";
+    btn.classList.toggle("active", targetLabel === currentLabel);
+    btn.setAttribute("aria-pressed", String(targetLabel === currentLabel));
 
-  active.map((page, i) => ({ page, i })).reverse().forEach(({ page, i }) => {
-    const itemBtn = Object.assign(document.createElement("button"), {
-      type: "button",
-      className: `part-menu-item${i === currentPageIndex ? " active" : ""}`,
-      textContent: page.label
-    });
-    itemBtn.setAttribute("role", "option");
-    itemBtn.setAttribute("aria-selected", String(i === currentPageIndex));
-    itemBtn.addEventListener("click", e => {
-      e.stopPropagation();
-      setPartMenuOpen(false);
-      if (currentPageIndex !== i) {
-        currentPageIndex = i;
-        localStorage.setItem(LAST_PAGE_KEY, page.label);
-        renderPartToggle();
+    btn.onclick = () => {
+      if (idx !== -1 && currentPageIndex !== idx) {
+        currentPageIndex = idx;
+        localStorage.setItem(LAST_PAGE_KEY, targetLabel);
+        renderPageButtons();
         renderView();
       }
-    });
-    partToggleMenu.appendChild(itemBtn);
+    };
   });
 }
 
@@ -1200,7 +1114,6 @@ $("save-overlay-close").addEventListener("click", () => {
 saveButton.addEventListener("click", async () => {
   if (savingPNG) return;
   savingPNG = true;
-  setPartMenuOpen(false);
   saveButton.disabled = true;
 
   try {
@@ -1276,7 +1189,7 @@ window.addEventListener("resize", onViewport, { passive: true });
 window.addEventListener("orientationchange", onViewport, { passive: true });
 if ("ResizeObserver" in window) new ResizeObserver(scheduleAutoLayout).observe(capture);
 
-renderPartToggle();
+renderPageButtons();
 renderView();
 </script>
 
