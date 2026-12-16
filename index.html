@@ -13,7 +13,7 @@
    【自動更新用バージョン（HTML・機能更新時に変更）】
    例: "20261210_1" → "20261210_2"
    ========================================================= */
-const APP_VER = "20261216_2";
+const APP_VER = "20261216_3";
 
 (async function autoReloadIfUpdated() {
   const RELOAD_GUARD_KEY = "app_auto_reloaded_ver";
@@ -1029,14 +1029,14 @@ body.is-saving .item-variant-caption {
     <div class="settings-header">
       <h2 id="settings-title" class="settings-title">表示方法の設定</h2>
     </div>
-    <p class="settings-subtitle">コレクションの表示方法を選択できます。</p>
+    <p class="settings-subtitle">コレクションの切り替え方法を選択できます。</p>
 
     <div class="mode-option-list">
       <button type="button" class="mode-option-card" data-mode="modeA">
         <span class="mode-radio-dot" aria-hidden="true"></span>
         <span class="mode-option-body">
           <span class="mode-option-title">新規 / 過去</span>
-          <span class="mode-option-desc">今シーズンの新精霊「new」と、期間ごとに入れ替わる過去の精霊「revival」を2つのボタンで切り替えて表示します。</span>
+          <span class="mode-option-desc">今シーズン追加精霊と、期間ごとに入れ替わる復刻精霊を分けて表示し、「new」、「revival」のボタンで切り替えます。</span>
         </span>
       </button>
 
@@ -1044,7 +1044,7 @@ body.is-saving .item-variant-caption {
         <span class="mode-radio-dot" aria-hidden="true"></span>
         <span class="mode-option-body">
           <span class="mode-option-title">追加順</span>
-          <span class="mode-option-desc">ゲーム内の実装タイミングでグループ分けし、プルダウンから切り替えて表示します。</span>
+          <span class="mode-option-desc">実装タイミングでグループ分けて表示し、プルダウンで切り替えます。</span>
         </span>
       </button>
     </div>
@@ -1203,7 +1203,7 @@ function saveCurrentPageLabel(label) {
 }
 
 /* =========================================================
-   設定モーダルの制御
+   設定モーダルの制御（選択してもモーダルは閉じない）
    ========================================================= */
 function updateSettingsModalUI() {
   document.querySelectorAll(".mode-option-card").forEach(card => {
@@ -1230,17 +1230,13 @@ settingsOverlay.addEventListener("click", e => {
 document.querySelectorAll(".mode-option-card").forEach(card => {
   card.addEventListener("click", () => {
     const nextMode = card.dataset.mode;
-    if (nextMode === displayMode) {
-      settingsOverlay.classList.remove("active");
-      return;
-    }
+    if (nextMode === displayMode) return;
     displayMode = nextMode;
     localStorage.setItem(DISPLAY_MODE_KEY, displayMode);
     currentPageIndex = resolveInitialPageIndex();
     updateSettingsModalUI();
     renderNavigation();
     renderView();
-    settingsOverlay.classList.remove("active");
   });
 });
 
