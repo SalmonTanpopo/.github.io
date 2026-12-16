@@ -13,7 +13,7 @@
    【自動更新用バージョン（HTML・機能更新時に変更）】
    例: "20261210_1" → "20261210_2"
    ========================================================= */
-const APP_VER = "20261215_3";
+const APP_VER = "20261216_2";
 
 (async function autoReloadIfUpdated() {
   const RELOAD_GUARD_KEY = "app_auto_reloaded_ver";
@@ -124,9 +124,11 @@ body {
   -webkit-text-stroke: 1.5px #000000;
 }
 
-/* ページ切り替えボタン（TOTALの左右に配置） */
+/* =========================================================
+   表示方法A：new / revival 2ボタン
+   ========================================================= */
 .page-switch-btn {
-  min-width: 68px;
+  min-width: 72px;
   height: 30px;
   padding: 0 14px;
   font-size: 14px;
@@ -147,8 +149,257 @@ body {
   background: #ff5d04;
 }
 
+/* =========================================================
+   表示方法B：part トグルドロップダウン
+   ========================================================= */
+#part-toggle-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  z-index: 20;
+}
+
+#part-toggle-btn {
+  min-width: 78px;
+  height: 30px;
+  padding: 0 12px;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 900;
+  border: 2px solid #ffffff;
+  border-radius: 15px;
+  background: #ff5d04;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+#part-toggle-btn.is-single { cursor: default; }
+
+#part-toggle-arrow {
+  font-size: 11px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+#part-toggle-wrapper.open #part-toggle-arrow { transform: rotate(180deg); }
+
+#part-toggle-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 100%;
+  padding: 4px;
+  flex-direction: column;
+  gap: 3px;
+  background: rgba(20, 20, 28, 0.94);
+  border: 2px solid #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+#part-toggle-wrapper.open #part-toggle-menu { display: flex; }
+
+.part-menu-item {
+  width: 100%;
+  min-width: 74px;
+  height: 28px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.part-menu-item:hover { background: rgba(255, 255, 255, 0.16); }
+.part-menu-item.active { background: #ff5d04; }
+
+body.is-saving #part-toggle-arrow,
+body.is-saving #part-toggle-menu,
+body.is-saving #btn-settings,
 body.is-saving .controls {
   display: none !important;
+}
+
+/* =========================================================
+   右上の歯車（設定）ボタン
+   ========================================================= */
+#btn-settings {
+  position: fixed;
+  top: 12px;
+  right: 14px;
+  z-index: 40;
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(0, 0, 0, 0.22);
+  color: #333333;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, background 0.15s ease;
+}
+
+#btn-settings:hover {
+  background: #ffffff;
+  transform: rotate(30deg);
+}
+
+#btn-settings svg {
+  width: 21px;
+  height: 21px;
+  stroke: #333333;
+}
+
+/* =========================================================
+   設定モーダル
+   ========================================================= */
+#settings-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  background: rgba(0, 0, 0, 0.68);
+  z-index: 9998;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+#settings-overlay.active {
+  display: flex;
+}
+
+#settings-modal {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eeeeee;
+  padding-bottom: 10px;
+}
+
+.settings-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: #222222;
+  margin: 0;
+}
+
+.settings-subtitle {
+  font-size: 13px;
+  color: #666666;
+  margin: -4px 0 2px;
+}
+
+.mode-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mode-option-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 2px solid #dddddd;
+  border-radius: 12px;
+  background: #fafafa;
+  cursor: pointer;
+  text-align: left;
+  white-space: normal;
+  height: auto;
+  box-shadow: none;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mode-option-card:hover {
+  border-color: #ff9c66;
+  background: #fffaf7;
+}
+
+.mode-option-card.active {
+  border-color: #ff5d04;
+  background: #fff3ec;
+  box-shadow: 0 2px 10px rgba(255, 93, 4, 0.18);
+}
+
+.mode-radio-dot {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 2px solid #999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.mode-option-card.active .mode-radio-dot {
+  border-color: #ff5d04;
+}
+
+.mode-option-card.active .mode-radio-dot::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5d04;
+}
+
+.mode-option-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mode-option-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: #222222;
+}
+
+.mode-option-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #555555;
+  font-weight: 500;
+}
+
+#settings-close-btn {
+  width: 100%;
+  height: 42px;
+  margin-top: 4px;
+  background: #222228;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+#settings-close-btn:hover {
+  background: #383842;
 }
 
 .unchecked-flat-items {
@@ -506,7 +757,8 @@ button {
   #collection-content { width: max-content; max-width: 100%; }
   #capture { position: relative; }
   #header-area { position: static; }
-  .controls { top: 18px; right: 20px; transform: none; }
+  .controls { top: 18px; right: 70px; transform: none; }
+  #btn-settings { top: 24px; right: 18px; width: 44px; min-width: 44px; height: 44px; }
 }
 
 /* スマホ版固有レイアウト（上下UIは常に固定サイズでページ切替時も不変） */
@@ -531,20 +783,49 @@ button {
 
   #header-area {
     margin-bottom: 4px;
-    gap: 8px;
+    gap: 7px;
+    padding: 0 38px;
   }
   #counter {
-    font-size: clamp(16px, 4.4vw, 20px);
-    letter-spacing: 1px;
+    font-size: clamp(15px, 4.1vw, 20px);
+    letter-spacing: 0.8px;
     -webkit-text-stroke: 0.9px #000000;
   }
   .page-switch-btn {
-    min-width: 56px;
+    min-width: 54px;
     height: 26px;
     font-size: 12px;
-    padding: 0 11px;
+    padding: 0 10px;
     border-width: 1.5px;
     border-radius: 999px;
+  }
+  #part-toggle-btn {
+    min-width: 68px;
+    height: 26px;
+    font-size: 12px;
+    padding: 0 10px;
+    gap: 4px;
+    border-width: 1.5px;
+    border-radius: 999px;
+  }
+  #part-toggle-arrow { font-size: 11px; }
+  .part-menu-item {
+    min-width: 64px;
+    height: 26px;
+    font-size: 12px;
+    padding: 0 10px;
+  }
+
+  #btn-settings {
+    top: 4px;
+    right: 6px;
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+  }
+  #btn-settings svg {
+    width: 17px;
+    height: 17px;
   }
 
   .type-line { gap: calc(var(--item-size) * 0.16); }
@@ -628,6 +909,19 @@ button {
     box-shadow: none;
   }
 
+  .mode-option-card {
+    height: auto;
+    padding: 13px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
+
+  #settings-close-btn {
+    height: 40px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+
   #icon-crown-svg { width: 22px; height: 22px; }
   .unchecked-icon-wrap { width: 28px; height: 28px; }
   .unchecked-search-svg { width: 15px; height: 15px; right: -1px; bottom: -1px; }
@@ -660,14 +954,33 @@ body.is-saving .item-variant-caption {
 
 <body>
 
+<!-- 右上の設定（歯車）ボタン -->
+<button id="btn-settings" type="button" aria-label="設定" title="表示方法の設定">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="3"></circle>
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+  </svg>
+</button>
+
 <div id="capture">
   <div id="collection-content">
     <div id="header-area">
+      <!-- 表示方法B用：part切り替えトグル -->
+      <div id="part-toggle-wrapper" style="display: none;">
+        <button id="part-toggle-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span id="part-toggle-label">part1</span>
+          <span id="part-toggle-arrow">▾</span>
+        </button>
+        <div id="part-toggle-menu" role="listbox"></div>
+      </div>
+
+      <!-- 表示方法A用：左ボタン（new） -->
       <button type="button" class="page-switch-btn" data-page="new">new</button>
 
       <div id="counter">TOTAL: <span id="current-count">0</span> / <span id="total-count">0</span></div>
 
-      <button type="button" class="page-switch-btn" data-page="old">old</button>
+      <!-- 表示方法A用：右ボタン（revival） -->
+      <button type="button" class="page-switch-btn" data-page="revival">revival</button>
 
       <div class="controls">
         <button id="btn-toggle-master" type="button" aria-label="マスターモード切り替え" title="マスターモード">
@@ -710,6 +1023,36 @@ body.is-saving .item-variant-caption {
   </div>
 </div>
 
+<!-- 設定モーダル -->
+<div id="settings-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+  <div id="settings-modal">
+    <div class="settings-header">
+      <h2 id="settings-title" class="settings-title">表示方法の設定</h2>
+    </div>
+    <p class="settings-subtitle">コレクションの切り替え方法を選択できます。</p>
+
+    <div class="mode-option-list">
+      <button type="button" class="mode-option-card" data-mode="modeA">
+        <span class="mode-radio-dot" aria-hidden="true"></span>
+        <span class="mode-option-body">
+          <span class="mode-option-title">シーズン / 復刻（new / revival）</span>
+          <span class="mode-option-desc">今シーズンの新精霊「new」と、期間ごとに入れ替わる過去の精霊「revival」を2つのボタンで切り替えて表示します。</span>
+        </span>
+      </button>
+
+      <button type="button" class="mode-option-card" data-mode="modeB">
+        <span class="mode-radio-dot" aria-hidden="true"></span>
+        <span class="mode-option-body">
+          <span class="mode-option-title">追加パート順（part1 / part2…）</span>
+          <span class="mode-option-desc">ゲーム内の実装タイミング（partごと）にグループ分けし、メニューから切り替えて表示します。</span>
+        </span>
+      </button>
+    </div>
+
+    <button id="settings-close-btn" type="button">閉じる</button>
+  </div>
+</div>
+
 <div id="save-overlay">
   <div id="save-overlay-message">画像を長押しして「写真に保存」を選んでください</div>
   <img id="save-overlay-img" alt="保存用コレクション画像">
@@ -720,11 +1063,12 @@ body.is-saving .item-variant-caption {
 // 画像を差し替えたらこの数字を増やす（例: "2" → "3"）
 const IMG_VER = "3";
 
-const V_STD = ["normal", "gold", "gummy", "galaxy", "holofoil"];
-const V_INF = ["normal", "infinite"];
-const PAGES = [
+/* =========================================================
+   表示方法A用ページ定義（new / revival）
+   ========================================================= */
+const PAGES_MODE_A = [
   {
-    label: "old",
+    label: "revival",
     types: [
       { no: "#001", type: "water", folder: "part1", variants: ["normal","gold","quack","gummy","galaxy","gem","holofoil"] },
       { no: "#005", type: "ghost", folder: "part1", variants: ["normal","gold","gummy","galaxy","holofoil"] },
@@ -752,18 +1096,61 @@ const PAGES = [
   }
 ];
 
+/* =========================================================
+   表示方法B用ページ定義（part1 / part2 カレンダー追加順）
+   ========================================================= */
+const PAGES_MODE_B = [
+  {
+    label: "part1",
+    types: [
+      { no: "#001", type: "water", folder: "part1", variants: ["normal","gold","quack","gummy","galaxy","gem","holofoil"] },
+      { no: "#005", type: "ghost", folder: "part1", variants: ["normal","gold","gummy","galaxy","holofoil"] },
+      { no: "#024", type: "peely", folder: "part1", variants: ["normal","gold","gummy","galaxy","holofoil"] },
+      { no: "#070", type: "nox", folder: "part1", variants: ["normal","time","infinite"] },
+      { no: "#071", type: "specks", folder: "part1", variants: ["normal","infinite"] },
+      { no: "#072", type: "stitchup", folder: "part1", variants: ["normal","infinite"] },
+      { no: "#073", type: "fixem", folder: "part1", variants: ["normal","infinite"] },
+      { no: "#074", type: "burdee", folder: "part1", variants: ["normal","infinite"] },
+      { no: "#075", type: "maddival", folder: "part1", variants: ["normal","infinite"] },
+      { no: "#076", type: "durrry", folder: "part1", variants: ["normal","infinite"] },
+      { no: "#077", type: "cammo", folder: "part1", variants: ["normal","infinite"] },
+      { no: "#078", type: "dirk", folder: "part1", variants: ["normal","infinite"] },
+      { no: "#079", type: "fin", folder: "part1", variants: ["normal","infinite"] }
+    ]
+  },
+  {
+    label: "part2",
+    releaseAt: "2026-12-13T23:00:00+09:00",
+    types: [
+      { no: "#011", type: "zero-point", folder: "part2", variants: ["normal", "gold", "quack", "gummy", "galaxy", "gem", "holofoil", "cube"] },
+      { no: "#014", type: "aura", folder: "part2", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
+      { no: "#017", type: "air", folder: "part2", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
+      { no: "#018", type: "seven", folder: "part2", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] }
+    ]
+  }
+];
+
 const MAX_COLS = 7;
-const LAST_PAGE_KEY = "selected_part_page_label";
+const DISPLAY_MODE_KEY = "collection_display_mode"; // "modeA" | "modeB"
+const LAST_PAGE_KEY_A = "selected_page_label_modeA";
+const LAST_PAGE_KEY_B = "selected_part_page_label";
+const LATEST_PART_KEY_B = "latest_known_part_page_label";
 
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
 const capture = $("capture");
 const collectionContent = $("collection-content");
 const gallery = $("gallery");
+const partToggleWrapper = $("part-toggle-wrapper");
+const partToggleBtn = $("part-toggle-btn");
+const partToggleMenu = $("part-toggle-menu");
 const masterButton = $("btn-toggle-master");
 const excludeModeGroup = $("exclude-mode-group");
 const uncheckedButton = $("btn-toggle-unchecked");
 const saveButton = $("btn-save");
+const settingsButton = $("btn-settings");
+const settingsOverlay = $("settings-overlay");
+const settingsCloseBtn = $("settings-close-btn");
 
 document.querySelector(".unchecked-silhouette").src = `images/part2/air/air_normal.webp?v=${IMG_VER}`;
 document.querySelector(".save-icon-img").src = `save_icon.png?v=${IMG_VER}`;
@@ -775,49 +1162,167 @@ const getItemState = (type, v) => {
   return ["true", "master", "blue"].includes(val) ? val : "false";
 };
 
+let displayMode = localStorage.getItem(DISPLAY_MODE_KEY) === "modeB" ? "modeB" : "modeA";
+
 function getActivePages() {
+  const source = displayMode === "modeB" ? PAGES_MODE_B : PAGES_MODE_A;
   const now = Date.now();
-  const released = PAGES.filter(p => !p.releaseAt || Number.isNaN(Date.parse(p.releaseAt)) || now >= Date.parse(p.releaseAt));
-  return released.length ? released : [PAGES[0]];
+  const released = source.filter(p => !p.releaseAt || Number.isNaN(Date.parse(p.releaseAt)) || now >= Date.parse(p.releaseAt));
+  return released.length ? released : [source[0]];
 }
 
-let currentPageIndex = (() => {
+function resolveInitialPageIndex() {
   const active = getActivePages();
-  const savedLabel = localStorage.getItem(LAST_PAGE_KEY);
-  const idx = active.findIndex(p => p.label === savedLabel);
-  if (idx !== -1) return idx;
+  if (displayMode === "modeB") {
+    const latestLabel = active.at(-1).label;
+    if (localStorage.getItem(LATEST_PART_KEY_B) !== latestLabel) {
+      localStorage.setItem(LATEST_PART_KEY_B, latestLabel);
+      localStorage.setItem(LAST_PAGE_KEY_B, latestLabel);
+      return active.length - 1;
+    }
+    const idx = active.findIndex(p => p.label === localStorage.getItem(LAST_PAGE_KEY_B));
+    return idx !== -1 ? idx : active.length - 1;
+  } else {
+    let savedLabel = localStorage.getItem(LAST_PAGE_KEY_A);
+    if (savedLabel === "old") savedLabel = "revival"; // 旧保存名の引き継ぎ
+    const idx = active.findIndex(p => p.label === savedLabel);
+    if (idx !== -1) return idx;
+    const newIdx = active.findIndex(p => p.label === "new");
+    return newIdx !== -1 ? newIdx : active.length - 1;
+  }
+}
 
-  // 初回時は "new" を開く
-  const newIdx = active.findIndex(p => p.label === "new");
-  return newIdx !== -1 ? newIdx : active.length - 1;
-})();
-
+let currentPageIndex = resolveInitialPageIndex();
 let showUncheckedOnly = false;
 let isMasterMode = false;
 let isExcludeMode = false;
 let layoutFrameId = null;
-let lastAppliedSize = "";
 
-function renderPageButtons() {
+function saveCurrentPageLabel(label) {
+  localStorage.setItem(displayMode === "modeB" ? LAST_PAGE_KEY_B : LAST_PAGE_KEY_A, label);
+}
+
+/* =========================================================
+   設定モーダルの制御
+   ========================================================= */
+function updateSettingsModalUI() {
+  document.querySelectorAll(".mode-option-card").forEach(card => {
+    const isSelected = card.dataset.mode === displayMode;
+    card.classList.toggle("active", isSelected);
+    card.setAttribute("aria-pressed", String(isSelected));
+  });
+}
+
+settingsButton.addEventListener("click", () => {
+  setPartMenuOpen(false);
+  updateSettingsModalUI();
+  settingsOverlay.classList.add("active");
+});
+
+settingsCloseBtn.addEventListener("click", () => {
+  settingsOverlay.classList.remove("active");
+});
+
+settingsOverlay.addEventListener("click", e => {
+  if (e.target === settingsOverlay) settingsOverlay.classList.remove("active");
+});
+
+document.querySelectorAll(".mode-option-card").forEach(card => {
+  card.addEventListener("click", () => {
+    const nextMode = card.dataset.mode;
+    if (nextMode === displayMode) {
+      settingsOverlay.classList.remove("active");
+      return;
+    }
+    displayMode = nextMode;
+    localStorage.setItem(DISPLAY_MODE_KEY, displayMode);
+    currentPageIndex = resolveInitialPageIndex();
+    updateSettingsModalUI();
+    renderNavigation();
+    renderView();
+    settingsOverlay.classList.remove("active");
+  });
+});
+
+/* =========================================================
+   ヘッダー切り替えUI（表示方法A / 表示方法B）
+   ========================================================= */
+function setPartMenuOpen(open) {
+  partToggleWrapper.classList.toggle("open", open);
+  partToggleBtn.setAttribute("aria-expanded", String(open));
+}
+
+partToggleBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  if (displayMode === "modeB" && getActivePages().length > 1) {
+    setPartMenuOpen(!partToggleWrapper.classList.contains("open"));
+  }
+});
+
+document.addEventListener("click", e => {
+  if (!partToggleWrapper.contains(e.target)) setPartMenuOpen(false);
+});
+
+function renderNavigation() {
   const active = getActivePages();
+  if (currentPageIndex >= active.length) currentPageIndex = active.length - 1;
   const currentLabel = active[currentPageIndex].label;
 
-  document.querySelectorAll(".page-switch-btn").forEach(btn => {
-    const targetLabel = btn.dataset.page;
-    const idx = active.findIndex(p => p.label === targetLabel);
-    btn.style.display = idx !== -1 ? "inline-flex" : "none";
-    btn.classList.toggle("active", targetLabel === currentLabel);
-    btn.setAttribute("aria-pressed", String(targetLabel === currentLabel));
+  const modeAButtons = document.querySelectorAll(".page-switch-btn");
 
-    btn.onclick = () => {
-      if (idx !== -1 && currentPageIndex !== idx) {
-        currentPageIndex = idx;
-        localStorage.setItem(LAST_PAGE_KEY, targetLabel);
-        renderPageButtons();
-        renderView();
-      }
-    };
-  });
+  if (displayMode === "modeA") {
+    partToggleWrapper.style.display = "none";
+    setPartMenuOpen(false);
+
+    modeAButtons.forEach(btn => {
+      const targetLabel = btn.dataset.page;
+      const idx = active.findIndex(p => p.label === targetLabel);
+      btn.style.display = idx !== -1 ? "inline-flex" : "none";
+      btn.classList.toggle("active", targetLabel === currentLabel);
+      btn.setAttribute("aria-pressed", String(targetLabel === currentLabel));
+
+      btn.onclick = () => {
+        if (idx !== -1 && currentPageIndex !== idx) {
+          currentPageIndex = idx;
+          saveCurrentPageLabel(targetLabel);
+          renderNavigation();
+          renderView();
+        }
+      };
+    });
+  } else {
+    modeAButtons.forEach(btn => { btn.style.display = "none"; });
+    partToggleWrapper.style.display = "inline-flex";
+
+    const hasMultiple = active.length > 1;
+    $("part-toggle-label").textContent = currentLabel;
+    $("part-toggle-arrow").style.display = hasMultiple ? "inline" : "none";
+    partToggleBtn.classList.toggle("is-single", !hasMultiple);
+    setPartMenuOpen(false);
+    partToggleMenu.replaceChildren();
+    if (!hasMultiple) return;
+
+    active.map((page, i) => ({ page, i })).reverse().forEach(({ page, i }) => {
+      const itemBtn = Object.assign(document.createElement("button"), {
+        type: "button",
+        className: `part-menu-item${i === currentPageIndex ? " active" : ""}`,
+        textContent: page.label
+      });
+      itemBtn.setAttribute("role", "option");
+      itemBtn.setAttribute("aria-selected", String(i === currentPageIndex));
+      itemBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        setPartMenuOpen(false);
+        if (currentPageIndex !== i) {
+          currentPageIndex = i;
+          saveCurrentPageLabel(page.label);
+          renderNavigation();
+          renderView();
+        }
+      });
+      partToggleMenu.appendChild(itemBtn);
+    });
+  }
 }
 
 function updateItemVisual(item, state) {
@@ -1020,9 +1525,10 @@ function renderUncheckedFlatView() {
 }
 
 function updateCounter() {
-  const keys = getActivePages().flatMap(page =>
-    page.types.flatMap(t => t.variants.map(v => `${t.type}_${v}`))
-  );
+  const keys = displayMode === "modeB"
+    ? getActivePages()[currentPageIndex].types.flatMap(t => t.variants.map(v => `${t.type}_${v}`))
+    : getActivePages().flatMap(page => page.types.flatMap(t => t.variants.map(v => `${t.type}_${v}`)));
+
   $("current-count").textContent = keys.filter(k => ["true", "master", "blue"].includes(localStorage.getItem(k))).length;
   $("total-count").textContent = keys.length;
 }
@@ -1038,7 +1544,7 @@ function renderView() {
 
   const active = getActivePages();
   if (currentPageIndex >= active.length) currentPageIndex = active.length - 1;
-  localStorage.setItem(LAST_PAGE_KEY, active[currentPageIndex].label);
+  saveCurrentPageLabel(active[currentPageIndex].label);
 
   masterButton.style.display = showUncheckedOnly ? "none" : "inline-flex";
   excludeModeGroup.style.display = showUncheckedOnly ? "inline-flex" : "none";
@@ -1070,12 +1576,7 @@ function applyAutoLayout() {
     (fitsW && fitsH) ? (low = mid) : (high = mid);
   }
   const finalSize = `${Math.max(min, Math.floor(low * 10) / 10)}px`;
-  if (finalSize !== lastAppliedSize) {
-    lastAppliedSize = finalSize;
-    root.style.setProperty("--item-size", finalSize);
-  } else {
-    root.style.setProperty("--item-size", finalSize);
-  }
+  root.style.setProperty("--item-size", finalSize);
 }
 
 function scheduleAutoLayout() {
@@ -1113,6 +1614,7 @@ $("save-overlay-close").addEventListener("click", () => {
 saveButton.addEventListener("click", async () => {
   if (savingPNG) return;
   savingPNG = true;
+  setPartMenuOpen(false);
   saveButton.disabled = true;
 
   try {
@@ -1188,7 +1690,7 @@ window.addEventListener("resize", onViewport, { passive: true });
 window.addEventListener("orientationchange", onViewport, { passive: true });
 if ("ResizeObserver" in window) new ResizeObserver(scheduleAutoLayout).observe(capture);
 
-renderPageButtons();
+renderNavigation();
 renderView();
 </script>
 
