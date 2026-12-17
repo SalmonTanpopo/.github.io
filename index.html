@@ -13,7 +13,7 @@
    【自動更新用バージョン（HTML・機能更新時に変更）】
    例: "20261210_1" → "20261210_2"
    ========================================================= */
-const APP_VER = "20261217_3";
+const APP_VER = "20261217_4";
 
 (async function autoReloadIfUpdated() {
   const RELOAD_GUARD_KEY = "app_auto_reloaded_ver";
@@ -1063,12 +1063,13 @@ body.is-saving .item-variant-caption {
 // 画像を差し替えたらこの数字を増やす（例: "2" → "3"）
 const IMG_VER = "6";
 
-// part3（本日追加分）の公開予定日時（※実際の公開時刻に合わせて調整してください）
-const RELEASE_AT_PART3 = "2026-12-17T18:30:00+09:00";
+// part4（25日追加予定分）の公開予定日時
+const RELEASE_AT_PART4 = "2026-12-25T23:00:00+09:00";
 
 /* =========================================================
    表示方法A用ページ定義（new / revival）
-   ※各typeに releaseAt を書くと、その日時になるまで非表示になります
+   ※variants は文字列（親の folder / releaseAt を継承）または
+     { name: "frozen", folder: "part4", releaseAt: ... } の形式で指定可能
    ========================================================= */
 const PAGES_MODE_A = [
   {
@@ -1086,28 +1087,26 @@ const PAGES_MODE_A = [
   {
     label: "new",
     types: [
-      { no: "#070", type: "nox", folder: "part1", variants: ["normal","time","infinite"] },
-      { no: "#071", type: "specks", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#072", type: "stitchup", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#073", type: "fixem", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#074", type: "burdee", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#075", type: "maddival", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#076", type: "durrry", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#077", type: "cammo", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#078", type: "dirk", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#079", type: "fin", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#???", type: "chiri", folder: "part3", releaseAt: RELEASE_AT_PART3, variants: ["normal","infinite"] },
-      { no: "#???", type: "glitch", folder: "part3", releaseAt: RELEASE_AT_PART3, variants: ["normal","infinite"] },
-      { no: "#???", type: "pepp", folder: "part3", releaseAt: RELEASE_AT_PART3, variants: ["normal","infinite"] },
-      { no: "#???", type: "snowbud", folder: "part3", releaseAt: RELEASE_AT_PART3, variants: ["normal","infinite"] },
-      // ▼ part3 で new に追加される精霊をここに追記（releaseAt を指定すると公開時刻まで隠れます）
-      // ,{ no: "#080", type: "new_spirit", folder: "part3", releaseAt: RELEASE_AT_PART3, variants: ["normal","infinite"] }
+      { no: "#070", type: "nox", folder: "part1", variants: ["normal","time","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#071", type: "specks", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#072", type: "stitchup", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#073", type: "fixem", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#074", type: "burdee", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#075", type: "maddival", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#076", type: "durrry", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#077", type: "cammo", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#078", type: "dirk", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#079", type: "fin", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#???", type: "chiri", folder: "part3", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#???", type: "glitch", folder: "part3", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#???", type: "pepp", folder: "part3", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#???", type: "snowbud", folder: "part3", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] }
     ]
   }
 ];
 
 /* =========================================================
-   表示方法B用ページ定義（part1 / part2 / part3 カレンダー追加順）
+   表示方法B用ページ定義（part1 / part2 / part3 / part4 カレンダー追加順）
    ========================================================= */
 const PAGES_MODE_B = [
   {
@@ -1130,7 +1129,6 @@ const PAGES_MODE_B = [
   },
   {
     label: "part2",
-    releaseAt: "2026-12-13T23:00:00+09:00",
     types: [
       { no: "#011", type: "zero-point", folder: "part2", variants: ["normal", "gold", "quack", "gummy", "galaxy", "gem", "holofoil", "cube"] },
       { no: "#014", type: "aura", folder: "part2", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
@@ -1140,14 +1138,31 @@ const PAGES_MODE_B = [
   },
   {
     label: "part3",
-    releaseAt: RELEASE_AT_PART3,
     types: [
       { no: "#???", type: "chiri", folder: "part3", variants: ["normal","infinite"] },
       { no: "#???", type: "glitch", folder: "part3", variants: ["normal","infinite"] },
       { no: "#???", type: "pepp", folder: "part3", variants: ["normal","infinite"] },
-      { no: "#???", type: "snowbud", folder: "part3", variants: ["normal","infinite"] },
-      // ▼ part3 で追加される精霊をここに追記（空のままだと公開時刻になっても表示されません）
-      // { no: "#080", type: "new_spirit", folder: "part3", variants: ["normal","infinite"] }
+      { no: "#???", type: "snowbud", folder: "part3", variants: ["normal","infinite"] }
+    ]
+  },
+  {
+    label: "part4",
+    releaseAt: RELEASE_AT_PART4,
+    types: [
+      { no: "#070", type: "nox", folder: "part4", variants: ["frozen"] },
+      { no: "#071", type: "specks", folder: "part4", variants: ["frozen"] },
+      { no: "#072", type: "stitchup", folder: "part4", variants: ["frozen"] },
+      { no: "#073", type: "fixem", folder: "part4", variants: ["frozen"] },
+      { no: "#074", type: "burdee", folder: "part4", variants: ["frozen"] },
+      { no: "#075", type: "maddival", folder: "part4", variants: ["frozen"] },
+      { no: "#076", type: "durrry", folder: "part4", variants: ["frozen"] },
+      { no: "#077", type: "cammo", folder: "part4", variants: ["frozen"] },
+      { no: "#078", type: "dirk", folder: "part4", variants: ["frozen"] },
+      { no: "#079", type: "fin", folder: "part4", variants: ["frozen"] },
+      { no: "#???", type: "chiri", folder: "part4", variants: ["frozen"] },
+      { no: "#???", type: "glitch", folder: "part4", variants: ["frozen"] },
+      { no: "#???", type: "pepp", folder: "part4", variants: ["frozen"] },
+      { no: "#???", type: "snowbud", folder: "part4", variants: ["frozen"] }
     ]
   }
 ];
@@ -1188,19 +1203,33 @@ function isReleasedAt(releaseAt, now = Date.now()) {
   return !releaseAt || Number.isNaN(Date.parse(releaseAt)) || now >= Date.parse(releaseAt);
 }
 
+// 文字列バリアントとオブジェクトバリアントを統一形式に正規化
+function normalizeVariant(v, defaultFolder) {
+  return typeof v === "string"
+    ? { name: v, folder: defaultFolder, releaseAt: null }
+    : { name: v.name, folder: v.folder || defaultFolder, releaseAt: v.releaseAt || null };
+}
+
 let displayMode = localStorage.getItem(DISPLAY_MODE_KEY) === "modeB" ? "modeB" : "modeA";
 
 function getReleasedPagesForSource(source, now = Date.now()) {
+  const filterTypes = (types, pageLabel) => types
+    .filter(t => isReleasedAt(t.releaseAt, now))
+    .map(t => ({
+      ...t,
+      variants: t.variants
+        .map(v => normalizeVariant(v, t.folder || pageLabel))
+        .filter(v => isReleasedAt(v.releaseAt, now))
+    }))
+    .filter(t => t.variants.length > 0);
+
   const released = source
     .filter(p => isReleasedAt(p.releaseAt, now))
-    .map(p => ({
-      ...p,
-      types: p.types.filter(t => isReleasedAt(t.releaseAt, now))
-    }))
+    .map(p => ({ ...p, types: filterTypes(p.types, p.label) }))
     .filter(p => p.types.length > 0);
 
   if (released.length) return released;
-  return [{ ...source[0], types: source[0].types.filter(t => isReleasedAt(t.releaseAt, now)) }];
+  return [{ ...source[0], types: filterTypes(source[0].types, source[0].label) }];
 }
 
 function getActivePages(now = Date.now()) {
@@ -1208,12 +1237,12 @@ function getActivePages(now = Date.now()) {
   return getReleasedPagesForSource(source, now);
 }
 
-// 公開済みコンテンツ全体のシグネチャ（新partや新精霊が公開された瞬間に値が変化する）
+// 公開済みコンテンツ全体のシグネチャ（バリアント単位の追加も検知）
 function getReleasedContentSignature(now = Date.now()) {
   const releasedB = getReleasedPagesForSource(PAGES_MODE_B, now);
   const releasedA = getReleasedPagesForSource(PAGES_MODE_A, now);
-  const sigB = releasedB.map(p => `${p.label}:${p.types.map(t => t.type).join(",")}`).join("|");
-  const sigA = releasedA.map(p => `${p.label}:${p.types.map(t => t.type).join(",")}`).join("|");
+  const sigB = releasedB.map(p => `${p.label}:${p.types.map(t => `${t.type}(${t.variants.map(v => v.name).join("+")})`).join(",")}`).join("|");
+  const sigA = releasedA.map(p => `${p.label}:${p.types.map(t => `${t.type}(${t.variants.map(v => v.name).join("+")})`).join(",")}`).join("|");
   return `B[${sigB}]__A[${sigA}]`;
 }
 
@@ -1272,16 +1301,20 @@ function scheduleNextReleaseCheck() {
   }
   const now = Date.now();
   const timestamps = [];
-  [...PAGES_MODE_A, ...PAGES_MODE_B].forEach(p => {
-    if (p.releaseAt && !Number.isNaN(Date.parse(p.releaseAt))) {
-      const ts = Date.parse(p.releaseAt);
+  const pushIfFuture = dateStr => {
+    if (dateStr && !Number.isNaN(Date.parse(dateStr))) {
+      const ts = Date.parse(dateStr);
       if (ts > now) timestamps.push(ts);
     }
+  };
+
+  [...PAGES_MODE_A, ...PAGES_MODE_B].forEach(p => {
+    pushIfFuture(p.releaseAt);
     p.types.forEach(t => {
-      if (t.releaseAt && !Number.isNaN(Date.parse(t.releaseAt))) {
-        const ts = Date.parse(t.releaseAt);
-        if (ts > now) timestamps.push(ts);
-      }
+      pushIfFuture(t.releaseAt);
+      t.variants.forEach(v => {
+        if (typeof v === "object" && v !== null) pushIfFuture(v.releaseAt);
+      });
     });
   });
 
@@ -1426,27 +1459,28 @@ function updateItemVisual(item, state) {
 }
 
 function createCollectionItem(type, variant, folderName = null) {
-  const key = `${type}_${variant}`;
-  const folder = folderName || getActivePages()[currentPageIndex].label;
+  const variantName = typeof variant === "string" ? variant : variant.name;
+  const folder = (typeof variant === "object" && variant.folder) || folderName || getActivePages()[currentPageIndex].label;
+  const key = `${type}_${variantName}`;
 
   const item = Object.assign(document.createElement("div"), { className: "item" });
   item.dataset.storageKey = key;
   item.dataset.type = type;
   item.innerHTML = `
     <div class="item-thumb">
-      <img class="collection-image" src="images/${folder}/${type}/${type}_${variant}.webp?v=${IMG_VER}" alt="${type} ${variant}">
+      <img class="collection-image" src="images/${folder}/${type}/${type}_${variantName}.webp?v=${IMG_VER}" alt="${type} ${variantName}">
       <svg class="check-svg" viewBox="0 0 100 100" aria-hidden="true">
         <path d="M25 50 L45 70 L80 25" fill="none" stroke="rgba(0,0,0,0.65)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M25 50 L45 70 L80 25" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
         <path class="check-inner" d="M25 50 L45 70 L80 25" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
-    <div class="item-variant-caption">${variant}</div>
+    <div class="item-variant-caption">${variantName}</div>
   `;
-  updateItemVisual(item, getItemState(type, variant));
+  updateItemVisual(item, getItemState(type, variantName));
 
   item.addEventListener("click", () => {
-    const cur = getItemState(type, variant);
+    const cur = getItemState(type, variantName);
     const checked = cur === "true" || cur === "master";
     const next = showUncheckedOnly
       ? (isExcludeMode ? (checked ? "false" : "true") : (cur === "blue" ? "false" : "blue"))
@@ -1581,8 +1615,8 @@ function getSafeContentBounds() {
 function renderUncheckedFlatView() {
   const items = getActivePages().flatMap(page =>
     page.types.flatMap(t => t.variants
-      .filter(v => !["true", "master"].includes(getItemState(t.type, v)))
-      .map(v => ({ type: t.type, variant: v, folder: t.folder || page.label }))
+      .filter(v => !["true", "master"].includes(getItemState(t.type, v.name)))
+      .map(v => ({ type: t.type, variant: v, folder: v.folder || t.folder || page.label }))
     )
   );
   if (!items.length) return;
@@ -1620,8 +1654,8 @@ function renderUncheckedFlatView() {
 
 function updateCounter() {
   const keys = displayMode === "modeB"
-    ? getActivePages()[currentPageIndex].types.flatMap(t => t.variants.map(v => `${t.type}_${v}`))
-    : getActivePages().flatMap(page => page.types.flatMap(t => t.variants.map(v => `${t.type}_${v}`)));
+    ? getActivePages()[currentPageIndex].types.flatMap(t => t.variants.map(v => `${t.type}_${v.name}`))
+    : getActivePages().flatMap(page => page.types.flatMap(t => t.variants.map(v => `${t.type}_${v.name}`)));
 
   $("current-count").textContent = keys.filter(k => ["true", "master", "blue"].includes(localStorage.getItem(k))).length;
   $("total-count").textContent = keys.length;
