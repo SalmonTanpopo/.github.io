@@ -13,7 +13,7 @@
    【自動更新用バージョン（HTML・機能更新時に変更）】
    例: "20261210_1" → "20261210_2"
    ========================================================= */
-const APP_VER = "20261216_3";
+const APP_VER = "20261217_1";
 
 (async function autoReloadIfUpdated() {
   const RELOAD_GUARD_KEY = "app_auto_reloaded_ver";
@@ -1063,8 +1063,12 @@ body.is-saving .item-variant-caption {
 // 画像を差し替えたらこの数字を増やす（例: "2" → "3"）
 const IMG_VER = "3";
 
+// part3（本日追加分）の公開予定日時（※実際の公開時刻に合わせて調整してください）
+const RELEASE_AT_PART3 = "2026-12-17T19:30:00+09:00";
+
 /* =========================================================
    表示方法A用ページ定義（new / revival）
+   ※各typeに releaseAt を書くと、その日時になるまで非表示になります
    ========================================================= */
 const PAGES_MODE_A = [
   {
@@ -1091,13 +1095,19 @@ const PAGES_MODE_A = [
       { no: "#076", type: "durrry", folder: "part1", variants: ["normal","infinite"] },
       { no: "#077", type: "cammo", folder: "part1", variants: ["normal","infinite"] },
       { no: "#078", type: "dirk", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#079", type: "fin", folder: "part1", variants: ["normal","infinite"] }
+      { no: "#079", type: "fin", folder: "part1", variants: ["normal","infinite"] },
+      { no: "#080", type: "???", folder: "part3", releaseAt: RELEASE_AT_PART3, variants: ["normal","infinite"] },
+      { no: "#081", type: "???", folder: "part3", releaseAt: RELEASE_AT_PART3, variants: ["normal","infinite"] },
+      { no: "#082", type: "???", folder: "part3", releaseAt: RELEASE_AT_PART3, variants: ["normal","infinite"] },
+      { no: "#083", type: "???", folder: "part3", releaseAt: RELEASE_AT_PART3, variants: ["normal","infinite"] },
+      // ▼ part3 で new に追加される精霊をここに追記（releaseAt を指定すると公開時刻まで隠れます）
+      // ,{ no: "#080", type: "new_spirit", folder: "part3", releaseAt: RELEASE_AT_PART3, variants: ["normal","infinite"] }
     ]
   }
 ];
 
 /* =========================================================
-   表示方法B用ページ定義（part1 / part2 カレンダー追加順）
+   表示方法B用ページ定義（part1 / part2 / part3 カレンダー追加順）
    ========================================================= */
 const PAGES_MODE_B = [
   {
@@ -1127,6 +1137,18 @@ const PAGES_MODE_B = [
       { no: "#017", type: "air", folder: "part2", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
       { no: "#018", type: "seven", folder: "part2", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] }
     ]
+  },
+  {
+    label: "part3",
+    releaseAt: RELEASE_AT_PART3,
+    types: [
+      { no: "#080", type: "???", folder: "part3", variants: ["normal","infinite"] },
+      { no: "#081", type: "???", folder: "part3", variants: ["normal","infinite"] },
+      { no: "#082", type: "???", folder: "part3", variants: ["normal","infinite"] },
+      { no: "#083", type: "???", folder: "part3", variants: ["normal","infinite"] },
+      // ▼ part3 で追加される精霊をここに追記（空のままだと公開時刻になっても表示されません）
+      // { no: "#080", type: "new_spirit", folder: "part3", variants: ["normal","infinite"] }
+    ]
   }
 ];
 
@@ -1134,7 +1156,7 @@ const MAX_COLS = 7;
 const DISPLAY_MODE_KEY = "collection_display_mode"; // "modeA" | "modeB"
 const LAST_PAGE_KEY_A = "selected_page_label_modeA";
 const LAST_PAGE_KEY_B = "selected_part_page_label";
-const LATEST_PART_KEY_B = "latest_known_part_page_label";
+const SEEN_RELEASE_SIG_KEY = "seen_latest_release_sig_v1";
 
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
@@ -1162,27 +1184,63 @@ const getItemState = (type, v) => {
   return ["true", "master", "blue"].includes(val) ? val : "false";
 };
 
-let displayMode = localStorage.getItem(DISPLAY_MODE_KEY) === "modeB" ? "modeB" : "modeA";
-
-function getActivePages() {
-  const source = displayMode === "modeB" ? PAGES_MODE_B : PAGES_MODE_A;
-  const now = Date.now();
-  const released = source.filter(p => !p.releaseAt || Number.isNaN(Date.parse(p.releaseAt)) || now >= Date.parse(p.releaseAt));
-  return released.length ? released : [source[0]];
+function isReleasedAt(releaseAt, now = Date.now()) {
+  return !releaseAt || Number.isNaN(Date.parse(releaseAt)) || now >= Date.parse(releaseAt);
 }
 
-function resolveInitialPageIndex() {
+let displayMode = localStorage.getItem(DISPLAY_MODE_KEY) === "modeB" ? "modeB" : "modeA";
+
+function getReleasedPagesForSource(source, now = Date.now()) {
+  const released = source
+    .filter(p => isReleasedAt(p.releaseAt, now))
+    .map(p => ({
+      ...p,
+      types: p.types.filter(t => isReleasedAt(t.releaseAt, now))
+    }))
+    .filter(p => p.types.length > 0);
+
+  if (released.length) return released;
+  return [{ ...source[0], types: source[0].types.filter(t => isReleasedAt(t.releaseAt, now)) }];
+}
+
+function getActivePages(now = Date.now()) {
+  const source = displayMode === "modeB" ? PAGES_MODE_B : PAGES_MODE_A;
+  return getReleasedPagesForSource(source, now);
+}
+
+// 公開済みコンテンツ全体のシグネチャ（新partや新精霊が公開された瞬間に値が変化する）
+function getReleasedContentSignature(now = Date.now()) {
+  const releasedB = getReleasedPagesForSource(PAGES_MODE_B, now);
+  const releasedA = getReleasedPagesForSource(PAGES_MODE_A, now);
+  const sigB = releasedB.map(p => `${p.label}:${p.types.map(t => t.type).join(",")}`).join("|");
+  const sigA = releasedA.map(p => `${p.label}:${p.types.map(t => t.type).join(",")}`).join("|");
+  return `B[${sigB}]__A[${sigA}]`;
+}
+
+// 新コンテンツ公開時はAモードならnew、Bモードなら最新partへ強制誘導（その後は手動選択を保持）
+function syncReleaseAutoJump(now = Date.now()) {
+  const currentSig = getReleasedContentSignature(now);
+  const seenSig = localStorage.getItem(SEEN_RELEASE_SIG_KEY);
+  if (seenSig === currentSig) return false;
+
+  localStorage.setItem(SEEN_RELEASE_SIG_KEY, currentSig);
+  localStorage.setItem(LAST_PAGE_KEY_A, "new");
+  const latestPartLabel = getReleasedPagesForSource(PAGES_MODE_B, now).at(-1).label;
+  localStorage.setItem(LAST_PAGE_KEY_B, latestPartLabel);
+  return true;
+}
+
+function resolveInitialPageIndex(forceJump = false) {
   const active = getActivePages();
   if (displayMode === "modeB") {
-    const latestLabel = active.at(-1).label;
-    if (localStorage.getItem(LATEST_PART_KEY_B) !== latestLabel) {
-      localStorage.setItem(LATEST_PART_KEY_B, latestLabel);
-      localStorage.setItem(LAST_PAGE_KEY_B, latestLabel);
-      return active.length - 1;
-    }
+    if (forceJump) return active.length - 1;
     const idx = active.findIndex(p => p.label === localStorage.getItem(LAST_PAGE_KEY_B));
     return idx !== -1 ? idx : active.length - 1;
   } else {
+    if (forceJump) {
+      const newIdx = active.findIndex(p => p.label === "new");
+      return newIdx !== -1 ? newIdx : active.length - 1;
+    }
     let savedLabel = localStorage.getItem(LAST_PAGE_KEY_A);
     if (savedLabel === "old") savedLabel = "revival"; // 旧保存名の引き継ぎ
     const idx = active.findIndex(p => p.label === savedLabel);
@@ -1192,7 +1250,8 @@ function resolveInitialPageIndex() {
   }
 }
 
-let currentPageIndex = resolveInitialPageIndex();
+const didAutoJumpOnBoot = syncReleaseAutoJump();
+let currentPageIndex = resolveInitialPageIndex(didAutoJumpOnBoot);
 let showUncheckedOnly = false;
 let isMasterMode = false;
 let isExcludeMode = false;
@@ -1200,6 +1259,45 @@ let layoutFrameId = null;
 
 function saveCurrentPageLabel(label) {
   localStorage.setItem(displayMode === "modeB" ? LAST_PAGE_KEY_B : LAST_PAGE_KEY_A, label);
+}
+
+/* =========================================================
+   未来の releaseAt 到来時に自動で切り替え・再描画するタイマー
+   ========================================================= */
+let releaseTimerId = null;
+function scheduleNextReleaseCheck() {
+  if (releaseTimerId !== null) {
+    clearTimeout(releaseTimerId);
+    releaseTimerId = null;
+  }
+  const now = Date.now();
+  const timestamps = [];
+  [...PAGES_MODE_A, ...PAGES_MODE_B].forEach(p => {
+    if (p.releaseAt && !Number.isNaN(Date.parse(p.releaseAt))) {
+      const ts = Date.parse(p.releaseAt);
+      if (ts > now) timestamps.push(ts);
+    }
+    p.types.forEach(t => {
+      if (t.releaseAt && !Number.isNaN(Date.parse(t.releaseAt))) {
+        const ts = Date.parse(t.releaseAt);
+        if (ts > now) timestamps.push(ts);
+      }
+    });
+  });
+
+  if (!timestamps.length) return;
+  const nextTs = Math.min(...timestamps);
+  const delay = Math.min(nextTs - now + 150, 2147483647);
+
+  releaseTimerId = setTimeout(() => {
+    const jumped = syncReleaseAutoJump();
+    if (jumped) {
+      currentPageIndex = resolveInitialPageIndex(true);
+      renderNavigation();
+      renderView();
+    }
+    scheduleNextReleaseCheck();
+  }, delay);
 }
 
 /* =========================================================
@@ -1233,7 +1331,7 @@ document.querySelectorAll(".mode-option-card").forEach(card => {
     if (nextMode === displayMode) return;
     displayMode = nextMode;
     localStorage.setItem(DISPLAY_MODE_KEY, displayMode);
-    currentPageIndex = resolveInitialPageIndex();
+    currentPageIndex = resolveInitialPageIndex(false);
     updateSettingsModalUI();
     renderNavigation();
     renderView();
@@ -1688,6 +1786,7 @@ if ("ResizeObserver" in window) new ResizeObserver(scheduleAutoLayout).observe(c
 
 renderNavigation();
 renderView();
+scheduleNextReleaseCheck();
 </script>
 
 </body>
