@@ -13,7 +13,7 @@
    【自動更新用バージョン（HTML・機能更新時に変更）】
    例: "20261210_1" → "20261210_2"
    ========================================================= */
-const APP_VER = "20261217_7";
+const APP_VER = "20261217_8";
 
 (async function autoReloadIfUpdated() {
   const RELOAD_GUARD_KEY = "app_auto_reloaded_ver";
@@ -563,24 +563,33 @@ body.is-unchecked-view .item-variant-caption {
   letter-spacing: 0;
 }
 
-/* 高精細SVGチェックマーク（ジャギーなし） */
-.check-svg {
+/* 高精細チェックマーク（html2canvasでも消えないSVG Data URI背景） */
+.check-mark {
   display: none;
   position: absolute;
-  z-index: 3;
-  left: 22%;
-  top: 52%;
-  width: 56%;
-  height: 56%;
+  z-index: 4;
+  left: 14%;
+  top: 44%;
+  width: 72%;
+  height: 72%;
   pointer-events: none;
-  overflow: visible;
-  filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.75));
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
 
-.item.checked .check-svg { display: block; }
-.check-svg .check-inner { stroke: #ff2a2a; }
-.item.checked.master .check-svg .check-inner { stroke: #ff9900; }
-.item.checked.blue .check-svg .check-inner { stroke: #007bff; }
+.item.checked .check-mark {
+  display: block;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 120 120'%3E%3Cpath d='M25 50 L45 70 L80 25' fill='none' stroke='rgba(0,0,0,0.68)' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M25 50 L45 70 L80 25' fill='none' stroke='%23ffffff' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M25 50 L45 70 L80 25' fill='none' stroke='%23ff2a2a' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.item.checked.master .check-mark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 120 120'%3E%3Cpath d='M25 50 L45 70 L80 25' fill='none' stroke='rgba(0,0,0,0.68)' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M25 50 L45 70 L80 25' fill='none' stroke='%23ffffff' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M25 50 L45 70 L80 25' fill='none' stroke='%23ff9900' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.item.checked.blue .check-mark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 120 120'%3E%3Cpath d='M25 50 L45 70 L80 25' fill='none' stroke='rgba(0,0,0,0.68)' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M25 50 L45 70 L80 25' fill='none' stroke='%23ffffff' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M25 50 L45 70 L80 25' fill='none' stroke='%23007bff' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
 
 .item.checked .item-thumb::after {
   content: "";
@@ -589,7 +598,7 @@ body.is-unchecked-view .item-variant-caption {
   border: 2.5px solid #ff2a2a;
   border-radius: 4px;
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
 }
 .item.checked.master .item-thumb::after { border-color: #ff9900; }
 .item.checked.blue .item-thumb::after { border-color: #007bff; }
@@ -929,11 +938,11 @@ button {
   .segment-control { padding: 2px; gap: 2px; }
   .segment-btn svg { width: 18px; height: 18px; }
 
-  .check-svg {
-    left: 20% !important;
-    top: 50% !important;
-    width: 60% !important;
-    height: 60% !important;
+  .check-mark {
+    left: 12% !important;
+    top: 42% !important;
+    width: 76% !important;
+    height: 76% !important;
   }
 }
 
@@ -1097,12 +1106,10 @@ const PAGES_MODE_A = [
       { no: "#077", type: "cammo", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
       { no: "#078", type: "dirk", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
       { no: "#079", type: "fin", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
-      
-      
       { no: "#080", type: "pepp", folder: "part3", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
       { no: "#081", type: "chiri", folder: "part3", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
       { no: "#082", type: "snowbud", folder: "part3", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
-      { no: "#083", type: "glitch", folder: "part3", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#083", type: "glitch", folder: "part3", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] }
     ]
   }
 ];
@@ -1144,8 +1151,7 @@ const PAGES_MODE_B = [
       { no: "#080", type: "pepp", folder: "part3", variants: ["normal","infinite"] },
       { no: "#081", type: "chiri", folder: "part3", variants: ["normal","infinite"] },
       { no: "#082", type: "snowbud", folder: "part3", variants: ["normal","infinite"] },
-      { no: "#083", type: "glitch", folder: "part3", variants: ["normal","infinite"] },
-      
+      { no: "#083", type: "glitch", folder: "part3", variants: ["normal","infinite"] }
     ]
   },
   {
@@ -1165,7 +1171,7 @@ const PAGES_MODE_B = [
       { no: "#080", type: "pepp", folder: "part4", variants: ["frozen"] },
       { no: "#081", type: "chiri", folder: "part4", variants: ["frozen"] },
       { no: "#082", type: "snowbud", folder: "part4", variants: ["frozen"] },
-      { no: "#083", type: "glitch", folder: "part4", variants: ["frozen"] },
+      { no: "#083", type: "glitch", folder: "part4", variants: ["frozen"] }
     ]
   }
 ];
@@ -1472,11 +1478,7 @@ function createCollectionItem(type, variant, folderName = null) {
   item.innerHTML = `
     <div class="item-thumb">
       <img class="collection-image" src="images/${folder}/${type}/${type}_${variantName}.webp?v=${IMG_VER}" alt="${type} ${variantName}">
-      <svg class="check-svg" viewBox="0 0 100 100" aria-hidden="true">
-        <path d="M25 50 L45 70 L80 25" fill="none" stroke="rgba(0,0,0,0.65)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M25 50 L45 70 L80 25" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-        <path class="check-inner" d="M25 50 L45 70 L80 25" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      <div class="check-mark" aria-hidden="true"></div>
     </div>
     <div class="item-variant-caption">${variantName}</div>
   `;
