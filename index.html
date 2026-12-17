@@ -13,7 +13,7 @@
    【自動更新用バージョン（HTML・機能更新時に変更）】
    例: "20261210_1" → "20261210_2"
    ========================================================= */
-const APP_VER = "20261217_8";
+const APP_VER = "20261217_9";
 
 (async function autoReloadIfUpdated() {
   const RELOAD_GUARD_KEY = "app_auto_reloaded_ver";
@@ -1658,9 +1658,9 @@ function renderUncheckedFlatView() {
 }
 
 function updateCounter() {
-  const keys = displayMode === "modeB"
-    ? getActivePages()[currentPageIndex].types.flatMap(t => t.variants.map(v => `${t.type}_${v.name}`))
-    : getActivePages().flatMap(page => page.types.flatMap(t => t.variants.map(v => `${t.type}_${v.name}`)));
+  const keys = getActivePages().flatMap(page =>
+    page.types.flatMap(t => t.variants.map(v => `${t.type}_${v.name}`))
+  );
 
   $("current-count").textContent = keys.filter(k => ["true", "master", "blue"].includes(localStorage.getItem(k))).length;
   $("total-count").textContent = keys.length;
