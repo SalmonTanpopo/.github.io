@@ -13,7 +13,7 @@
    【自動更新用バージョン（HTML・機能更新時に変更）】
    例: "20261210_1" → "20261210_2"
    ========================================================= */
-const APP_VER = "20261217_9";
+const APP_VER = "20261219_1";
 
 (async function autoReloadIfUpdated() {
   const RELOAD_GUARD_KEY = "app_auto_reloaded_ver";
@@ -1014,7 +1014,7 @@ body.is-saving .item-variant-caption {
 
         <button id="btn-toggle-unchecked" type="button" aria-label="未獲得のみ表示" title="未獲得のみ">
           <span class="unchecked-icon-wrap">
-            <img class="unchecked-silhouette" src="images/part2/air/air_normal.webp" alt="">
+            <img class="unchecked-silhouette" src="images/revival/air/air_normal.webp" alt="">
             <svg class="unchecked-search-svg" viewBox="0 0 24 24" fill="none" stroke="#ff2a2a" stroke-width="3.4" stroke-linecap="round" aria-hidden="true">
               <circle cx="10.5" cy="10.5" r="6" fill="#ffffff"/>
               <path d="M15 15L20.5 20.5"/>
@@ -1077,39 +1077,38 @@ const RELEASE_AT_PART4 = "2026-12-25T23:00:00+09:00";
 
 /* =========================================================
    表示方法A用ページ定義（new / revival）
-   ※variants は文字列（親の folder / releaseAt を継承）または
-     { name: "frozen", folder: "part4", releaseAt: ... } の形式で指定可能
+   ※画像フォルダは no の数値が 070 以上なら images/new/、それ未満なら images/revival/ を自動参照
    ========================================================= */
 const PAGES_MODE_A = [
   {
     label: "revival",
     types: [
-      { no: "#001", type: "water", folder: "part1", variants: ["normal","gold","quack","gummy","galaxy","gem","holofoil"] },
-      { no: "#005", type: "ghost", folder: "part1", variants: ["normal","gold","gummy","galaxy","holofoil"] },
-      { no: "#011", type: "zero-point", folder: "part2", variants: ["normal", "gold", "quack", "gummy", "galaxy", "gem", "holofoil", "cube"] },
-      { no: "#014", type: "aura", folder: "part2", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
-      { no: "#017", type: "air", folder: "part2", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
-      { no: "#018", type: "seven", folder: "part2", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
-      { no: "#024", type: "peely", folder: "part1", variants: ["normal","gold","gummy","galaxy","holofoil"] }
+      { no: "#001", type: "water", variants: ["normal","gold","quack","gummy","galaxy","gem","holofoil"] },
+      { no: "#005", type: "ghost", variants: ["normal","gold","gummy","galaxy","holofoil"] },
+      { no: "#011", type: "zero-point", variants: ["normal", "gold", "quack", "gummy", "galaxy", "gem", "holofoil", "cube"] },
+      { no: "#014", type: "aura", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
+      { no: "#017", type: "air", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
+      { no: "#018", type: "seven", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
+      { no: "#024", type: "peely", variants: ["normal","gold","gummy","galaxy","holofoil"] }
     ]
   },
   {
     label: "new",
     types: [
-      { no: "#070", type: "nox", folder: "part1", variants: ["normal","time","infinite", { name: "frozen", folder: "part3"}] },
-      { no: "#071", type: "specks", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
-      { no: "#072", type: "stitchup", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
-      { no: "#073", type: "fixem", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
-      { no: "#074", type: "burdee", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
-      { no: "#075", type: "maddival", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
-      { no: "#076", type: "durrry", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
-      { no: "#077", type: "cammo", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
-      { no: "#078", type: "dirk", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
-      { no: "#079", type: "fin", folder: "part1", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
-      { no: "#080", type: "pepp", folder: "part3", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
-      { no: "#081", type: "chiri", folder: "part3", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
-      { no: "#082", type: "snowbud", folder: "part3", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] },
-      { no: "#083", type: "glitch", folder: "part3", variants: ["normal","infinite", { name: "frozen", folder: "part4", releaseAt: RELEASE_AT_PART4 }] }
+      { no: "#070", type: "nox", variants: ["normal","time","infinite","frozen"] },
+      { no: "#071", type: "specks", variants: ["normal","infinite", { name: "frozen", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#072", type: "stitchup", variants: ["normal","infinite", { name: "frozen", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#073", type: "fixem", variants: ["normal","infinite", { name: "frozen", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#074", type: "burdee", variants: ["normal","infinite", { name: "frozen", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#075", type: "maddival", variants: ["normal","infinite", { name: "frozen", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#076", type: "durrry", variants: ["normal","infinite", { name: "frozen", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#077", type: "cammo", variants: ["normal","infinite", { name: "frozen", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#078", type: "dirk", variants: ["normal","infinite", { name: "frozen", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#079", type: "fin", variants: ["normal","infinite", { name: "frozen", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#080", type: "pepp", variants: ["normal","infinite", { name: "frozen", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#081", type: "chiri", variants: ["normal","infinite", { name: "frozen", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#082", type: "snowbud", variants: ["normal","infinite", { name: "frozen", releaseAt: RELEASE_AT_PART4 }] },
+      { no: "#083", type: "glitch", variants: ["normal","infinite", { name: "frozen", releaseAt: RELEASE_AT_PART4 }] }
     ]
   }
 ];
@@ -1121,58 +1120,57 @@ const PAGES_MODE_B = [
   {
     label: "part1",
     types: [
-      { no: "#001", type: "water", folder: "part1", variants: ["normal","gold","quack","gummy","galaxy","gem","holofoil"] },
-      { no: "#005", type: "ghost", folder: "part1", variants: ["normal","gold","gummy","galaxy","holofoil"] },
-      { no: "#024", type: "peely", folder: "part1", variants: ["normal","gold","gummy","galaxy","holofoil"] },
-      { no: "#070", type: "nox", folder: "part1", variants: ["normal","time","infinite"] },
-      { no: "#071", type: "specks", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#072", type: "stitchup", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#073", type: "fixem", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#074", type: "burdee", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#075", type: "maddival", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#076", type: "durrry", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#077", type: "cammo", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#078", type: "dirk", folder: "part1", variants: ["normal","infinite"] },
-      { no: "#079", type: "fin", folder: "part1", variants: ["normal","infinite"] }
+      { no: "#001", type: "water", variants: ["normal","gold","quack","gummy","galaxy","gem","holofoil"] },
+      { no: "#005", type: "ghost", variants: ["normal","gold","gummy","galaxy","holofoil"] },
+      { no: "#024", type: "peely", variants: ["normal","gold","gummy","galaxy","holofoil"] },
+      { no: "#070", type: "nox", variants: ["normal","time","infinite"] },
+      { no: "#071", type: "specks", variants: ["normal","infinite"] },
+      { no: "#072", type: "stitchup", variants: ["normal","infinite"] },
+      { no: "#073", type: "fixem", variants: ["normal","infinite"] },
+      { no: "#074", type: "burdee", variants: ["normal","infinite"] },
+      { no: "#075", type: "maddival", variants: ["normal","infinite"] },
+      { no: "#076", type: "durrry", variants: ["normal","infinite"] },
+      { no: "#077", type: "cammo", variants: ["normal","infinite"] },
+      { no: "#078", type: "dirk", variants: ["normal","infinite"] },
+      { no: "#079", type: "fin", variants: ["normal","infinite"] }
     ]
   },
   {
     label: "part2",
     types: [
-      { no: "#011", type: "zero-point", folder: "part2", variants: ["normal", "gold", "quack", "gummy", "galaxy", "gem", "holofoil", "cube"] },
-      { no: "#014", type: "aura", folder: "part2", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
-      { no: "#017", type: "air", folder: "part2", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
-      { no: "#018", type: "seven", folder: "part2", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] }
+      { no: "#011", type: "zero-point", variants: ["normal", "gold", "quack", "gummy", "galaxy", "gem", "holofoil", "cube"] },
+      { no: "#014", type: "aura", variants: ["normal", "gold", "gummy", "galaxy", "gem"] },
+      { no: "#017", type: "air", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] },
+      { no: "#018", type: "seven", variants: ["normal", "gold", "gummy", "galaxy", "holofoil"] }
     ]
   },
   {
     label: "part3",
     types: [
-      { no: "#070", type: "nox", folder: "part3", variants: ["frozen"] },
-      { no: "#080", type: "pepp", folder: "part3", variants: ["normal","infinite"] },
-      { no: "#081", type: "chiri", folder: "part3", variants: ["normal","infinite"] },
-      { no: "#082", type: "snowbud", folder: "part3", variants: ["normal","infinite"] },
-      { no: "#083", type: "glitch", folder: "part3", variants: ["normal","infinite"] }
+      { no: "#070", type: "nox", variants: ["frozen"] },
+      { no: "#080", type: "pepp", variants: ["normal","infinite"] },
+      { no: "#081", type: "chiri", variants: ["normal","infinite"] },
+      { no: "#082", type: "snowbud", variants: ["normal","infinite"] },
+      { no: "#083", type: "glitch", variants: ["normal","infinite"] }
     ]
   },
   {
     label: "part4",
     releaseAt: RELEASE_AT_PART4,
     types: [
-      
-      { no: "#071", type: "specks", folder: "part4", variants: ["frozen"] },
-      { no: "#072", type: "stitchup", folder: "part4", variants: ["frozen"] },
-      { no: "#073", type: "fixem", folder: "part4", variants: ["frozen"] },
-      { no: "#074", type: "burdee", folder: "part4", variants: ["frozen"] },
-      { no: "#075", type: "maddival", folder: "part4", variants: ["frozen"] },
-      { no: "#076", type: "durrry", folder: "part4", variants: ["frozen"] },
-      { no: "#077", type: "cammo", folder: "part4", variants: ["frozen"] },
-      { no: "#078", type: "dirk", folder: "part4", variants: ["frozen"] },
-      { no: "#079", type: "fin", folder: "part4", variants: ["frozen"] },
-      { no: "#080", type: "pepp", folder: "part4", variants: ["frozen"] },
-      { no: "#081", type: "chiri", folder: "part4", variants: ["frozen"] },
-      { no: "#082", type: "snowbud", folder: "part4", variants: ["frozen"] },
-      { no: "#083", type: "glitch", folder: "part4", variants: ["frozen"] }
+      { no: "#071", type: "specks", variants: ["frozen"] },
+      { no: "#072", type: "stitchup", variants: ["frozen"] },
+      { no: "#073", type: "fixem", variants: ["frozen"] },
+      { no: "#074", type: "burdee", variants: ["frozen"] },
+      { no: "#075", type: "maddival", variants: ["frozen"] },
+      { no: "#076", type: "durrry", variants: ["frozen"] },
+      { no: "#077", type: "cammo", variants: ["frozen"] },
+      { no: "#078", type: "dirk", variants: ["frozen"] },
+      { no: "#079", type: "fin", variants: ["frozen"] },
+      { no: "#080", type: "pepp", variants: ["frozen"] },
+      { no: "#081", type: "chiri", variants: ["frozen"] },
+      { no: "#082", type: "snowbud", variants: ["frozen"] },
+      { no: "#083", type: "glitch", variants: ["frozen"] }
     ]
   }
 ];
@@ -1199,7 +1197,7 @@ const settingsButton = $("btn-settings");
 const settingsOverlay = $("settings-overlay");
 const settingsCloseBtn = $("settings-close-btn");
 
-document.querySelector(".unchecked-silhouette").src = `images/part2/air/air_normal.webp?v=${IMG_VER}`;
+document.querySelector(".unchecked-silhouette").src = `images/revival/air/air_normal.webp?v=${IMG_VER}`;
 document.querySelector(".save-icon-img").src = `save_icon.png?v=${IMG_VER}`;
 
 const isMobileView = () => window.matchMedia("(max-width: 768px)").matches;
@@ -1208,6 +1206,12 @@ const getItemState = (type, v) => {
   const val = localStorage.getItem(`${type}_${v}`);
   return ["true", "master", "blue"].includes(val) ? val : "false";
 };
+
+// 図鑑番号（#070以上は "new"、それ未満は "revival"）から画像フォルダを自動判定
+function getCategoryFolderByNo(no) {
+  const num = parseInt(String(no || "").replace(/\D/g, ""), 10);
+  return !Number.isNaN(num) && num >= 70 ? "new" : "revival";
+}
 
 function isReleasedAt(releaseAt, now = Date.now()) {
   return !releaseAt || Number.isNaN(Date.parse(releaseAt)) || now >= Date.parse(releaseAt);
@@ -1223,23 +1227,27 @@ function normalizeVariant(v, defaultFolder) {
 let displayMode = localStorage.getItem(DISPLAY_MODE_KEY) === "modeB" ? "modeB" : "modeA";
 
 function getReleasedPagesForSource(source, now = Date.now()) {
-  const filterTypes = (types, pageLabel) => types
+  const filterTypes = types => types
     .filter(t => isReleasedAt(t.releaseAt, now))
-    .map(t => ({
-      ...t,
-      variants: t.variants
-        .map(v => normalizeVariant(v, t.folder || pageLabel))
-        .filter(v => isReleasedAt(v.releaseAt, now))
-    }))
+    .map(t => {
+      const catFolder = t.folder || getCategoryFolderByNo(t.no);
+      return {
+        ...t,
+        folder: catFolder,
+        variants: t.variants
+          .map(v => normalizeVariant(v, catFolder))
+          .filter(v => isReleasedAt(v.releaseAt, now))
+      };
+    })
     .filter(t => t.variants.length > 0);
 
   const released = source
     .filter(p => isReleasedAt(p.releaseAt, now))
-    .map(p => ({ ...p, types: filterTypes(p.types, p.label) }))
+    .map(p => ({ ...p, types: filterTypes(p.types) }))
     .filter(p => p.types.length > 0);
 
   if (released.length) return released;
-  return [{ ...source[0], types: filterTypes(source[0].types, source[0].label) }];
+  return [{ ...source[0], types: filterTypes(source[0].types) }];
 }
 
 function getActivePages(now = Date.now()) {
@@ -1468,9 +1476,9 @@ function updateItemVisual(item, state) {
   item.classList.toggle("blue", state === "blue");
 }
 
-function createCollectionItem(type, variant, folderName = null) {
+function createCollectionItem(type, variant, folderName = "revival") {
   const variantName = typeof variant === "string" ? variant : variant.name;
-  const folder = (typeof variant === "object" && variant.folder) || folderName || getActivePages()[currentPageIndex].label;
+  const folder = (typeof variant === "object" && variant.folder) || folderName;
   const key = `${type}_${variantName}`;
 
   const item = Object.assign(document.createElement("div"), { className: "item" });
@@ -1622,7 +1630,7 @@ function renderUncheckedFlatView() {
   const items = getActivePages().flatMap(page =>
     page.types.flatMap(t => t.variants
       .filter(v => !["true", "master"].includes(getItemState(t.type, v.name)))
-      .map(v => ({ type: t.type, variant: v, folder: v.folder || t.folder || page.label }))
+      .map(v => ({ type: t.type, variant: v, folder: v.folder || t.folder }))
     )
   );
   if (!items.length) return;
